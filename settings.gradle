@@ -110,18 +110,6 @@ dependencyResolutionManagement {
         exclusiveContent {
             forRepository {
                 maven {
-                    name = 'Tolk'
-                    url = 'https://repo.granny.dev/releases/'
-                }
-            }
-            filter {
-                includeGroup 'com.davykager.tolk'
-            }
-        }
-
-        exclusiveContent {
-            forRepository {
-                maven {
                     name = 'Modrinth'
                     url = 'https://api.modrinth.com/maven'
                 }
@@ -134,6 +122,11 @@ dependencyResolutionManagement {
         mavenCentral {
             content {
                 excludeGroupAndSubgroups 'net.neoforged'
+            }
+        }
+        mavenLocal {
+            content {
+                includeGroup 'org.mcaccess'
             }
         }
     }

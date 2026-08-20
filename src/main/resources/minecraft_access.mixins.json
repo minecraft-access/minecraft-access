@@ -39,7 +39,6 @@
         "SystemToastAccessor",
         "TamableAnimalMixin",
         "ToastManagerMixin",
-        "TolkMixin",
         "TutorialToastAccessor",
         "WinScreenMixin"
     ],

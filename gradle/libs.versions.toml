@@ -22,7 +22,7 @@ minecraft = "com.mojang:minecraft:26.4.1"
 modMenu = "com.terraformersmc:modmenu:22.0.0-rc.3"
 neoForge = "net.neoforged:neoforge:26.4.1.7-beta"
 neoforgeFancymodloaderLoader = "net.neoforged.fancymodloader:loader:13.0.5"
-tolk = "com.davykager.tolk:Tolk:1.0.0"
+prism = "org.mcaccess:prism:0.18.4"
 
 assertjCore = "org.assertj:assertj-core:3.27.7"
 junitJupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
