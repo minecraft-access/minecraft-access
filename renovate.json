@@ -67,7 +67,7 @@
                 "maven.modrinth:jade"
             ],
             "matchCurrentValue": "/\\+fabric$/",
-            "allowedVersions": "/^26\\.3.*\\+fabric$/"
+            "allowedVersions": "/^26\\.4.*\\+fabric$/"
         },
         {
             "description": "Enforce version prefix for Jade NeoForge",
@@ -75,21 +75,21 @@
                 "maven.modrinth:jade"
             ],
             "matchCurrentValue": "/\\+neoforge$/",
-            "allowedVersions": "/^26\\.3.*\\+neoforge$/"
+            "allowedVersions": "/^26\\.4.*\\+neoforge$/"
         },
         {
             "description": "Enforce game-version suffix for Fabric API",
             "matchPackageNames": [
                 "net.fabricmc.fabric-api:fabric-api"
             ],
-            "allowedVersions": "/\\+26\\.3(\\.[0-9]+)?$/"
+            "allowedVersions": "/\\+26\\.4(\\.[0-9]+)?$/"
         },
         {
             "description": "Enforce version prefix for Mod Menu",
             "matchPackageNames": [
                 "com.terraformersmc:modmenu"
             ],
-            "allowedVersions": "/^21\\./"
+            "allowedVersions": "/^22\\./"
         },
         {
             "description": "Enforce game-version prefix for NeoForge, Twelve Iterations, and Cloth Config",
@@ -98,7 +98,7 @@
                 "/^net\\.blay09\\.mods/",
                 "/^me\\.shedaniel\\.cloth\\:cloth-config/"
             ],
-            "allowedVersions": "/^26\\.3/"
+            "allowedVersions": "/^26\\.4/"
         },
         {
             "description": "Ignore net.neoforged.fancymodloader:loader in version range >= 47.0 < 48.0",

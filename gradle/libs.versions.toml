@@ -3,25 +3,25 @@
 # https://fabricmc.net/develop
 
 [versions]
-balm = "26.3.0.4"
+balm = "26.4.0.1"
 junit = "6.1.3"
-mockito = "5.24.0"
+mockito = "5.25.0"
 
 [libraries]
 balmCommon = { module = "net.blay09.mods:balm-common", version.ref = "balm" }
 balmFabric = { module = "net.blay09.mods:balm-fabric", version.ref = "balm" }
 balmNeoForge = { module = "net.blay09.mods:balm-neoforge", version.ref = "balm" }
-clothConfigCommon = "me.shedaniel.cloth:cloth-config:26.3.159"
-fabricApi = "net.fabricmc.fabric-api:fabric-api:0.166.2+26.3"
+clothConfigCommon = "me.shedaniel.cloth:cloth-config:26.4.162"
+fabricApi = "net.fabricmc.fabric-api:fabric-api:0.169.3+26.4.1"
 fabricLoader = "net.fabricmc:fabric-loader:0.20.1"
-jadeFabric = "maven.modrinth:jade:26.3.5+fabric"
-jadeNeoForge = "maven.modrinth:jade:26.3.5+neoforge"
+jadeFabric = "maven.modrinth:jade:26.4.1+fabric"
+jadeNeoForge = "maven.modrinth:jade:26.4.1+neoforge"
 jsr305 = "com.google.code.findbugs:jsr305:3.0.2"
 lombok = "org.projectlombok:lombok:1.18.48"
-minecraft = "com.mojang:minecraft:26.3"
-modMenu = "com.terraformersmc:modmenu:21.0.1"
-neoForge = "net.neoforged:neoforge:26.3.0.109"
-neoforgeFancymodloaderLoader = "net.neoforged.fancymodloader:loader:12.0.13"
+minecraft = "com.mojang:minecraft:26.4"
+modMenu = "com.terraformersmc:modmenu:22.0.0-rc.1"
+neoForge = "net.neoforged:neoforge:26.4.0.9-beta"
+neoforgeFancymodloaderLoader = "net.neoforged.fancymodloader:loader:13.0.0"
 tolk = "com.davykager.tolk:Tolk:1.0.0"
 
 assertjCore = "org.assertj:assertj-core:3.27.7"
@@ -31,7 +31,7 @@ junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher",
 mockitoCore = { module = "org.mockito:mockito-core", version.ref = "mockito" }
 mockitoJunitJupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
 
-checkstyle = "com.puppycrawl.tools:checkstyle:14.4.0"
+checkstyle = "com.puppycrawl.tools:checkstyle:14.5.0"
 
 [plugins]
 gitVersion = { id = "com.palantir.git-version", version = "5.2.0" }
