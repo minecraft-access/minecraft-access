@@ -40,36 +40,6 @@ import org.mcaccess.minecraftaccess.api.WorldNarrator;
 
 @Config(value = MainClass.MOD_ID, type = "client")
 public class ClientConfig {
-    public enum PickedUpItemNarration implements StringRepresentable {
-        ALWAYS,
-        WHEN_FISHING,
-        NEVER;
-
-        @Override
-        public String getSerializedName() {
-            return name().toLowerCase(Locale.ROOT);
-        }
-    }
-
-    public enum TargetMode implements StringRepresentable {
-        ALL,
-        ENTITY,
-        BLOCK;
-
-        @Override
-        public String getSerializedName() {
-            return name().toLowerCase(Locale.ROOT);
-        }
-
-        public boolean filterBlocks() {
-            return this == ALL || this == BLOCK;
-        }
-
-        public boolean filterEntities() {
-            return this == ALL || this == ENTITY;
-        }
-    }
-
     public General general = new General();
     public Features features = new Features();
     public SpeechSettings speechSettings = new SpeechSettings();
@@ -112,7 +82,7 @@ public class ClientConfig {
                     List<Identifier> values = MainClass.registry(options.registry).keySet().stream()
                             .sorted(Comparator.comparing(key -> I18n.get(key.toLanguageKey(options.i18n))))
                             .toList();
-                    return CycleButton.<Identifier>builder(value -> Component.translatable(value.toLanguageKey(options.i18n)), binding.get())
+                    return CycleButton.builder(value -> Component.translatable(value.toLanguageKey(options.i18n)), binding.get())
                             .withValues(values)
                             .displayOnlyValue()
                             .create(0, 0, context.entryWidth(), context.entryHeight(), context.label(binding.property()),
@@ -129,14 +99,14 @@ public class ClientConfig {
                     Component label = context.label(binding.property());
                     Component message = Component.translatable("gui.balm.configuration.list.items", binding.get().size());
                     return Button.builder(message, _ -> {
-                        if (Minecraft.getInstance().gui.screen() instanceof BalmConfigScreen screen) {
-                            Minecraft.getInstance().gui.setScreen(
-                                    BalmConfigListEditorScreen.builder(screen, screen, binding)
-                                            .customizeLabels(id -> Component.translatable(id.toLanguageKey(options.i18n)))
-                                            .build()
-                            );
-                        }
-                    })
+                                if (Minecraft.getInstance().gui.screen() instanceof BalmConfigScreen screen) {
+                                    Minecraft.getInstance().gui.setScreen(
+                                            BalmConfigListEditorScreen.builder(screen, screen, binding)
+                                                    .customizeLabels(id -> Component.translatable(id.toLanguageKey(options.i18n)))
+                                                    .build()
+                                    );
+                                }
+                            })
                             .width(context.entryWidth())
                             .createNarration(it -> CommonComponents.joinForNarration(label, it.get()))
                             .build();
@@ -167,6 +137,17 @@ public class ClientConfig {
         public PickedUpItemNarration pickedUpItemNarration = PickedUpItemNarration.WHEN_FISHING;
         public boolean narrateHeldItemsCountWhenChanged = true;
         public boolean playNewChatMessageSound = true;
+
+        public enum PickedUpItemNarration implements StringRepresentable {
+            ALWAYS,
+            WHEN_FISHING,
+            NEVER;
+
+            @Override
+            public String getSerializedName() {
+                return name().toLowerCase(Locale.ROOT);
+            }
+        }
     }
 
     public static class SpeechSettings {
@@ -289,6 +270,25 @@ public class ClientConfig {
         public TargetMode targetMode = TargetMode.BLOCK;
         @NestedType(String.class)
         public List<String> targets = List.of("slab", "planks", "block", "stone", "sign");
+
+        public enum TargetMode implements StringRepresentable {
+            ALL,
+            ENTITY,
+            BLOCK;
+
+            @Override
+            public String getSerializedName() {
+                return name().toLowerCase(Locale.ROOT);
+            }
+
+            public boolean filterBlocks() {
+                return this == ALL || this == BLOCK;
+            }
+
+            public boolean filterEntities() {
+                return this == ALL || this == ENTITY;
+            }
+        }
     }
 
     public static class NarrateCrosshairRelativePositionSoundCue {
@@ -389,8 +389,8 @@ public class ClientConfig {
             if (annotation == null) {
                 throw new IllegalArgumentException("Field " + field.getName() + " is missing @Registry annotation");
             }
-            this.registry = annotation.registry();
-            this.i18n = annotation.i18n();
+            registry = annotation.registry();
+            i18n = annotation.i18n();
         }
     }
 
@@ -403,7 +403,7 @@ public class ClientConfig {
             if (annotation == null) {
                 throw new IllegalArgumentException("Field " + field.getName() + " is missing @FormatString annotation");
             }
-            this.placeholders = annotation.value();
+            placeholders = annotation.value();
         }
 
         @Override
@@ -429,7 +429,7 @@ public class ClientConfig {
             if (annotation == null) {
                 throw new IllegalArgumentException("Field " + field.getName() + " is missing @Registry annotation");
             }
-            this.registry = annotation.registry();
+            registry = annotation.registry();
         }
 
         @Override

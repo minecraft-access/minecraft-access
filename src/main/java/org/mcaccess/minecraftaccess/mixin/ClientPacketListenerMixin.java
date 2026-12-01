@@ -36,8 +36,8 @@ abstract class ClientPacketListenerMixin implements TickablePacketListener, Clie
 
         PacketUtils.ensureRunningOnSameThread(packet, this, client.packetProcessor());
         ClientConfig.Features config = ClientConfig.getInstance().features;
-        if (config.pickedUpItemNarration == ClientConfig.PickedUpItemNarration.ALWAYS
-                || config.pickedUpItemNarration == ClientConfig.PickedUpItemNarration.WHEN_FISHING
+        if (config.pickedUpItemNarration == ClientConfig.Features.PickedUpItemNarration.ALWAYS
+                || config.pickedUpItemNarration == ClientConfig.Features.PickedUpItemNarration.WHEN_FISHING
                 && player.getMainHandItem().getItem() instanceof FishingRodItem) {
             int cId = packet.getPlayerId();
             int pId = player.getId();
