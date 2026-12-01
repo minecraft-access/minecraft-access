@@ -1,33 +1,24 @@
 package org.mcaccess.minecraftaccess;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
-import net.blay09.mods.balm.client.platform.config.ConfigControl;
-import net.blay09.mods.balm.client.platform.config.screen.BalmConfigScreen;
-import net.blay09.mods.balm.client.platform.config.screen.list.BalmConfigListEditorScreen;
 import net.blay09.mods.balm.platform.config.BalmConfig;
 import net.blay09.mods.balm.platform.config.reflection.Comment;
 import net.blay09.mods.balm.platform.config.reflection.Config;
 import net.blay09.mods.balm.platform.config.reflection.CustomControl;
 import net.blay09.mods.balm.platform.config.reflection.NestedType;
 import net.blay09.mods.balm.platform.config.reflection.ValidateWith;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.CycleButton;
-import net.minecraft.client.resources.language.I18n;
-import net.minecraft.network.chat.CommonComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
+import org.mcaccess.minecraftaccess.utils.config.ConfigControls;
 import org.mcaccess.minecraftaccess.utils.config.FormatStringValidator;
 import org.mcaccess.minecraftaccess.utils.config.RegistryOptions;
 import org.mcaccess.minecraftaccess.utils.config.RegistryValidator;
@@ -61,51 +52,11 @@ public class ClientConfig {
 
     static void init(BalmClientRegistrars registrars) {
         registrars.customConfigControls(controls -> {
-            controls.register("registry", registryControl());
-            controls.register("registry_list", registryListControl());
+            controls.register("registry", ConfigControls.REGISTRY_CONTROL);
+            controls.register("registry_list", ConfigControls.REGISTRY_LIST_CONTROL);
         });
         Balm.config().registerConfig(ClientConfig.class);
         Balm.config().setPreferredConfigScreen(MainClass.MOD_ID, BalmConfig.BALM_NESTED_CONFIG_SCREEN_PROVIDER_ID);
-    }
-
-    private static ConfigControl<Identifier> registryControl() {
-        return ConfigControl.<Identifier>builder()
-                .element((binding, context) -> {
-                    RegistryOptions options = binding.options(RegistryOptions.class)
-                            .orElseThrow(() -> new IllegalStateException("Missing RegistryOptions for property " + binding.property().name()));
-                    List<Identifier> values = MainClass.registry(options.registry).keySet().stream()
-                            .sorted(Comparator.comparing(key -> I18n.get(key.toLanguageKey(options.i18n))))
-                            .toList();
-                    return CycleButton.builder(value -> Component.translatable(value.toLanguageKey(options.i18n)), binding.get())
-                            .withValues(values)
-                            .displayOnlyValue()
-                            .create(0, 0, context.entryWidth(), context.entryHeight(), context.label(binding.property()),
-                                    (_, value) -> binding.set(value));
-                })
-                .build();
-    }
-
-    private static ConfigControl<List<Identifier>> registryListControl() {
-        return ConfigControl.<List<Identifier>>builder()
-                .element((binding, context) -> {
-                    RegistryOptions options = binding.options(RegistryOptions.class)
-                            .orElseThrow(() -> new IllegalStateException("Missing RegistryOptions for property " + binding.property().name()));
-                    Component label = context.label(binding.property());
-                    Component message = Component.translatable("gui.balm.configuration.list.items", binding.get().size());
-                    return Button.builder(message, _ -> {
-                        if (Minecraft.getInstance().gui.screen() instanceof BalmConfigScreen screen) {
-                            Minecraft.getInstance().gui.setScreen(
-                                    BalmConfigListEditorScreen.builder(screen, screen, binding)
-                                                    .customizeLabels(id -> Component.translatable(id.toLanguageKey(options.i18n)))
-                                                    .build()
-                            );
-                        }
-                    })
-                            .width(context.entryWidth())
-                            .createNarration(it -> CommonComponents.joinForNarration(label, it.get()))
-                            .build();
-                })
-                .build();
     }
 
     public static class General {
