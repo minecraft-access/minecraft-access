@@ -20,7 +20,6 @@ import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
 import org.mcaccess.minecraftaccess.utils.config.ConfigControls;
 import org.mcaccess.minecraftaccess.utils.config.FormatStringValidator;
-import org.mcaccess.minecraftaccess.utils.config.RegistryOptions;
 import org.mcaccess.minecraftaccess.utils.config.RegistryValidator;
 
 @Config(value = MainClass.MOD_ID, type = "client")
@@ -163,7 +162,7 @@ public class ClientConfig {
         public double frostThreshold = 30;
         @NestedType(Identifier.class)
         @RegistryValidator.Registry(registry = Status.class, i18n = "status")
-        @CustomControl(value = "registry_list", options = RegistryOptions.class)
+        @CustomControl(value = "registry_list", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public List<Identifier> statuses = List.of(
                 Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "health"),
@@ -199,7 +198,7 @@ public class ClientConfig {
     public static class NarrateCrosshair {
         public boolean enabled = true;
         @RegistryValidator.Registry(registry = WorldNarrator.class, i18n = "narrator")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier narrator = Identifier.fromNamespaceAndPath(
                 MainClass.MOD_ID,
@@ -249,7 +248,7 @@ public class ClientConfig {
         public boolean enabled = true;
         @NestedType(Identifier.class)
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry_list", options = RegistryOptions.class)
+        @CustomControl(value = "registry_list", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public List<Identifier> functions = List.of(
                 Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "narrate_target"),
@@ -273,43 +272,43 @@ public class ClientConfig {
 
     public static class AccessMenuShortcutBar {
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key1 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "narrate_target");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key2 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "target_position");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key3 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "light_level");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key4 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "find_water");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key5 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "find_lava");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key6 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "biome");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key7 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "time");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key8 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "xp");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key9 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "refresh_screen_reader");
         @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
-        @CustomControl(value = "registry", options = RegistryOptions.class)
+        @CustomControl(value = "registry", options = ConfigControls.RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key0 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "config");
     }

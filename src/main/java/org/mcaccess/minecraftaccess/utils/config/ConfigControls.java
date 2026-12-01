@@ -1,5 +1,6 @@
 package org.mcaccess.minecraftaccess.utils.config;
 
+import java.lang.reflect.Field;
 import java.util.Comparator;
 import java.util.List;
 
@@ -56,5 +57,15 @@ public final class ConfigControls {
                     .build();
 
     private ConfigControls() {
+    }
+
+    public record RegistryOptions(Class<?> registry, String i18n) {
+        public RegistryOptions(Field field) {
+            RegistryValidator.Registry annotation = field.getAnnotation(RegistryValidator.Registry.class);
+            if (annotation == null) {
+                throw new IllegalArgumentException("Field " + field.getName() + " is missing @Registry annotation");
+            }
+            this(annotation.registry(), annotation.i18n());
+        }
     }
 }
