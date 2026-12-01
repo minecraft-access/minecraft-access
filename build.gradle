@@ -55,7 +55,6 @@ dependencies {
 
     jarJar libs.balmNeoForge
 
-
     compileOnly libs.jsr305
 
     compileOnly libs.lombok
