@@ -1,9 +1,5 @@
 package org.mcaccess.minecraftaccess;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -97,14 +93,14 @@ public class ClientConfig {
                     Component label = context.label(binding.property());
                     Component message = Component.translatable("gui.balm.configuration.list.items", binding.get().size());
                     return Button.builder(message, _ -> {
-                                if (Minecraft.getInstance().gui.screen() instanceof BalmConfigScreen screen) {
-                                    Minecraft.getInstance().gui.setScreen(
-                                            BalmConfigListEditorScreen.builder(screen, screen, binding)
+                        if (Minecraft.getInstance().gui.screen() instanceof BalmConfigScreen screen) {
+                            Minecraft.getInstance().gui.setScreen(
+                                    BalmConfigListEditorScreen.builder(screen, screen, binding)
                                                     .customizeLabels(id -> Component.translatable(id.toLanguageKey(options.i18n)))
                                                     .build()
-                                    );
-                                }
-                            })
+                            );
+                        }
+                    })
                             .width(context.entryWidth())
                             .createNarration(it -> CommonComponents.joinForNarration(label, it.get()))
                             .build();
@@ -115,7 +111,7 @@ public class ClientConfig {
     public static class General {
         public boolean menuFixEnabled = true;
         @Comment("Format: '%d', '%d', '%s'")
-        @FormatString({'d', 'd', 's'})
+        @FormatStringValidator.Placeholders({'d', 'd', 's'})
         @ValidateWith(FormatStringValidator.class)
         public String commandSuggestionNarratorFormat = "%dx%d %s";
         public boolean use12HourTimeFormat = false;
@@ -162,7 +158,7 @@ public class ClientConfig {
         public boolean enabled = true;
         public boolean autoOpenRecipeBook = true;
         @Comment("Format: '%d', '%d'")
-        @FormatString({'d', 'd'})
+        @FormatStringValidator.Placeholders({'d', 'd'})
         @ValidateWith(FormatStringValidator.class)
         public String rowAndColumnFormat = "%dx%d";
         public boolean narrateFocusedSlotChanges = true;
@@ -215,7 +211,7 @@ public class ClientConfig {
         public double airThreshold = 5;
         public double frostThreshold = 30;
         @NestedType(Identifier.class)
-        @Registry(registry = Status.class, i18n = "status")
+        @RegistryValidator.Registry(registry = Status.class, i18n = "status")
         @CustomControl(value = "registry_list", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public List<Identifier> statuses = List.of(
@@ -251,10 +247,13 @@ public class ClientConfig {
 
     public static class NarrateCrosshair {
         public boolean enabled = true;
-        @Registry(registry = WorldNarrator.class, i18n = "narrator")
+        @RegistryValidator.Registry(registry = WorldNarrator.class, i18n = "narrator")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
-        public Identifier narrator = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, (Balm.platform().isModLoaded("jade") && !Balm.platform().isDevelopmentEnvironment()) ? "jade" : "minecraft_access");
+        public Identifier narrator = Identifier.fromNamespaceAndPath(
+                MainClass.MOD_ID,
+                (Balm.platform().isModLoaded("jade") && !Balm.platform().isDevelopmentEnvironment()) ? "jade" : "minecraft_access"
+        );
         public boolean narrateBlockFace = true;
         public boolean disableNarratingConsecutiveBlocks = false;
         public long repetitionInterval = 0;
@@ -298,7 +297,7 @@ public class ClientConfig {
     public static class AccessMenu {
         public boolean enabled = true;
         @NestedType(Identifier.class)
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry_list", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public List<Identifier> functions = List.of(
@@ -322,59 +321,45 @@ public class ClientConfig {
     }
 
     public static class AccessMenuShortcutBar {
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key1 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "narrate_target");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key2 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "target_position");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key3 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "light_level");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key4 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "find_water");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key5 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "find_lava");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key6 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "biome");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key7 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "time");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key8 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "xp");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key9 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "refresh_screen_reader");
-        @Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
+        @RegistryValidator.Registry(registry = AccessMenuFunction.class, i18n = "access_menu_function")
         @CustomControl(value = "registry", options = RegistryOptions.class)
         @ValidateWith(RegistryValidator.class)
         public Identifier key0 = Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "config");
-    }
-
-    @Retention(RetentionPolicy.RUNTIME)
-    @Target(ElementType.FIELD)
-    public @interface FormatString {
-        char[] value();
-    }
-
-    @Retention(RetentionPolicy.RUNTIME)
-    @Target(ElementType.FIELD)
-    public @interface Registry {
-        Class<?> registry();
-
-        String i18n();
     }
 }
