@@ -4,15 +4,11 @@ import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
-import java.lang.reflect.Field;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-import com.mojang.serialization.DataResult;
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
 import net.blay09.mods.balm.client.platform.config.ConfigControl;
@@ -24,7 +20,6 @@ import net.blay09.mods.balm.platform.config.reflection.Config;
 import net.blay09.mods.balm.platform.config.reflection.CustomControl;
 import net.blay09.mods.balm.platform.config.reflection.NestedType;
 import net.blay09.mods.balm.platform.config.reflection.ValidateWith;
-import net.blay09.mods.balm.platform.config.schema.ConfigValidator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -37,6 +32,9 @@ import net.minecraft.util.StringRepresentable;
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
+import org.mcaccess.minecraftaccess.utils.config.FormatStringValidator;
+import org.mcaccess.minecraftaccess.utils.config.RegistryOptions;
+import org.mcaccess.minecraftaccess.utils.config.RegistryValidator;
 
 @Config(value = MainClass.MOD_ID, type = "client")
 public class ClientConfig {
@@ -378,66 +376,5 @@ public class ClientConfig {
         Class<?> registry();
 
         String i18n();
-    }
-
-    public static final class RegistryOptions {
-        private final Class<?> registry;
-        private final String i18n;
-
-        public RegistryOptions(Field field) {
-            Registry annotation = field.getAnnotation(Registry.class);
-            if (annotation == null) {
-                throw new IllegalArgumentException("Field " + field.getName() + " is missing @Registry annotation");
-            }
-            registry = annotation.registry();
-            i18n = annotation.i18n();
-        }
-    }
-
-    public static final class FormatStringValidator implements ConfigValidator<String> {
-        private static final Pattern FORMAT_STRING_PLACEHOLDER = Pattern.compile("%(?<type>[^%])");
-        private final char[] placeholders;
-
-        public FormatStringValidator(Field field) {
-            FormatString annotation = field.getAnnotation(FormatString.class);
-            if (annotation == null) {
-                throw new IllegalArgumentException("Field " + field.getName() + " is missing @FormatString annotation");
-            }
-            placeholders = annotation.value();
-        }
-
-        @Override
-        public DataResult<String> validate(String value) {
-            Matcher matcher = FORMAT_STRING_PLACEHOLDER.matcher(value);
-            for (char type : placeholders) {
-                if (!matcher.find() || !Objects.equals(matcher.group("type"), String.valueOf(type))) {
-                    return DataResult.error(() -> I18n.get("minecraft_access.config.invalid_format_string"));
-                }
-            }
-            if (matcher.find()) {
-                return DataResult.error(() -> I18n.get("minecraft_access.config.invalid_format_string"));
-            }
-            return DataResult.success(value);
-        }
-    }
-
-    public static final class RegistryValidator implements ConfigValidator<Identifier> {
-        private final Class<?> registry;
-
-        public RegistryValidator(Field field) {
-            Registry annotation = field.getAnnotation(Registry.class);
-            if (annotation == null) {
-                throw new IllegalArgumentException("Field " + field.getName() + " is missing @Registry annotation");
-            }
-            registry = annotation.registry();
-        }
-
-        @Override
-        public DataResult<Identifier> validate(Identifier value) {
-            if (!MainClass.registry(registry).containsKey(value)) {
-                return DataResult.error(() -> "Invalid registry value: " + value);
-            }
-            return DataResult.success(value);
-        }
     }
 }
