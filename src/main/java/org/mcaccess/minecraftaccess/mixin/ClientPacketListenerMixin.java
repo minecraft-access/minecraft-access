@@ -39,11 +39,11 @@ abstract class ClientPacketListenerMixin implements TickablePacketListener, Clie
         if (config.pickedUpItemNarration == ClientConfig.PickedUpItemNarration.ALWAYS
                 || config.pickedUpItemNarration == ClientConfig.PickedUpItemNarration.WHEN_FISHING
                 && player.getMainHandItem().getItem() instanceof FishingRodItem) {
-            int cId = packet.getPlayerId();
+            int cId = packet.playerId();
             int pId = player.getId();
             // Is this item picked by "me" or other players?
             if (cId == pId) {
-                Entity entity = level.getEntity(packet.getItemId());
+                Entity entity = level.getEntity(packet.itemId());
                 // This item might be an ExperienceOrbEntity and we don't want to narrate this sort of thing.
                 if (entity instanceof ItemEntity itemEntity) {
                     String name = I18n.get(itemEntity.getItem().getItem().getDescriptionId());

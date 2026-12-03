@@ -90,7 +90,7 @@ public enum BuiltinEntityPOIGroups {
     )),
     DISPLAY(new POIGroup<>(
             "minecraft_access.point_of_interest.group.display",
-            new POIGroup.Sound(SoundEvents.UI_TOAST_IN, 1.0f),
+            new POIGroup.Sound(SoundEvents.UI_TOAST_IN.value(), 1.0f),
             Display.class::isInstance
     ));
 
