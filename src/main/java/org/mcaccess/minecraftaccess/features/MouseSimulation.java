@@ -9,8 +9,6 @@ import net.blay09.mods.kuma.api.ManagedKeyMapping;
 import net.blay09.mods.kuma.api.ScreenInputEvent;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.MultiLineEditBox;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.resources.Identifier;
@@ -100,7 +98,6 @@ public class MouseSimulation implements BalmClientModule {
         keyScrollUp = Kuma.createKeyMapping(Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "mouse_simulation.scroll/up"))
                 .withDefault(InputBinding.key(InputConstants.KEY_SEMICOLON))
                 .enableKeyRepeat()
-                .ignoreScreenFocus()
                 .overrideCategory(KeyMappingCategories.MOUSE_SIMULATION)
                 .handleWorldInput(event -> {
                     if (event.keyMapping().isDown() && canScroll(lastScrollUpTime)) {
@@ -115,7 +112,6 @@ public class MouseSimulation implements BalmClientModule {
         keyScrollDown = Kuma.createKeyMapping(Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "mouse_simulation.scroll/down"))
                 .withDefault(InputBinding.key(InputConstants.KEY_APOSTROPHE))
                 .enableKeyRepeat()
-                .ignoreScreenFocus()
                 .overrideCategory(KeyMappingCategories.MOUSE_SIMULATION)
                 .handleWorldInput(event -> {
                     if (event.keyMapping().isDown() && canScroll(lastScrollDownTime)) {
@@ -170,11 +166,6 @@ public class MouseSimulation implements BalmClientModule {
     }
 
     private boolean handleScreenScroll(ScreenInputEvent event, double offset, boolean isUp) {
-        GuiEventListener focused = event.getFocusedElement();
-        if (focused instanceof EditBox || focused instanceof MultiLineEditBox) {
-            return false;
-        }
-
         long lastTime = isUp ? lastScrollUpTime : lastScrollDownTime;
         if (!canScroll(lastTime)) {
             return true;
@@ -182,6 +173,7 @@ public class MouseSimulation implements BalmClientModule {
 
         double x = event.mouseX();
         double y = event.mouseY();
+        GuiEventListener focused = event.getFocusedElement();
         if (focused != null) {
             ScreenRectangle rect = focused.getRectangle();
             x = rect.left() + rect.width() / 2.0;
