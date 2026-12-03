@@ -20,8 +20,6 @@
         "ClientTextTooltipAccessor",
         "EditBoxMixin",
         "EyeOfEnderMixin",
-        "GameModeIconAccessor",
-        "GameModeSwitcherScreenMixin",
         "GameNarratorAccessor",
         "GameNarratorMixin",
         "GuiGraphicsExtractorMixin",

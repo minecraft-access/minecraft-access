@@ -8,9 +8,6 @@ import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.MultiLineEditBox;
-import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.Identifier;
@@ -35,14 +32,7 @@ public class InventoryControls implements BalmClientModule {
         Kuma.createKeyMapping(Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "inventory_controls.narrate_menu_info"))
                 .withDefault(InputBinding.key(InputConstants.KEY_U))
                 .overrideCategory(KeyMappingCategories.INVENTORY_CONTROLS)
-                .ignoreScreenFocus()
-                .handleScreenInput(e -> {
-                    GuiEventListener focused = e.getFocusedElement();
-                    if (focused instanceof EditBox || focused instanceof MultiLineEditBox) {
-                        return false;
-                    }
-                    return e.screen() instanceof MenuAccess<?> menuAccess && narrateMenuInfo(menuAccess.getMenu());
-                })
+                .handleScreenInput(e -> e.screen() instanceof MenuAccess<?> menuAccess && narrateMenuInfo(menuAccess.getMenu()))
                 .build();
     }
 
