@@ -30,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-final class RegistrySelectionScreen extends Screen {
+final class RegistryReorderable extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<List<Identifier>> binding;
     private final Class<?> registry;
@@ -40,7 +40,7 @@ final class RegistrySelectionScreen extends Screen {
     private SelectionList availableList;
     private SelectionList selectedList;
 
-    RegistrySelectionScreen(
+    RegistryReorderable(
             @Nullable Screen previous,
             Component title,
             ConfigControlBinding<List<Identifier>> binding,
@@ -61,11 +61,11 @@ final class RegistrySelectionScreen extends Screen {
         availableList = addRenderableWidget(new SelectionList(false));
         selectedList = addRenderableWidget(new SelectionList(true));
         LinearLayout footer = layout.addToFooter(LinearLayout.horizontal().spacing(8));
-        footer.addChild(Button.builder(CommonComponents.GUI_CANCEL, _ -> onClose()).build());
         footer.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> {
             binding.set(List.copyOf(selection));
             onClose();
         }).build());
+        footer.addChild(Button.builder(CommonComponents.GUI_CANCEL, _ -> onClose()).build());
         layout.visitWidgets(this::addRenderableWidget);
         repositionElements();
     }
@@ -86,7 +86,7 @@ final class RegistrySelectionScreen extends Screen {
         private final boolean isSelectedList;
 
         private SelectionList(boolean isSelectedList) {
-            super(RegistrySelectionScreen.this.minecraft, 200, layout.getContentHeight(), layout.getHeaderHeight(), 36);
+            super(RegistryReorderable.this.minecraft, 200, layout.getContentHeight(), layout.getHeaderHeight(), 36);
             this.isSelectedList = isSelectedList;
             update();
         }

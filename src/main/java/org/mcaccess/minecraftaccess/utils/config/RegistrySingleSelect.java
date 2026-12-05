@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-final class RegistrySingleSelectionScreen extends Screen {
+final class RegistrySingleSelect extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<Identifier> binding;
     private final Class<?> registry;
@@ -36,7 +36,7 @@ final class RegistrySingleSelectionScreen extends Screen {
     private SelectionList selectionList;
     private Button doneButton;
 
-    RegistrySingleSelectionScreen(
+    RegistrySingleSelect(
             @Nullable Screen previous,
             Component title,
             ConfigControlBinding<Identifier> binding,
@@ -91,8 +91,8 @@ final class RegistrySingleSelectionScreen extends Screen {
     private final class SelectionList extends ObjectSelectionList<SelectionList.RegistryEntry> {
         private SelectionList() {
             super(
-                    RegistrySingleSelectionScreen.this.minecraft,
-                    RegistrySingleSelectionScreen.this.width,
+                    RegistrySingleSelect.this.minecraft,
+                    RegistrySingleSelect.this.width,
                     layout.getContentHeight(),
                     layout.getHeaderHeight(),
                     16

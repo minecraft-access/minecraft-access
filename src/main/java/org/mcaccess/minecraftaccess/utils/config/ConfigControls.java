@@ -19,7 +19,7 @@ public final class ConfigControls {
                         Component label = context.label(binding.property());
                         Component message = Component.translatable(binding.get().toLanguageKey(options.i18n()));
                         return Button.builder(message, _ -> Minecraft.getInstance().gui.setScreen(
-                                        new RegistrySingleSelectionScreen(Minecraft.getInstance().gui.screen(), label, binding, options)
+                                        new RegistrySingleSelect(Minecraft.getInstance().gui.screen(), label, binding, options)
                                 ))
                                 .width(context.entryWidth())
                                 .createNarration(it -> CommonComponents.joinForNarration(label, it.get()))
@@ -35,7 +35,7 @@ public final class ConfigControls {
                         Component label = context.label(binding.property());
                         Component message = Component.translatable("minecraft_access.other.selected", binding.get().size());
                         return Button.builder(message, _ -> Minecraft.getInstance().gui.setScreen(
-                                        new RegistrySelectionScreen(Minecraft.getInstance().gui.screen(), label, binding, options)
+                                        new RegistryReorderable(Minecraft.getInstance().gui.screen(), label, binding, options)
                                 ))
                                 .width(context.entryWidth())
                                 .createNarration(it -> CommonComponents.joinForNarration(label, it.get()))
