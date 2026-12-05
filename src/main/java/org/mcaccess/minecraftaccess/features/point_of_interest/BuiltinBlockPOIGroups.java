@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 
 public enum BuiltinBlockPOIGroups {
     ORE(new POIGroup<>(
@@ -84,7 +84,7 @@ public enum BuiltinBlockPOIGroups {
             pos -> {
                 assert Minecraft.getInstance().level != null;
                 assert Minecraft.getInstance().player != null;
-                return Config.getInstance().poi.blocks.detectFluidBlocks
+                return ClientConfig.getInstance().poiBlocks.detectFluidBlocks
                         && Minecraft.getInstance().level.getFluidState(pos).isFull()
                         && !isPlayerInOrOnFluid();
             }
