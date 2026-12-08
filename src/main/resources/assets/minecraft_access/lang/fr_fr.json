@@ -89,5 +89,6 @@
     "text.autoconfig.minecraft-access.option.poi.blocks.range": "Portée",
     "text.autoconfig.minecraft-access.option.poi.blocks.volume": "Volume",
     "text.autoconfig.minecraft-access.option.poi.entities.range": "Portée",
-    "text.autoconfig.minecraft-access.option.poi.entities.volume": "Volume"
+    "text.autoconfig.minecraft-access.option.poi.entities.volume": "Volume",
+    "text.autoconfig.minecraft-access.title": "Paramètre de l'Accès Minecraft"
 }
