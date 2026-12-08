@@ -14,8 +14,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.gui.narration.NarratedElementType;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
@@ -30,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-final class RegistryReorderable extends Screen {
+public final class RegistryReorderable extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<List<Identifier>> binding;
     private final Class<?> registry;
@@ -138,20 +136,6 @@ final class RegistryReorderable extends Screen {
                 return entry != null ? ComponentPath.path(this, ComponentPath.leaf(entry)) : null;
             }
             return super.nextFocusPath(navigationEvent);
-        }
-
-        @Override
-        public void updateWidgetNarration(NarrationElementOutput output) {
-            BaseEntry narrated = minecraft.getLastInputType().isKeyboard()
-                    ? getSelected()
-                    : Objects.requireNonNullElseGet(getHovered(), this::getSelected);
-            if (narrated != null) {
-                narrateListElementPosition(output.nest(), narrated);
-                narrated.updateNarration(output);
-            }
-            if (isFocused()) {
-                output.add(NarratedElementType.USAGE, Component.translatable("narration.selection.usage"));
-            }
         }
 
         @Override

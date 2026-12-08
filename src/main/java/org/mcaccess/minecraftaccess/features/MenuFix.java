@@ -37,6 +37,8 @@ import org.jetbrains.annotations.NotNull;
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
+import org.mcaccess.minecraftaccess.utils.config.RegistryReorderable;
+import org.mcaccess.minecraftaccess.utils.config.RegistrySingleSelect;
 import org.mcaccess.minecraftaccess.utils.system.MouseUtils;
 
 /**
@@ -66,7 +68,9 @@ public final class MenuFix implements BalmClientModule {
             EditWorldScreen.class,
             JoinMultiplayerScreen.class,
             DirectJoinServerScreen.class,
-            ManageServerScreen.class
+            ManageServerScreen.class,
+            RegistryReorderable.class,
+            RegistrySingleSelect.class
     );
 
     @Override
