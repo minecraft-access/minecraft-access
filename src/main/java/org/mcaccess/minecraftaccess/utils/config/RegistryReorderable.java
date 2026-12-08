@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 import net.blay09.mods.balm.platform.config.schema.ConfigControlBinding;
 import net.minecraft.ChatFormatting;
@@ -92,7 +93,9 @@ public final class RegistryReorderable extends Screen {
         private void update() {
             boolean wasFocused = isFocused();
             int previousIndex = children().indexOf(getFocused());
-            Identifier focussed = getFocused() instanceof RegistryEntry registryEntry ? registryEntry.value : null;
+            Optional<Identifier> focused = getFocused() instanceof RegistryEntry registryEntry
+                    ? Optional.of(registryEntry.value)
+                    : Optional.empty();
             clearEntries();
             addEntry(new HeadingEntry(
                             Component.translatable(isSelectedList ? "pack.selected.title" : "pack.available.title")
@@ -112,14 +115,11 @@ public final class RegistryReorderable extends Screen {
                         .forEachOrdered(this::addEntry);
             }
             if (wasFocused) {
-                BaseEntry target = focussed == null ? null : children().stream()
-                        .filter(entry -> entry instanceof RegistryEntry registryEntry && Objects.equals(registryEntry.value, focussed))
-                        .findAny()
-                        .orElse(null);
-                if (target == null && !children().isEmpty()) {
-                    target = children().get(Math.clamp(previousIndex, 0, children().size() - 1));
-                }
-                setFocused(target);
+                setFocused(focused
+                        .flatMap(value -> children().stream()
+                                .filter(entry -> entry instanceof RegistryEntry registryEntry && Objects.equals(registryEntry.value, value))
+                                .findAny())
+                        .orElseGet(() -> children().get(Math.clamp(previousIndex, 0, children().size() - 1))));
             } else {
                 setFocused(null);
             }
