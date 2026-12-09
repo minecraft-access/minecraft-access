@@ -11,7 +11,7 @@ authors = "Shoaib, TheSuperGamer20578, BrailleBennett, and contributors"
 description = '''
 A mod that helps visually impaired players play Minecraft.
 '''
-logoFile = "logo-mc-access.png"
+iconFile = "logo-mc-access.png"
 modUrl = "https://modrinth.com/mod/jGzXyfdm/"
 displayURL = "https://mcaccess.org/"
 
