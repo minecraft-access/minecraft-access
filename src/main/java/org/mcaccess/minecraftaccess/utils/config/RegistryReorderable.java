@@ -9,13 +9,11 @@ import java.util.Optional;
 import net.blay09.mods.balm.platform.config.schema.ConfigControlBinding;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -124,18 +122,6 @@ public final class RegistryReorderable extends Screen {
                 setFocused(null);
             }
             refreshScrollAmount();
-        }
-
-        @Override
-        public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent) {
-            if (getItemCount() == 0) {
-                return null;
-            }
-            if (isFocused() && navigationEvent instanceof FocusNavigationEvent.ArrowNavigation arrowNavigation) {
-                BaseEntry entry = nextEntry(arrowNavigation.direction());
-                return entry != null ? ComponentPath.path(this, ComponentPath.leaf(entry)) : null;
-            }
-            return super.nextFocusPath(navigationEvent);
         }
 
         @Override
