@@ -10,6 +10,7 @@ import net.blay09.mods.balm.platform.config.schema.ConfigControlBinding;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
@@ -17,7 +18,6 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -154,7 +154,7 @@ public final class RegistryReorderable extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, boolean isHovering) {
                 guiGraphicsExtractor.centeredText(minecraft.font, text, getX() + getWidth() / 2, getContentYMiddle() - minecraft.font.lineHeight / 2, -1);
             }
         }
@@ -198,14 +198,14 @@ public final class RegistryReorderable extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, boolean isHovering) {
                 guiGraphicsExtractor.text(minecraft.font, getNarration(), getContentX() + 34, getContentYMiddle() - minecraft.font.lineHeight / 2, -1);
 
-                int relativeX = mouseX - getContentX();
-                int relativeY = mouseY - getContentY();
+                int relativeX = guiGraphicsExtractor.mouseX() - getContentX();
+                int relativeY = guiGraphicsExtractor.mouseY() - getContentY();
                 if (isSelectedList) {
                     guiGraphicsExtractor.blitSprite(
-                            RenderPipelines.GUI_TEXTURED,
+                            GuiPipeline.TEXTURED,
                             isHovering && relativeX < 16
                                     ? Identifier.withDefaultNamespace("transferable_list/unselect_highlighted")
                                     : Identifier.withDefaultNamespace("transferable_list/unselect"),
@@ -214,7 +214,7 @@ public final class RegistryReorderable extends Screen {
                     );
                     if (!Objects.equals(selection.getFirst(), value)) {
                         guiGraphicsExtractor.blitSprite(
-                                RenderPipelines.GUI_TEXTURED,
+                                GuiPipeline.TEXTURED,
                                 isHovering && relativeX > 16 && relativeX < 32 && relativeY < 16
                                         ? Identifier.withDefaultNamespace("transferable_list/move_up_highlighted")
                                         : Identifier.withDefaultNamespace("transferable_list/move_up"),
@@ -224,7 +224,7 @@ public final class RegistryReorderable extends Screen {
                     }
                     if (!Objects.equals(selection.getLast(), value)) {
                         guiGraphicsExtractor.blitSprite(
-                                RenderPipelines.GUI_TEXTURED,
+                                GuiPipeline.TEXTURED,
                                 isHovering && relativeX > 16 && relativeX < 32 && relativeY > 16
                                         ? Identifier.withDefaultNamespace("transferable_list/move_down_highlighted")
                                         : Identifier.withDefaultNamespace("transferable_list/move_down"),
@@ -234,7 +234,7 @@ public final class RegistryReorderable extends Screen {
                     }
                 } else {
                     guiGraphicsExtractor.blitSprite(
-                            RenderPipelines.GUI_TEXTURED,
+                            GuiPipeline.TEXTURED,
                             isHovering && relativeX < 32
                                     ? Identifier.withDefaultNamespace("transferable_list/select_highlighted")
                                     : Identifier.withDefaultNamespace("transferable_list/select"),
