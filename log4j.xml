@@ -13,8 +13,9 @@
             <AppenderRef ref="ServerGuiConsole" level="INFO"/>
         </Root>
         <Logger name="org.mcaccess.minecraftaccess" level="DEBUG"/>
+        <Logger name="org.mcaccess.minecraftaccess.addon" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.compat" level="DEBUG"/>
-        <Logger name="org.mcaccess.minecraftaccess.features.access_menu" level="DEBUG"/>
+        <Logger name="org.mcaccess.minecraftaccess.features.AccessMenu" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.AutoLibrarySetup" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.BiomeIndicator" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.CameraControls" level="DEBUG"/>
@@ -22,12 +23,12 @@
         <Logger name="org.mcaccess.minecraftaccess.features.HUDStatus" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.InventoryControls" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.MouseSimulation" level="DEBUG"/>
-        <Logger name="org.mcaccess.minecraftaccess.features.narrate_crosshair  " level="DEBUG"/>
+        <Logger name="org.mcaccess.minecraftaccess.features.NarrateCrosshair" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.NarrateHeldItem" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.PlayerStatus" level="DEBUG"/>
-        <Logger name="org.mcaccess.minecraftaccess.features.PlayerWarnings" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.point_of_interest" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.PositionNarrator" level="DEBUG"/>
+        <Logger name="org.mcaccess.minecraftaccess.features.TimeIndicator" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.features.XPIndicator" level="DEBUG"/>
         <Logger name="org.mcaccess.minecraftaccess.mixin" level="DEBUG"/>
     </Loggers>
