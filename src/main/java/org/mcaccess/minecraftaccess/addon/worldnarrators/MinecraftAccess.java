@@ -532,8 +532,11 @@ public class MinecraftAccess implements WorldNarrator {
         assert Minecraft.getInstance().level != null;
         FluidState fluidState = Minecraft.getInstance().level.getFluidState(pos);
         Optional<String> fluidName = NarrationUtils.getTranslatedName(fluidState.typeHolder(), "block");
+        if (!fluidState.isSource()) {
+            fluidName = fluidName.map(name -> I18n.get("minecraft_access.read_crosshair.flowing", name));
+        }
         int level = fluidState.getAmount();
         String levelString = level < 8 ? I18n.get("minecraft_access.read_crosshair.fluid_level", level) : "";
-        return fluidName.map(name -> String.format("%s %s", name, levelString)).orElse(levelString);
+        return fluidName.map(name -> name + levelString).orElse(levelString);
     }
 }
