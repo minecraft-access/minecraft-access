@@ -13,8 +13,6 @@ This mod supports:
 * Game version `1.19.3` and later
 * On [Fabric] and [NeoForge] mod loaders
 * On Windows, Linux, and MacOS operating systems
-  (on MacOS you may need to use an external monitor or decrease the GUI scale for inventory controls to work,
-  but this is being worked on)
 * On [Pojav Launcher] on iOS (Android is not supported yet)
 * Works despite the language setting of the game
   (though the mod-specific narration will [fall back to English][i18n-fallback]

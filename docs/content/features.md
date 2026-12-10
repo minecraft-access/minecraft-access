@@ -55,10 +55,6 @@ such as `Pig`, `Cow`, `Grass Block Up`, `Stone North`.
 For functional blocks or entities with multiple forms, the mod will also speak current state of the block,
 such as `Ripe Wheat Crops Up`, `White Sheep Shearable`, `Opened Oak Door South`, `Powered Dispenser West Facing East`.
 
-According to the [wiki][breaking], the breaking distance in survival mode is 4.5 blocks (in Java Edition),
-but the `ReadCrosshair` feature will speak targets at most 6 blocks away.
-So if the mod says something, but you can't interact with it, move forward a little closer to it.
-
 See also: [Configuration]({{% relref "/config#read-crosshair" %}})
 
 ### Relative Position Sound Cue
@@ -81,50 +77,6 @@ you can disable the announcement of grass blocks from the narration
 by setting the mode to blacklist and adding grass as a phrase.
 
 See also: [Configuration]({{% relref "/config#partial-speaking" %}})
-
-## Inventory Controls
-
-This feature allows you to operate various screens using the keyboard instead of the mouse.
-In fact, this is a feature that makes almost all screens accessible, not just the inventory screen.
-The vast majority of screens contain operations for transferring and using items,
-so it's appropriate to call this feature `Inventory Controls`.
-
-We divide the various parts of each screen into different slot groups, following the original design of the screens.
-One slot group contains one or more slots,
-arranged in a grid shape, each of which may be empty or contain one type of items (one stack at max).
-You can switch focused group, move to different slots within a group,
-or pick up items from slots in one group and place them into slots in another group (to transfer or use them).
-
-Use the mouse simulation keys in the [`Mouse Simulation`](#mouse-simulation) feature to preform operations such as item
-transferring and button clicking.
-The left mouse button will pick up and put down the full number of items in the slot.
-The right mouse button will pick up half of the items or put one item down if you're already holding a compatible item.
-The middle mouse key can be used in creative mode to pick up a full stack of items from the creative inventory item
-list.
-The mod will speak what is currently in the slot, such as `Empty Slot` or `64 Stone`.
-When you pick up the full number of items in a slot,
-the mod will speak `Empty Slot` to represent the current state of the slot.
-When you try to place items in an occupied slot,
-it will instead swap with the items already in the slot,
-resulting in the items in the slot being placed onto your cursor.
-
-Please note that:
-
-1. Item speaking in `Scrollable Recipes Group` under the `Crafting Screen` will be delayed about one second,
-   please wait after pressing the move slot key to hear the item name.
-2. In the `Scrollable Recipes Group` on the `Crafting Screen`, except the first page,
-   sometimes you will hear nothing while you're moving between slots.
-   It's best to keep items you want to craft within the first page of the recipe book by moving unused items out of your
-   inventory.
-3. After you put things into an [Anvil], the cursor will be automatically focused onto the rename input text field,
-   all you need to do is press the `Enter` key to go back to slot selection.
-4. Servers will build custom inventory screens to serve as special option menus,
-   some servers like hypixel will continuously change the option (item) names,
-   which will cause this mod to continuously speak the changed item name.
-   Disable the `Speak Focused Slot Changes` config to solve this problem.
-
-See also: [Configuration]({{% relref "/config#inventory-controls" %}}),
-[Keybindings]({{% relref "/keybindings#inventory-controls" %}})
 
 ## Points of Interest
 
@@ -200,7 +152,7 @@ See also: [Configuration]({{% relref "/config#entitiesblocks-locking" %}}),
 ### POI Marking
 
 Sometimes you may need to search for a special type of block that is not in the pre-configured list.
-You can mark the type while you’re pointing at it (with your crosshair).
+You can mark the type while it is selected in the object tracker.
 You can set the mod to only scan and notify for marked types
 or suppress scanning and notifying for pre-configured types.
 
@@ -228,7 +180,7 @@ so you will need to bind the ones you want to use yourself.
 
 | Function                              | Description                                                                                                                                        |
 |---------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1. Block and fluid target information | Speak the name and information of the targeted block, the range (20 blocks) is much more than the `Read Crosshair` triggering distance (6 blocks). |
+| 1. Block and fluid target information | Speak the name and information of the targeted block, the range (20 blocks) is much more than the `Read Crosshair` triggering distance. |
 | 2. Block and fluid target position    | Speak the x y z position of the targeted block                                                                                                     |
 | 3. Light level                        | Speak the [light] level of the player's position                                                                                                   |
 | 4. Find Closest Water Source          | Find the closest [water] source block in the set range, play a [Item plops] bubbling sound at target position                                      |
@@ -251,8 +203,7 @@ Some features that help you understand the status of the character you control.
 Minecraft has a built-in [absolute coordinate system][coordinates], x-axis for the longitude, z for the latitude,
 and y for the elevation. This feature provides keystrokes to read out coordinates.
 
-See also: [Configuration]({{% relref "/config#position-narrator" %}}),
-[Keybindings]({{% relref "/keybindings#position-narrator" %}})
+See also: [Keybindings]({{% relref "/keybindings#position-narrator" %}})
 
 ### Player Status
 
@@ -260,8 +211,8 @@ This feature adds a key to speak your current status,
 which includes things like health, hunger, armor, air remaining (if in water), etc.
 The mod will automatically speak gaining and losing effects.
 
-See also: [Configuration]({{% relref "/config#health-n-hunger" %}}),
-[Keybindings]({{% relref "/keybindings#player-status" %}})
+See also: [Configuration]({{% relref "/config#player-warnings" %}}),
+[Keybindings]({{% relref "/keybindings#speak-player-status" %}})
 
 ### Player Warnings
 
@@ -287,26 +238,19 @@ The content of one command suggestion narration will be like
 `{the order of focused suggestion}x{total number of suggestions} {suggestion} selected`,
 the format can be customized in the config.
 
-See also: [Configuration]({{% relref "/config#other-configurations" %}})
+See also: [Configuration]({{% relref "/config#general" %}})
 
 ## Other Small Features
 
 Some small features that are automatically triggered based on your actions.
 
-See also: [Configuration]({{% relref "/config#general" %}}), [Keybindings]({{% relref "/keybindings#general" %}})
-
-### Menu Fix
-
-This mod will automatically move the cursor position aside when opening certain menus to prevent narrate unnecessary
-contents under the cursor.
-You can close this feature in the configuration if you have some sight and find it annoying.
+See also: [Configuration]({{% relref "/config#general" %}})
 
 ### Speak Held Item
 
 When you switch held items, speak the name and number of items in your hand (main hand only).
-The item [durability] information is included.
 If you feel that continuous item count reporting is annoying,
-you can disable it in the [configuration]({{% relref "/config#other-configurations" %}}).
+you can disable it in the [configuration]({{% relref "/config#features" %}}).
 
 ### Biome Indicator
 
@@ -344,7 +288,7 @@ for example, in hypixel it shows extra `health, defense, mana` values of players
 When you feel like the mod is repeating action bar messages,
 that's because the messages are partially updated but the mod will speak the whole sentence,
 try enabling the `Only Speak Action Bar Updates` config in the
-[configuration]({{% relref "/config#other-configurations" %}})
+[configuration]({{% relref "/config#features" %}})
 and find what you like the most.
 
 ### I18N Fallback Mechanism
@@ -361,8 +305,6 @@ since you can still benefit from the translation of the game's original text, su
 [discord]: https://discord.mcaccess.org/
 [issues]: https://github.com/minecraft-access/minecraft-access/issues
 [sounds]: {{% relref "/sounds" %}}
-[breaking]: https://minecraft.wiki/w/Breaking#Basics_of_breaking
-[Anvil]: https://minecraft.wiki/w/Anvil
 [door]: https://minecraft.wiki/w/Door
 [piston]: https://minecraft.wiki/w/Piston
 [light]: https://minecraft.wiki/w/Light
@@ -380,6 +322,5 @@ since you can still benefit from the translation of the game's original text, su
 [chat]: https://minecraft.wiki/w/Chat
 [Command Block Screen]: https://minecraft.wiki/w/Command_Block#Modification
 [command]: https://minecraft.wiki/w/Commands
-[durability]: https://minecraft.wiki/w/Durability
 [Social Interactions Screen]: https://minecraft.wiki/w/Social_interactions
 [action bar]: https://minecraft.wiki/w/Commands/title
