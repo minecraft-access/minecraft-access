@@ -48,6 +48,7 @@
         "NarrationThunkAccessor",
         "NarrationThunkMixin",
         "NowPlayingToastMixin",
+        "ObjectSelectionListMixin",
         "OptionsMixin",
         "RecipeBookComponentAccessor",
         "RecipeBookPageAccessor",
