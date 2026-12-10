@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-public final class RegistryReorderable extends Screen {
+final class RegistryReorderable extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<List<Identifier>> binding;
     private final Class<?> registry;

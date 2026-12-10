@@ -9,21 +9,21 @@ import net.minecraft.world.phys.Vec3;
  * so that we can use it for the locking position.
  * See also: {@link NonCubeBlockAbsolutePositions}
  */
-public class BlockPos3d extends BlockPos {
+class BlockPos3d extends BlockPos {
     @Getter
     private final Vec3 accuratePosition;
 
-    public BlockPos3d(Vec3 position) {
+    BlockPos3d(Vec3 position) {
         super((int) position.x, (int) position.y, (int) position.z);
         accuratePosition = position;
     }
 
-    public BlockPos3d(BlockPos position) {
+    BlockPos3d(BlockPos position) {
         super(position.getX(), position.getY(), position.getZ());
         accuratePosition = Vec3.atCenterOf(position);
     }
 
-    public BlockPos3d(BlockPos position, Vec3 accuratePosition) {
+    BlockPos3d(BlockPos position, Vec3 accuratePosition) {
         super(position.getX(), position.getY(), position.getZ());
         this.accuratePosition = accuratePosition;
     }
