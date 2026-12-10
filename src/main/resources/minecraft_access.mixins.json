@@ -35,6 +35,7 @@
         "NowPlayingToastMixin",
         "OptionsMixin",
         "ScreenAccessor",
+        "ScreenMixin",
         "SuggestionsListMixin",
         "SystemToastAccessor",
         "TamableAnimalMixin",
