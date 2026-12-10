@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * @implNote uses DFS algorithm
  */
-public class BlockScanner {
+class BlockScanner {
     private final Set<BlockPos> checked = new HashSet<>();
     private final Consumer<BlockPos> blockConsumer;
 
-    public BlockScanner(Consumer<BlockPos> blockConsumer) {
+    BlockScanner(Consumer<BlockPos> blockConsumer) {
         this.blockConsumer = blockConsumer;
     }
 
