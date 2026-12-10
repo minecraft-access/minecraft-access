@@ -31,7 +31,7 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
  * Scans the area for entities, groups them and plays a sound at their location.
  */
 @Slf4j
-public class POIEntities implements BalmClientModule {
+class POIEntities implements BalmClientModule {
     private final Interval interval = Interval.defaultDelay();
 
     private @Nullable Entity markedEntity = null;

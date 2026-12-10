@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
 
-public enum BuiltinBlockPOIGroups {
+enum BuiltinBlockPOIGroups {
     ORE(new POIGroup<>(
             "minecraft_access.point_of_interest.group.ore",
             new POIGroup.Sound(SoundEvents.ITEM_PICKUP, -5.0f),

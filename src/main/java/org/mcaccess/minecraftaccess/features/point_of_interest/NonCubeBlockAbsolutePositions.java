@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
  * Some blocks do not occupy the entire cube space, and for some of those that can be interacted with (thus need can be locked via POI Locking),
  * we manually calculate the locking position of these blocks (which are usually not the center of the block) by these methods.
  */
-public final class NonCubeBlockAbsolutePositions {
+final class NonCubeBlockAbsolutePositions {
     private NonCubeBlockAbsolutePositions() {
     }
 

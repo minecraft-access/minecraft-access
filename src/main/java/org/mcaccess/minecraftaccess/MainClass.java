@@ -139,11 +139,7 @@ public final class MainClass {
         registrars.registerModule(new NarrateHeldItem());
         registrars.registerModule(new PlayerStatus());
         poiManager = new POIManager();
-        registrars.registerModule(poiManager.lockingHandler);
-        registrars.registerModule(poiManager.objectTracker);
-        registrars.registerModule(poiManager.poiBlocks);
-        registrars.registerModule(poiManager.poiEntities);
-        registrars.registerModule(poiManager.poiMarking);
+        poiManager.registerModules(registrars);
         registrars.registerModule(new PositionNarrator());
         registrars.registerModule(new TimeIndicator());
         registrars.registerModule(new XPIndicator());

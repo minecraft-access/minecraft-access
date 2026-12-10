@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-public final class RegistrySingleSelect extends Screen {
+final class RegistrySingleSelect extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<Identifier> binding;
     private final Class<?> registry;
