@@ -47,8 +47,10 @@ Any type of contribution is welcome:
 This mod as well as other relative things like documentation are distributed under the [GPL-3.0 license](./LICENSE).
 Here are licenses of modules that this mod packages into its jar file for distribution convenience:
 
-- **cloth-config**:
-  [GNU Lesser General Public License 3.0](https://github.com/shedaniel/cloth-config/blob/v8/LICENSE.md)
+- **fabric-api**:
+  [Apache License 2.0](https://github.com/FabricMC/fabric-api/blob/HEAD/LICENSE)
+- **balm**:
+  [Apache License 2.0](https://github.com/TwelveIterations/Balm/blob/HEAD/LICENSE) (with project-specific exceptions for forks and icons)
 
 [Weblate]: https://hosted.weblate.org/engage/minecraft-access/
 [Minecraft]: https://minecraft.net
