@@ -31,7 +31,7 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
  * Scans the area to find exposed ore blocks, doors, buttons, ladders, etc., groups them and plays a sound only at ore blocks.
  */
 @Slf4j
-public class POIBlocks implements BalmClientModule {
+class POIBlocks implements BalmClientModule {
     private final Interval interval = Interval.defaultDelay();
     private @Nullable Block markedBlock = null;
 

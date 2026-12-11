@@ -2,9 +2,7 @@
 title: "Mod Setup"
 ---
 
-Currently, this mod supports the Windows, Linux, and MacOS operating systems
-(on MacOS you may need to use an external monitor or decrease the GUI scale for inventory controls to work, but this is
-being worked on).
+Currently, this mod supports the Windows, Linux, and MacOS operating systems.
 The latest version of this mod (as well as other mod dependencies) can be downloaded at the [releases page].
 
 
@@ -267,10 +265,10 @@ Changing your default speech rate will not affect Minecraft Access, so you must 
 
 1. Open Minecraft and enter a world
 2. Press F4 followed by 0 to open the config menu
-3. Press Control+Tab until you hear "Speech Tab"
-4. Press tab until you hear "Speech Rate (MacOS)"
-5. Type in a new percentage and press tab
-6. Exit the config menu by pressing escape
+3. Navigate to and select "Speech"
+4. Navigate to "Speech rate (MacOS)"
+5. Type in a new percentage
+6. Save and exit the config menu
 
 ## Update the Game and Mods
 For [Fabric](#install-fabric),

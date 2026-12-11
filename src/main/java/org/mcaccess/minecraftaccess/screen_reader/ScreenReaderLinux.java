@@ -13,7 +13,7 @@ import com.sun.jna.Structure;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class ScreenReaderLinux implements ScreenReaderInterface {
+class ScreenReaderLinux implements ScreenReaderInterface {
     private LibSpeechdWrapperInterface mainInstance = null;
 
     @Override

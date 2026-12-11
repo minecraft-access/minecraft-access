@@ -30,7 +30,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.entity.vehicle.VehicleEntity;
 
-public enum BuiltinEntityPOIGroups {
+enum BuiltinEntityPOIGroups {
     BOSS(new POIGroup<>(
             "minecraft_access.point_of_interest.group.boss",
             new POIGroup.Sound(SoundEvents.NOTE_BLOCK_PLING.value(), 2.0f),
@@ -107,7 +107,7 @@ public enum BuiltinEntityPOIGroups {
     )),
     DISPLAY(new POIGroup<>(
             "minecraft_access.point_of_interest.group.display",
-            new POIGroup.Sound(SoundEvents.UI_TOAST_IN, 1.0f),
+            new POIGroup.Sound(SoundEvents.UI_TOAST_IN.value(), 1.0f),
             Display.class::isInstance
     ));
 

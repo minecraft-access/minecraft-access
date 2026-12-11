@@ -12,6 +12,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.NotNull;
@@ -56,7 +57,7 @@ abstract class SubCategoryListEntryMixin extends TooltipListEntry<List<AbstractC
     }
 
     @Override
-    public @NotNull NarratableEntry.NarrationPriority narrationPriority() {
+    public @NotNull NarratableEntry.NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
         return getParent().isFocused() && isFocused() ? NarrationPriority.FOCUSED : NarrationPriority.NONE;
     }
 

@@ -26,20 +26,20 @@ import org.slf4j.LoggerFactory;
 import org.mcaccess.minecraftaccess.MainClass;
 
 @Slf4j
-public class POIGroup<T> {
+class POIGroup<T> {
     private final String nameTranslateKey;
     private final Sound sound;
 
     private final Predicate<T> predicate;
     private final List<T> items = new ArrayList<>();
 
-    public POIGroup(String nameTranslateKey, Sound sound, Predicate<T> predicate) {
+    POIGroup(String nameTranslateKey, Sound sound, Predicate<T> predicate) {
         this.nameTranslateKey = nameTranslateKey;
         this.sound = sound;
         this.predicate = predicate;
     }
 
-    public POIGroup(String nameTranslateKey, Predicate<T> predicate) {
+    POIGroup(String nameTranslateKey, Predicate<T> predicate) {
         this(nameTranslateKey, new Sound(null, 0), predicate);
     }
 
@@ -103,7 +103,7 @@ public class POIGroup<T> {
         }
     }
 
-    public record Sound(SoundEvent sound, float pitch) {
+    record Sound(SoundEvent sound, float pitch) {
         static Logger log = LoggerFactory.getLogger(POIGroup.Sound.class);
 
         public void play(Vec3 pos, float volume) {

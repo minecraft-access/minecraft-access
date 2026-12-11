@@ -7,9 +7,8 @@ This page contains all the configuration that controls the features on-off and b
 The configuration can be modified in two ways: via the config menu or directly editing the configuration file.
 The `Config Menu` can be opened via opening the `Access Menu` (press F4) then click `Open Config Menu` button,
 or through this mod's settings in mod management menu.
-The configuration file (named as `minecraft_access.json`) can be found in the `{minecraft directory}/config` directory.
+The configuration file (named as `minecraft_access-client.toml`) can be found in the `{minecraft directory}/config` directory.
 You can use Notepad or any text editor to edit the file.
-You can also use online JSON editor like [Json Editor Online], [Json Formatter] or [Code Beautify JSON Online Editor].
 
 If you want to reset the config back to default values, there are reset buttons aside options in the config menu.
 
@@ -17,10 +16,8 @@ If you want to reset the config back to default values, there are reset buttons 
 
 | Configuration           | Default Value | Description                                                                                   |
 |-------------------------|---------------|-----------------------------------------------------------------------------------------------|
-| Enabled                 | true          | Whether to enable this feature                                                                |
 | Normal Rotating Angle   | 22.5          | The rotation angle when we press the camera moving keys                                       |
 | Modified Rotating Angle | 11.25         | The rotation angle when we press the camera moving keys while holding down the `Left Alt` key |
-| Delay (in milliseconds) | 250           | Cooldown between two feature executions                                                       |
 
 See also: [Feature Description]({{% relref "/features#camera-controls" %}}),
 [keybindings]({{% relref "/keybindings#camera-controls" %}})
@@ -29,7 +26,6 @@ See also: [Feature Description]({{% relref "/features#camera-controls" %}}),
 
 | Configuration                  | Default Value | Description                                         |
 |--------------------------------|---------------|-----------------------------------------------------|
-| Enabled                        | true          | Whether to enable this feature                      |
 | Scroll Delay (in milliseconds) | 150           | Cooldown between two mouse wheel scroll simulations |
 
 See also: [Feature Description]({{% relref "/features#mouse-simulation" %}}),
@@ -69,7 +65,6 @@ See also: [Feature Description]({{% relref "/features#relative-position-sound-cu
 | Target Mode     | `block`                                                                                                  | Which type would you like to apply this feature to, either `all`, `entity` or `block`                                  |
 | Targets         | [`slab`,&ZeroWidthSpace;`planks`,&ZeroWidthSpace;`block`,&ZeroWidthSpace;`stone`,&ZeroWidthSpace;`sign`] | Indicated what to be spoken                                                                                            |
 
-The `Targets` config can only be configured in `config.json` file.
 Values are written in Minecraft resource location format, the so-called
 `snake_case` (consists of lowercase letters with underscores).
 For example, the White Bed is written in `white_bed`.
@@ -79,26 +74,6 @@ so please check the correct values in [this wiki link](https://minecraft.wiki/w/
 (expand to show the list by clicking `Blocks[show]` then `Item form's ID[show]`).
 
 See also: [Feature Description]({{% relref "/features#partial-speaking" %}})
-
-## Inventory Controls
-
-| Configuration                                                                             | Default Value | Description                                                                                                                                                        |
-|-------------------------------------------------------------------------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Enabled                                                                                   | true          | Whether to enable this feature                                                                                                                                     |
-| Auto Open Recipe Book                                                                     | true          | Automatically opens the recipe                                                                                                                                     |
-| book on opening the inventory (in creative/survival inventory screen and crafting screen) |               |                                                                                                                                                                    |
-| Row and Column Format in Crafting Input Slots                                             | `%dx%d`       | The speaking format of row and column prefix, two `%d` are representing the position of row and column                                                             |
-| Speak Focused Slot Changes                                                                | true          | Speak if the content of focused slot changes, close it if you hear the mod is continuously repeating changes of item name, some mods like Hypixel will cause that. |
-| Delay (in milliseconds)                                                                   | 250           | Cooldown between two feature executions                                                                                                                            |
-
-Most recipes [require][crafting] their ingredients to be arranged in a specific way on the crafting grid
-(a.k.a. our crafting input group).
-That's how `Row and Column Format in Crafting Input Slots` config can help you,
-you'll hear something like `1x2 Empty Slot` which represent you're locating at row one and column two slot inside the
-crafting input group, and it contains nothing.
-
-See also: [Feature Description]({{% relref "/features#inventory-controls" %}}),
-[keybindings]({{% relref "/keybindings#inventory-controls" %}})
 
 ## Point of Interest
 
@@ -136,7 +111,6 @@ See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
 | Configuration                          | Default Value | Description                                                                  |
 |----------------------------------------|---------------|------------------------------------------------------------------------------|
 | Auto Lock on to Eye of Ender when Used | true          | Automatically lock on to the [Eye of Ender] when used                        |
-| Delay (in milliseconds)                | 100           | Cooldown between two feature executions                                      |
 | Bow aim assist                         | true          | Enable automatic temporary locking onto the nearest monster when using a bow |
 | Aim assist sound                       | true          | Enables audio cues for bow aim assist                                        |
 | Aim assist sound volume                | 0.5           | Controls the volume of the aim assist audio cues                             |
@@ -145,31 +119,7 @@ See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
 
 | Configuration                      | Default Value | Description                                                             |
 |------------------------------------|---------------|-------------------------------------------------------------------------|
-| Enabled                            | true          | Whether to enable this feature                                          |
 | Suppress Other POI When Marking On | true          | When marking on, suppress scanning and notifying on pre-configured ones |
-
-## Position Narrator
-
-These configs are under `General` section in the config file and config menu.
-
-| Configuration            | Default Value      | Description                                                                                          |
-|--------------------------|--------------------|------------------------------------------------------------------------------------------------------|
-| Enable Position Narrator | true               | Whether to enable this feature                                                                       |
-| Position Narrator Format | `{x}x, {y}y, {z}z` | The speaking format of the position, `{x}`, `{y}`, `{z}` represent the corresponding axis's position |
-
-See also: [Feature Description]({{% relref "/features#position-narrator" %}}),
-[keybindings]({{% relref "/keybindings#position-narrator" %}})
-
-## Player Status
-
-This config is under `Features` section in the config file and config menu.
-
-| Configuration       | Default Value | Description                                                                          |
-|---------------------|---------------|--------------------------------------------------------------------------------------|
-| Enable PlayerStatus | true          | Whether to enable this feature and automatically effect gaining and losing narration |
-
-See also: [Feature Description]({{% relref "/features#player-status" %}}),
-[keybindings]({{% relref "/keybindings#player-status" %}})
 
 ## Player Warnings
 
@@ -243,15 +193,10 @@ See also: [Feature Description]({{% relref "/features#access-menu" %}}),
 |----------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Command Suggestion Narrator Format     | `%dx%d %s`    | The speaking format of the command suggestion, two `%d` represent the order of focused suggestion and total number of suggestions, `%s` represents the suggestion content |
 | Use 12 Hour Time Format                | false         | Whether to use 12 hour time format when speaking the time                                                                                                                 |
-| Enable Menu Fix                        | true          | Whether to enable [`Menu Fix`]({{% relref "/features#menu-fix" %}}) feature                                                                                               |
 | Debug Mode                             | true          | Developer config, whether to print debug messages into log                                                                                                                |
 | Multiple Click Speed (in milliseconds) | 750           | The maximum time interval between two keystrokes in multiple click operations like `double-click`                                                                         |
 
 See also: [Feature Description]({{% relref "/features#other-small-features" %}})
 
-[Json Editor Online]: https://jsoneditoronline.org/
-[Json Formatter]: https://jsonformatter.org/json-editor
-[Code Beautify JSON Online Editor]: https://jsonformatter.org/json-editor
-[crafting]: https://minecraft.wiki/w/Crafting
 [Eye of Ender]: https://minecraft.wiki/w/Eye_of_Ender
 [action bar]: https://minecraft.wiki/w/Commands/title

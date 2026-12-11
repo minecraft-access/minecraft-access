@@ -8,7 +8,7 @@ import com.davykager.tolk.Tolk;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class ScreenReaderWindows implements ScreenReaderInterface {
+class ScreenReaderWindows implements ScreenReaderInterface {
     @Override
     public void initializeScreenReader() {
         Path path = Paths.get("Tolk.dll").toAbsolutePath();

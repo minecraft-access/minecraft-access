@@ -23,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
-public final class RegistrySingleSelect extends Screen {
+final class RegistrySingleSelect extends Screen {
     private final @Nullable Screen previous;
     private final ConfigControlBinding<Identifier> binding;
     private final Class<?> registry;
@@ -79,9 +79,9 @@ public final class RegistrySingleSelect extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphicsExtractor) {
         doneButton.active = selectionList.getSelected() != null;
-        super.extractRenderState(guiGraphicsExtractor, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphicsExtractor);
     }
 
     private final class SelectionList extends ObjectSelectionList<SelectionList.RegistryEntry> {
@@ -119,7 +119,7 @@ public final class RegistrySingleSelect extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, int mouseX, int mouseY, boolean isHovering, float partialTick) {
+            public void extractContent(GuiGraphicsExtractor guiGraphicsExtractor, boolean isHovering) {
                 guiGraphicsExtractor.text(minecraft.font, getNarration(), getContentX() + 5, getContentYMiddle() - minecraft.font.lineHeight / 2, -1);
             }
 

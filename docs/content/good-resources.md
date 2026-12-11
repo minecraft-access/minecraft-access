@@ -33,7 +33,6 @@ There are guides about [installing]({{% relref "/setup/basic#install-your-mods" 
       I'm sure this mod consumes resources, so install it only when you're confident in your PC hardware.
     * Jade ([Fabric and NeoForge](https://modrinth.com/mod/jade)):
       Shows/speaks more detailed information about what you are looking at when you press the narration key.
-      You must remap the Jade keys to not conflict with this mod's numpad mappings.
       There is also a fully accessible in-game config menu to change what types of information the mod will narrate.
 
 2. Server side, which you can only use in a single-player game
@@ -238,7 +237,7 @@ or press A or D while walking to move left or right.
 All of these actions are to change the part of the world you’re viewing.
 
 Once you find a log block, you can use the [POI Marking feature]({{% relref "/features#poi-marking" %}}).
-When you’re targeting a log block, press `Ctrl + Y` to mark that log block type,
+When you have a log block selected in the object tracker, press `Ctrl + Y` to mark that log block type,
 the POI feature will only hint for the log blocks that are around you with sounds,
 instead of hinting preset POI blocks.
 When you no longer want to find trees, press `Ctrl + Alt + Y` to cancel the marking,

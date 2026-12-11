@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * @implNote uses DFS algorithm
  */
-public class BlockScanner {
+class BlockScanner {
     private final Set<BlockPos> checked = new HashSet<>();
     private final Consumer<BlockPos> blockConsumer;
 
-    public BlockScanner(Consumer<BlockPos> blockConsumer) {
+    BlockScanner(Consumer<BlockPos> blockConsumer) {
         this.blockConsumer = blockConsumer;
     }
 
@@ -33,6 +33,7 @@ public class BlockScanner {
         int nextStepRange = range - 1;
         assert Minecraft.getInstance().level != null;
         BlockState currentBlockState = Minecraft.getInstance().level.getBlockState(blockPos);
+        assert Minecraft.getInstance().player != null;
         if ((currentBlockState.isAir()
                 || !currentBlockState.getFluidState().isEmpty() && Minecraft.getInstance().player.isInLiquid())
                 && nextStepRange >= 0) {
