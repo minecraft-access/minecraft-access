@@ -32,9 +32,9 @@ pluginManagement {
 }
 
 plugins {
-    id 'com.gradle.develocity' version '4.6.1'
-    id 'net.fabricmc.fabric-loom-repositories' version '1.19.4'
-    id 'net.neoforged.moddev.repositories' version '2.0.148'
+    id 'com.gradle.develocity' version '4.6.2'
+    id 'net.fabricmc.fabric-loom-repositories' version '1.19.7'
+    id 'net.neoforged.moddev.repositories' version '2.0.150'
 }
 
 develocity {

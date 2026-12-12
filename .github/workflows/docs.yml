@@ -6,7 +6,7 @@ on:
       - dev
 
 env:
-  HUGO_VERSION: 0.170.0
+  HUGO_VERSION: 0.172.1
   JAVA_VERSION: 25
   JAVA_DISTRIBUTION: temurin
 
@@ -31,7 +31,7 @@ jobs:
         with:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: gradle/actions/setup-gradle@v6.4.1
+      - uses: gradle/actions/setup-gradle@v6.5.0
         with:
           build-scan-publish: true
           build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"

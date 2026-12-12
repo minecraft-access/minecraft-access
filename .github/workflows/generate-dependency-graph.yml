@@ -19,7 +19,7 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
           distribution: ${{ env.JAVA_DISTRIBUTION }}
       - name: Generate dependency graph
-        uses: gradle/actions/dependency-submission@v6.4.1
+        uses: gradle/actions/dependency-submission@v6.5.0
         with:
           dependency-graph: generate-and-upload
           build-scan-publish: true
