@@ -15,15 +15,17 @@ import org.mcaccess.minecraftaccess.utils.NarratorDummy;
 abstract class GameNarratorMixin {
     @Redirect(method = "<init>", at = @At(value = "INVOKE", target = "Lcom/mojang/text2speech/Narrator;getNarrator()Lcom/mojang/text2speech/Narrator;"))
     private Narrator redirectGetNarrator() {
-        return new NarratorDummy();
+        if (MainClass.getScreenReader() != null) {
+            return new NarratorDummy();
+        }
+        return Narrator.getNarrator();
     }
 
     @Inject(method = "narrateMessage", at = @At("HEAD"), cancellable = true)
     private void narrateMessage(String message, boolean interrupt, CallbackInfo ci) {
-        if (MainClass.getScreenReader() == null || !MainClass.getScreenReader().isInitialized()) {
-            return;
+        if (MainClass.getScreenReader() != null && MainClass.getScreenReader().isInitialized()) {
+            MainClass.getScreenReader().narrate(message, interrupt);
+            ci.cancel();
         }
-        MainClass.getScreenReader().narrate(message, interrupt);
-        ci.cancel();
     }
 }

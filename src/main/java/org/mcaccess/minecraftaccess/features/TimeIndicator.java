@@ -1,6 +1,5 @@
 package org.mcaccess.minecraftaccess.features;
 
-import lombok.extern.slf4j.Slf4j;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
@@ -17,7 +16,6 @@ import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
 
-@Slf4j
 public class TimeIndicator implements BalmClientModule {
     @Override
     public @NotNull Identifier getId() {
