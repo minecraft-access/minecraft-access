@@ -1,7 +1,5 @@
 {
     "access_menu_function.minecraft_access.weather": "Погода",
-    "block.minecraft.flowing_lava": "Текучая лава",
-    "block.minecraft.flowing_water": "Текучая вода",
     "minecraft_access.access_menu.light_level": "Уровень освещенности, %s",
     "minecraft_access.access_menu.screen_reader_refreshed": "Обновлено средство чтения экрана",
     "minecraft_access.access_menu.target_missed": "Слишком далеко",
