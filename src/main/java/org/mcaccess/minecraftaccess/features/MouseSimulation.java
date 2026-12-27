@@ -6,11 +6,8 @@ import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.Kuma;
 import net.blay09.mods.kuma.api.ManagedKeyMapping;
-import net.blay09.mods.kuma.api.ScreenInputEvent;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
 
@@ -106,7 +103,6 @@ public class MouseSimulation implements BalmClientModule {
                     }
                     return true;
                 })
-                .handleScreenInput(event -> handleScreenScroll(event, 1.0, true))
                 .build();
 
         keyScrollDown = Kuma.createKeyMapping(Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "mouse_simulation.scroll/down"))
@@ -120,7 +116,6 @@ public class MouseSimulation implements BalmClientModule {
                     }
                     return true;
                 })
-                .handleScreenInput(event -> handleScreenScroll(event, -1.0, false))
                 .build();
     }
 
@@ -163,33 +158,6 @@ public class MouseSimulation implements BalmClientModule {
     private static void scrollWorld(double yOffset) {
         Minecraft client = Minecraft.getInstance();
         client.mouseHandler.onScroll(client.getWindow().handle(), 0.0, yOffset);
-    }
-
-    private boolean handleScreenScroll(ScreenInputEvent event, double offset, boolean isUp) {
-        long lastTime = isUp ? lastScrollUpTime : lastScrollDownTime;
-        if (!canScroll(lastTime)) {
-            return true;
-        }
-
-        double x = event.mouseX();
-        double y = event.mouseY();
-        GuiEventListener focused = event.getFocusedElement();
-        if (focused != null) {
-            ScreenRectangle rect = focused.getRectangle();
-            x = rect.left() + rect.width() / 2.0;
-            y = rect.top() + rect.height() / 2.0;
-        }
-
-        boolean handled = event.screen().mouseScrolled(x, y, 0.0, offset);
-        if (handled) {
-            long now = System.currentTimeMillis();
-            if (isUp) {
-                lastScrollUpTime = now;
-            } else {
-                lastScrollDownTime = now;
-            }
-        }
-        return handled;
     }
 
     /**

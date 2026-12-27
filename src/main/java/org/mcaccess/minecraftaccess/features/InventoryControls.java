@@ -37,12 +37,12 @@ public class InventoryControls implements BalmClientModule {
     }
 
     private boolean narrateMenuInfo(AbstractContainerMenu menu) {
-        switch (menu) {
+        return switch (menu) {
             case AbstractFurnaceMenu furnace -> {
                 MainClass.narrate(I18n.get("minecraft_access.inventory_controls.fuel_status",
                         Math.round(furnace.getLitProgress() * 100),
                         Math.round(furnace.getBurnProgress() * 100)), true);
-                return true;
+                yield true;
             }
             case BrewingStandMenu brewingStand -> {
                 int fuelPercent = brewingStand.getTotalFuel() > 0 ? (brewingStand.getFuel() * 100) / brewingStand.getTotalFuel() : 0;
@@ -52,7 +52,7 @@ public class InventoryControls implements BalmClientModule {
                         ? ((totalBrewingTicks - brewingTicks) * 100) / totalBrewingTicks
                         : 0;
                 MainClass.narrate(I18n.get("minecraft_access.inventory_controls.fuel_status", fuelPercent, brewPercent), true);
-                return true;
+                yield true;
             }
             case AnvilMenu anvil -> {
                 int cost = anvil.getCost();
@@ -60,12 +60,13 @@ public class InventoryControls implements BalmClientModule {
                     assert Minecraft.getInstance().player != null;
                     if (cost >= 40 && !Minecraft.getInstance().player.hasInfiniteMaterials()) {
                         MainClass.narrate(I18n.get("container.repair.expensive"), true);
-                        return true;
+                        yield true;
                     } else if (anvil.getSlot(2).hasItem()) {
                         MainClass.narrate(I18n.get("container.repair.cost", cost), true);
-                        return true;
+                        yield true;
                     }
                 }
+                yield false;
             }
             case EnchantmentMenu enchantment -> {
                 String costs = Arrays.stream(enchantment.costs)
@@ -74,13 +75,11 @@ public class InventoryControls implements BalmClientModule {
                         .collect(Collectors.joining(", "));
                 if (!costs.isEmpty()) {
                     MainClass.narrate(I18n.get("container.enchant.level.requirement", costs), true);
-                    return true;
+                    yield true;
                 }
+                yield false;
             }
-            default -> {
-            }
-        }
-
-        return false;
+            default -> false;
+        };
     }
 }
