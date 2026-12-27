@@ -106,28 +106,6 @@
                 "net.neoforged.fancymodloader:loader"
             ],
             "allowedVersions": "!/^47\\./"
-        },
-        {
-            "description": "Add Hugo to the Dependencies group",
-            "matchPackageNames": [
-                "gohugoio/hugo"
-            ],
-            "groupName": "dependencies"
-        }
-    ],
-    "customManagers": [
-        {
-            "customType": "jsonata",
-            "fileFormat": "yaml",
-            "managerFilePatterns": [
-                "/\\.github/workflows/docs\\.yml$/"
-            ],
-            "datasourceTemplate": "github-releases",
-            "depNameTemplate": "gohugoio/hugo",
-            "versioningTemplate": "semver",
-            "matchStrings": [
-                "{\"currentValue\": env.HUGO_VERSION}"
-            ]
         }
     ]
 }
