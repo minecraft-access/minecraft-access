@@ -50,7 +50,8 @@ Here are licenses of modules that this mod packages into its jar file for distri
 - **fabric-api**:
   [Apache License 2.0](https://github.com/FabricMC/fabric-api/blob/HEAD/LICENSE)
 - **balm**:
-  [Apache License 2.0](https://github.com/TwelveIterations/Balm/blob/HEAD/LICENSE) (with project-specific exceptions for forks and icons)
+  [Apache License 2.0](https://github.com/TwelveIterations/Balm/blob/HEAD/LICENSE)
+  (with project-specific exceptions for forks and icons)
 
 [Weblate]: https://hosted.weblate.org/engage/minecraft-access/
 [Minecraft]: https://minecraft.net

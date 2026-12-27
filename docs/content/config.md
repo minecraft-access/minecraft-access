@@ -7,7 +7,8 @@ This page contains all the configuration that controls the features on-off and b
 The configuration can be modified in two ways: via the config menu or directly editing the configuration file.
 The `Config Menu` can be opened via opening the `Access Menu` (press F4) then click `Open Config Menu` button,
 or through this mod's settings in mod management menu.
-The configuration file (named as `minecraft_access-client.toml`) can be found in the `{minecraft directory}/config` directory.
+The configuration file (named as `minecraft_access-client.toml`) can be found in the
+`{minecraft directory}/config` directory.
 You can use Notepad or any text editor to edit the file.
 
 If you want to reset the config back to default values, there are reset buttons aside options in the config menu.
@@ -140,7 +141,6 @@ See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
 | EnableWornArmor  | true          | Whether to check the durability of armor that the player is wearing    |
 | First Threshold  | 10            | The durability number that you want the less severe warning to play at |
 | Second Threshold | 3             | The durability number that you want the more severe warning to play at |
-
 
 See also: [Feature Description]({{% relref "/features#player-warnings" %}})
 
