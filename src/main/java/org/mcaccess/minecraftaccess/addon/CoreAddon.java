@@ -3,7 +3,7 @@ package org.mcaccess.minecraftaccess.addon;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.Balm;
 import net.minecraft.client.Minecraft;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
@@ -88,8 +88,8 @@ public class CoreAddon implements MinecraftAccessAddon {
                 .withDefaultKeybind(InputConstants.KEY_B);
         registry.register("target_position", new TargetPosition());
         registry.register("light_level", new LightLevel());
-        registry.register("find_water", new FluidDetector(FluidTags.WATER));
-        registry.register("find_lava", new FluidDetector(FluidTags.LAVA));
+        registry.register("find_water", new FluidDetector(Fluids.WATER));
+        registry.register("find_lava", new FluidDetector(Fluids.LAVA));
         registry.register("biome", new Biome());
         registry.register("time", new Time());
         registry.register("xp", new XP());

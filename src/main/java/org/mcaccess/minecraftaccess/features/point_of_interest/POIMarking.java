@@ -20,7 +20,7 @@ import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 
-public class POIMarking implements BalmClientModule {
+class POIMarking implements BalmClientModule {
     @Getter
     private final SessionLocal<Object> markedObject = new SessionLocal<>(() -> null);
 

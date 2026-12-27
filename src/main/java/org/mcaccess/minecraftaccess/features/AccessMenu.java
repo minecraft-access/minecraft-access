@@ -114,8 +114,8 @@ public class AccessMenu implements BalmClientModule {
         );
     }
 
-    public static class GUI extends Screen {
-        public GUI() {
+    private static final class GUI extends Screen {
+        private GUI() {
             super(Component.translatable("minecraft_access.gui.screen.access_menu"));
         }
 

@@ -1,11 +1,13 @@
 package org.mcaccess.minecraftaccess.features.point_of_interest;
 
+import net.blay09.mods.balm.client.BalmClientRegistrars;
+
 public class POIManager {
     public LockingHandler lockingHandler;
-    public ObjectTracker objectTracker;
-    public POIBlocks poiBlocks;
-    public POIEntities poiEntities;
-    public POIMarking poiMarking;
+    ObjectTracker objectTracker;
+    POIBlocks poiBlocks;
+    POIEntities poiEntities;
+    POIMarking poiMarking;
 
     public POIManager() {
         lockingHandler = new LockingHandler();
@@ -13,5 +15,13 @@ public class POIManager {
         poiBlocks = new POIBlocks();
         poiEntities = new POIEntities();
         poiMarking = new POIMarking();
+    }
+
+    public void registerModules(BalmClientRegistrars registrars) {
+        registrars.registerModule(lockingHandler);
+        registrars.registerModule(objectTracker);
+        registrars.registerModule(poiBlocks);
+        registrars.registerModule(poiEntities);
+        registrars.registerModule(poiMarking);
     }
 }

@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.util.Util;
@@ -14,15 +15,30 @@ import org.apache.commons.io.FileUtils;
 
 import org.mcaccess.minecraftaccess.utils.UnzipUtility;
 
-/**
- * Automatically installs the required libraries for client's operating system.
- */
 @Slf4j
 public class AutoLibrarySetup {
     public AutoLibrarySetup() {
     }
 
     public void initialize() {
+        switch (Util.getPlatform()) {
+            case WINDOWS -> {
+                if (!isAmd64() && !isX86()) {
+                    log.warn("Skipping native library setup on unsupported Windows architecture: {}", System.getProperty("os.arch"));
+                    return;
+                }
+            }
+            case LINUX -> {
+                if (!isAmd64()) {
+                    log.warn("Skipping native library setup on unsupported Linux architecture: {}", System.getProperty("os.arch"));
+                    return;
+                }
+            }
+            default -> {
+                return;
+            }
+        }
+
         try {
             if (checkInstalled()) return;
             downloadAndInstall();
@@ -31,10 +47,16 @@ public class AutoLibrarySetup {
         }
     }
 
-    /**
-     * Downloads and installs library based on the operating system.
-     * Installs <a href="https://github.com/ndarilek/tolk">tolk</a> for windows and <a href="https://github.com/khanshoaib3/libspeechdwrapper">libspeechdwrapper</a> for linux.
-     */
+    public static boolean isAmd64() {
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        return arch.equals("amd64") || arch.equals("x86_64");
+    }
+
+    public static boolean isX86() {
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        return arch.equals("x86") || arch.equals("i386") || arch.equals("i686");
+    }
+
     private void downloadAndInstall() throws IOException {
         switch (Util.getPlatform()) {
             case WINDOWS -> {
@@ -47,8 +69,7 @@ public class AutoLibrarySetup {
                 unzipUtility.unzip(tolkLatestBuildZip.getAbsolutePath(), tempDirectoryPath.getAbsolutePath());
 
                 log.info("Moving files...");
-                String sourceDir = "x64";
-                if (System.getProperty("os.arch").equalsIgnoreCase("X86")) sourceDir = "x86";
+                String sourceDir = isX86() ? "x86" : "x64";
                 FileUtils.copyDirectory(Paths.get(tempDirectoryPath.getAbsolutePath(), sourceDir).toFile(),
                         tempDirectoryPath.getParentFile());
 
@@ -70,11 +91,6 @@ public class AutoLibrarySetup {
         }
     }
 
-    /**
-     * Checks whether all the library files are installed or not.
-     *
-     * @return Returns true if all files are installed otherwise false.
-     */
     private boolean checkInstalled() {
         log.info("Checking for installed files...");
 
@@ -90,17 +106,12 @@ public class AutoLibrarySetup {
         return true;
     }
 
-    /**
-     * Returns the list of libraries required based on the operating system.
-     *
-     * @return The list of required libraries
-     */
     private List<String> getRequiredLibraryNames() {
         List<String> requiredFiles = new ArrayList<>();
         switch (Util.getPlatform()) {
             case WINDOWS -> {
                 requiredFiles.add("Tolk.dll");
-                if (System.getProperty("os.arch").equalsIgnoreCase("X86")) {
+                if (isX86()) {
                     requiredFiles.add("nvdaControllerClient32.dll");
                     requiredFiles.add("SAAPI32.dll");
                     requiredFiles.add("dolapi32.dll");
