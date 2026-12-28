@@ -13,11 +13,6 @@ class BlockPos3d extends BlockPos {
     @Getter
     private final Vec3 accuratePosition;
 
-    BlockPos3d(Vec3 position) {
-        super((int) position.x, (int) position.y, (int) position.z);
-        accuratePosition = position;
-    }
-
     BlockPos3d(BlockPos position) {
         super(position.getX(), position.getY(), position.getZ());
         accuratePosition = Vec3.atCenterOf(position);

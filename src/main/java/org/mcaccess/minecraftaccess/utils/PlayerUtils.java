@@ -20,15 +20,17 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class PlayerUtils {
+    private static final Minecraft CLIENT = Minecraft.getInstance();
     // A way to get exactly at what part of the entity the player is looking when locked on it
     public static Vec3 currentEntityLookingAtPosition = null;
-    private static final Minecraft CLIENT = Minecraft.getInstance();
 
     private PlayerUtils() {
     }
 
     /**
-     * Let player looks at entity even the entity exposes a very small part of its body.
+     * Rotates the player to look at an entity, even if only a small part of its body is exposed.
+     *
+     * @param entity the target entity to look at
      */
     public static void lookAt(Entity entity) {
         assert CLIENT.player != null;
@@ -94,8 +96,9 @@ public final class PlayerUtils {
      * The value of MinecraftClient.crosshairTarget field is ray cast result that not including the fluid blocks.
      * So use this method to get what fluid the player might be looking at.
      *
+     * @param rayCastDistance maximum ray cast distance in blocks
      * @return fluid block if player isn't in fluid and is looking at a fluid block,
-     *     or MinecraftClient.crosshairTarget otherwise
+     *         or MinecraftClient.crosshairTarget otherwise
      */
     public static HitResult crosshairTarget(double rayCastDistance) {
         BlockHitResult fluidHitResult = crosshairFluidTarget(rayCastDistance);

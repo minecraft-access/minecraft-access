@@ -128,6 +128,7 @@ class ScreenReaderMacOS implements ScreenReaderInterface {
         /**
          * Looks up an Objective-C class by name.
          *
+         * @param name Objective-C class name
          * @return A pointer to an Objective-C class
          */
         Pointer objc_getClass(String name);
@@ -137,6 +138,7 @@ class ScreenReaderMacOS implements ScreenReaderInterface {
          * Selectors are a reference to a method name, not a specific method,
          * so two methods with the same name will have the same selector.
          *
+         * @param name selector name
          * @return A pointer to an Objective-C selector
          */
         Pointer sel_getUid(String name);
@@ -144,6 +146,8 @@ class ScreenReaderMacOS implements ScreenReaderInterface {
         /**
          * Sends a message to an Objective-C object or class. This is how object creation and method invocation is done.
          *
+         * @param receiver target Objective-C object or class pointer
+         * @param sel      selector pointer for the message
          * @return A pointer to the result
          */
         Pointer objc_msgSend(Pointer receiver, Pointer sel);

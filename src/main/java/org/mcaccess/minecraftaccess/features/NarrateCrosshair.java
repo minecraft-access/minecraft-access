@@ -38,6 +38,39 @@ public class NarrateCrosshair implements BalmClientModule {
     private final SessionLocal<@Nullable Vec3> previousSoundPos = new SessionLocal<>(() -> null);
     private final Interval repetitionInterval = Interval.defaultDelay();
 
+    // To indicate relative location between player and target.
+    private static void playRelativePositionSoundCue(Vec3 targetPosition, double maxDistance, double minVolume, double maxVolume) {
+        assert Minecraft.getInstance().player != null;
+        Vec3 playerPos = Minecraft.getInstance().player.position();
+
+        // Use pitch to represent relative elevation, the higher the sound the higher the target.
+        // The range of pitch is [0.5, 2.0], calculated as: 2 ^ (x / 12), where x is [-12, 12].
+        // ref: https://minecraft.wiki/w/Note_Block#Notes
+        //
+        // Since we have a custom distance,
+        // the range of (targetY - playerY) is [-maxDistance, maxDistance],
+        // so let the maxDistance be the denominator to map to the original range.
+        float pitch = (float) Math.pow(2, (targetPosition.y() - playerPos.y) / maxDistance);
+
+        // Use volume to represent distance, the louder the sound the closer the distance.
+        double distance = Math.sqrt(targetPosition.distanceToSqr(playerPos.x, playerPos.y, playerPos.z));
+        // = base volume (minVolume) + the volume delta per block ((maxVolume - minVolume) / maxDistance)
+        double volumeDeltaPerBlock = (maxVolume - minVolume) / maxDistance;
+        float volume = (float) (minVolume + (maxDistance - distance) * volumeDeltaPerBlock);
+
+        assert Minecraft.getInstance().level != null;
+        Minecraft.getInstance().level.playLocalSound(
+                targetPosition.x,
+                targetPosition.y,
+                targetPosition.z,
+                SoundEvents.NOTE_BLOCK_HARP.value(),
+                SoundSource.BLOCKS,
+                volume,
+                pitch,
+                true
+        );
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "narrate_crosshair");
@@ -130,38 +163,5 @@ public class NarrateCrosshair implements BalmClientModule {
         return filterConfig.whitelist
                 ? filterConfig.targets.stream().noneMatch(p)
                 : filterConfig.targets.stream().anyMatch(p);
-    }
-
-    // To indicate relative location between player and target.
-    private static void playRelativePositionSoundCue(Vec3 targetPosition, double maxDistance, double minVolume, double maxVolume) {
-        assert Minecraft.getInstance().player != null;
-        Vec3 playerPos = Minecraft.getInstance().player.position();
-
-        // Use pitch to represent relative elevation, the higher the sound the higher the target.
-        // The range of pitch is [0.5, 2.0], calculated as: 2 ^ (x / 12), where x is [-12, 12].
-        // ref: https://minecraft.wiki/w/Note_Block#Notes
-        //
-        // Since we have a custom distance,
-        // the range of (targetY - playerY) is [-maxDistance, maxDistance],
-        // so let the maxDistance be the denominator to map to the original range.
-        float pitch = (float) Math.pow(2, (targetPosition.y() - playerPos.y) / maxDistance);
-
-        // Use volume to represent distance, the louder the sound the closer the distance.
-        double distance = Math.sqrt(targetPosition.distanceToSqr(playerPos.x, playerPos.y, playerPos.z));
-        // = base volume (minVolume) + the volume delta per block ((maxVolume - minVolume) / maxDistance)
-        double volumeDeltaPerBlock = (maxVolume - minVolume) / maxDistance;
-        float volume = (float) (minVolume + (maxDistance - distance) * volumeDeltaPerBlock);
-
-        assert Minecraft.getInstance().level != null;
-        Minecraft.getInstance().level.playLocalSound(
-                targetPosition.x,
-                targetPosition.y,
-                targetPosition.z,
-                SoundEvents.NOTE_BLOCK_HARP.value(),
-                SoundSource.BLOCKS,
-                volume,
-                pitch,
-                true
-        );
     }
 }

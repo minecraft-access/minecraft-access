@@ -8,9 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 
-/**
- * @implNote uses DFS algorithm
- */
+// Uses DFS algorithm
 class BlockScanner {
     private final Set<BlockPos> checked = new HashSet<>();
     private final Consumer<BlockPos> blockConsumer;

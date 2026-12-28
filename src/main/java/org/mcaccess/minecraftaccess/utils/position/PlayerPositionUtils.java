@@ -35,6 +35,8 @@ public final class PlayerPositionUtils {
     }
 
     /**
+     * Gets the player's vertical pitch angle in degrees.
+     *
      * @return -90 (head up) ~ 90 (head down)
      */
     public static int getVerticalFacingDirection() {

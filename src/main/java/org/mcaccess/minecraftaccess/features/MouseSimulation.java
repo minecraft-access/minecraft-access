@@ -31,6 +31,21 @@ public class MouseSimulation implements BalmClientModule {
     private long lastScrollUpTime = 0;
     private long lastScrollDownTime = 0;
 
+    private static void pressMouseButton(int mouseButton) {
+        InputConstants.Key mouseKey = InputConstants.Type.MOUSE.getOrCreate(mouseButton);
+        KeyMapping.set(mouseKey, true);
+        KeyMapping.click(mouseKey);
+    }
+
+    private static void releaseMouseButton(int mouseButton) {
+        KeyMapping.set(InputConstants.Type.MOUSE.getOrCreate(mouseButton), false);
+    }
+
+    private static void scrollWorld(double yOffset) {
+        Minecraft client = Minecraft.getInstance();
+        client.mouseHandler.onScroll(client.getWindow().handle(), 0.0, yOffset);
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "mouse_simulation");
@@ -119,9 +134,7 @@ public class MouseSimulation implements BalmClientModule {
                 .build();
     }
 
-    /**
-     * Handle release for held mouse buttons and repeat for held scroll keys in-world.
-     */
+    // Handle release for held mouse buttons and repeat for held scroll keys in-world.
     private void tick(Minecraft client) {
         boolean inWorld = client.gui.screen() == null && client.gui.overlay() == null;
         if (leftDown && !(inWorld && keyLeftMouseButton.isActiveAndDown())) {
@@ -145,23 +158,11 @@ public class MouseSimulation implements BalmClientModule {
         }
     }
 
-    private static void pressMouseButton(int mouseButton) {
-        InputConstants.Key mouseKey = InputConstants.Type.MOUSE.getOrCreate(mouseButton);
-        KeyMapping.set(mouseKey, true);
-        KeyMapping.click(mouseKey);
-    }
-
-    private static void releaseMouseButton(int mouseButton) {
-        KeyMapping.set(InputConstants.Type.MOUSE.getOrCreate(mouseButton), false);
-    }
-
-    private static void scrollWorld(double yOffset) {
-        Minecraft client = Minecraft.getInstance();
-        client.mouseHandler.onScroll(client.getWindow().handle(), 0.0, yOffset);
-    }
-
     /**
      * Check if enough time has passed for scrolling.
+     *
+     * @param lastScrollTime timestamp in milliseconds of the last scroll
+     * @return {@code true} if the scroll delay has elapsed
      */
     private boolean canScroll(long lastScrollTime) {
         return System.currentTimeMillis() - lastScrollTime >= ClientConfig.getInstance().mouseSimulation.scrollDelayMilliseconds;

@@ -36,17 +36,14 @@ import org.mcaccess.minecraftaccess.mixin.ScreenAccessor;
 @Mixin(value = ClothConfigScreen.class, remap = false)
 abstract class ClothConfigScreenMixin extends AbstractTabbedConfigScreen {
     @Shadow
+    public ClothConfigScreen.ListWidget<AbstractConfigEntry<AbstractConfigEntry<?>>> listWidget;
+    @Shadow
     @Final
     private List<ClothConfigTabButton> tabButtons;
-
     @Shadow
     private AbstractWidget buttonRightTab;
-
     @Shadow
     private AbstractWidget buttonLeftTab;
-
-    @Shadow
-    public ClothConfigScreen.ListWidget<AbstractConfigEntry<AbstractConfigEntry<?>>> listWidget;
 
     ClothConfigScreenMixin(Screen parent, Component title, Identifier backgroundLocation) {
         super(parent, title, backgroundLocation);
@@ -72,7 +69,7 @@ abstract class ClothConfigScreenMixin extends AbstractTabbedConfigScreen {
      * Override inherited {@link Screen#setInitialFocus()}'s logic to not automatically focus on next component after reinitialize.
      * Due to unexpected behavior combination, pressing Enter key on {@link ClothConfigTabButton} always results in focusing on cancel button,
      * which is different from mouse clicking on {@link ClothConfigTabButton} (which clean focus to null).
-     * ({@link ClothConfigTabButton#onPress()} triggers {@link ClothConfigScreen#init()}, which triggers {@link Screen#setInitialFocus()})
+     * ({@link ClothConfigTabButton#onPress} triggers {@link Screen#init()}, which triggers {@link Screen#setInitialFocus()})
      */
     @Override
     protected void setInitialFocus() {
@@ -84,7 +81,7 @@ abstract class ClothConfigScreenMixin extends AbstractTabbedConfigScreen {
     }
 
     /**
-     * Inspired by {@link TabNavigationBar#keyPressed(int, int, int)}.
+     * Inspired by {@link TabNavigationBar#keyPressed(KeyEvent)}.
      * Use Control + Tab (and Control + Shift + Tab) to switch between tab buttons.
      */
     @Override

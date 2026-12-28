@@ -1,7 +1,6 @@
 package org.mcaccess.minecraftaccess.utils.condition;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
-import org.mcaccess.minecraftaccess.features.CameraControls;
 
 /**
  * An auto-refresh countdown timer for controlling interval execution of features.
@@ -16,7 +15,10 @@ public class Interval {
     }
 
     /**
-     * In milliseconds.
+     * Creates an interval with a delay in milliseconds.
+     *
+     * @param delay cooldown duration in milliseconds
+     * @return a new {@link Interval}
      */
     public static Interval ms(long delay) {
         // 1 millisecond = 1*10^6 nanoseconds
@@ -24,7 +26,9 @@ public class Interval {
     }
 
     /**
-     * Use the value of {@link Config#multipleClickSpeedMilliseconds} as delay.
+     * Creates an interval using {@link ClientConfig.General#multipleClickSpeedMilliseconds} as delay.
+     *
+     * @return a new {@link Interval}
      */
     public static Interval defaultDelay() {
         return ms(ClientConfig.getInstance().general.multipleClickSpeedMilliseconds);
@@ -36,6 +40,8 @@ public class Interval {
 
     /**
      * Check if the delay has cooled down. (Will auto-reset the timer if true)
+     *
+     * @return {@code true} if the delay has elapsed
      */
     public boolean isReady() {
         // There is configuration that set to 0 to disable the timer
@@ -66,29 +72,5 @@ public class Interval {
         public long toNano(long value) {
             return value * factor;
         }
-    }
-
-    /**
-     * When the interval is used at the scope of whole feature, e.g. {@link CameraControls},
-     * in which the feature is manually triggered by player's keystrokes while having a rate limitation,
-     * this method is called at the end of feature logic to adjust the next feature execution time.
-     *
-     * @param anyFunctionTriggered whether any function of the feature has been triggered in this tick
-     */
-    public void adjustNextReadyTimeBy(boolean anyFunctionTriggered) {
-        if (anyFunctionTriggered) {
-            // make the next action to be executed after one complete interval
-            reset();
-        } else {
-            // immediately ready for next tick
-            beReady();
-        }
-    }
-
-    /**
-     * Make the interval ready immediately.
-     */
-    public void beReady() {
-        lastRunTime = 0;
     }
 }

@@ -102,147 +102,11 @@ public class MinecraftAccess implements WorldNarrator {
             BlockStateProperties.AGE_25, 25
     );
 
-    @Override
-    public @NotNull HitResult rayCast() {
-        LocalPlayer player = Minecraft.getInstance().player;
-        assert player != null;
-        return PlayerUtils.crosshairTarget(Math.min(player.blockInteractionRange(), player.entityInteractionRange()));
-    }
-
-    @Override
-    public @Nullable String narrate(@NotNull HitResult rayCast) {
-        return switch (rayCast()) {
-            case BlockHitResult blockHitResult -> {
-                String side = ClientConfig.getInstance().narrateCrosshair.narrateBlockFace
-                        ? I18n.get(String.format("minecraft_access.direction.%s", blockHitResult.getDirection().getName()))
-                        : "";
-                yield narrateBlock(blockHitResult.getBlockPos(), side);
-            }
-            case EntityHitResult entityHitResult -> narrate(entityHitResult.getEntity());
-            default -> throw new IllegalStateException("Unexpected value: " + rayCast());
-        };
-    }
-
-    @Override
-    public @NotNull String narrate(@NotNull BlockPos block) {
-        return narrateBlock(block, "");
-    }
-
-    @Override
-    public @NotNull String narrate(@NotNull Entity entity) {
-        // When the entity is named, this value is its custom name,
-        // otherwise it is its type.
-        String nameOrType = entity.getName().getString();
-        String type = entity.hasCustomName() ? I18n.get(entity.getType().getDescriptionId()) : nameOrType;
-        boolean isDroppedItem = entity instanceof ItemEntity itemEntity && itemEntity.onGround()
-                || entity instanceof AbstractArrow abstractArrow && abstractArrow.pickup == AbstractArrow.Pickup.ALLOWED;
-
-        String variant = getVariantInfo(entity);
-        if (!Strings.isBlank(variant)) {
-            Map<String, String> map = Map.of("variant", variant, "animal", type);
-            type = I18n.get("minecraft_access.other.animal_variant_format", map);
-        }
-
-        // Add its type in front of its name if it has been renamed with name tag,
-        // so even if there are two different types of entities that named the same name,
-        // the mod can make the player tell the difference:
-        // "Cat Neko", "Dog Neko"... where "Neko" is the entity's name and "Cat" or "Dog" is its type
-        String text = entity.hasCustomName() ? type + ' ' + nameOrType : type;
-
-        List<String> equipments = new ArrayList<>();
-
-        if (ClientConfig.getInstance().narrateCrosshair.narrateAdditionalEntityPoses) {
-            String poseName = entity.getPose().getSerializedName().toLowerCase();
-            if (!Objects.equals(poseName, "standing") && !Objects.equals(poseName, "sitting")) {
-                String poseKey = "minecraft_access.read_crosshair." + poseName;
-                if (Language.getInstance().has(poseKey)) {
-                    text = I18n.get(poseKey, text);
-                } else {
-                    log.warn("Unhandled pose found: {} for additional pose narration in Narration Utils", poseName);
-                }
-            }
-        }
-
-        boolean entityIsSitting = switch (entity) {
-            case Fox fox -> fox.isSitting();
-            case Panda panda -> panda.isSitting();
-            case Camel camel -> camel.isCamelSitting();
-            case TamableAnimal tamableAnimal -> tamableAnimal.isInSittingPose();
-            default -> Objects.equals(entity.getPose().getSerializedName().toLowerCase(), "sitting");
-        };
-
-        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
-            text = I18n.get("minecraft_access.read_crosshair.tamed", text);
-        }
-
-        if (entityIsSitting) text = I18n.get("minecraft_access.read_crosshair.sitting", text);
-
-        if (entity instanceof Mob mob && mob.isBaby()) text = I18n.get("minecraft_access.read_crosshair.baby", text);
-
-        if (entity instanceof Leashable leashable && leashable.isLeashed()) {
-            text = I18n.get("minecraft_access.read_crosshair.leashed", text);
-        }
-
-        text = switch (entity) {
-            case Sheep sheep -> getSheepInfo(sheep, text);
-            case ZombieVillager zombieVillager when zombieVillager.isConverting() ->
-                    I18n.get("minecraft_access.read_crosshair.zombie_villager_is_curing", text);
-            case Display.ItemDisplay itemDisplay when itemDisplay.itemRenderState() != null -> {
-                @SuppressWarnings("DataFlowIssue")
-                String itemName = NarrateHeldItem.getItemName(itemDisplay.itemRenderState().itemStack(), true);
-                yield I18n.get("minecraft_access.point_of_interest.locking.display_item", itemName);
-            }
-            case Display.TextDisplay textDisplay when textDisplay.textRenderState() != null -> //noinspection DataFlowIssue
-                    textDisplay.textRenderState().text().getString();
-            case Display.BlockDisplay blockDisplay when blockDisplay.blockRenderState() != null -> {
-                @SuppressWarnings("DataFlowIssue")
-                Block ghostBlock = blockDisplay.blockRenderState().blockState().getBlock();
-                yield I18n.get("minecraft_access.point_of_interest.locking.display_block", ghostBlock.getName().getString());
-            }
-            case ItemFrame frame -> I18n.get("minecraft_access.other.entity_with_equipments",
-                    Map.of("entity", text, "equipments", NarrateHeldItem.getItemName(frame.getItem(), true)));
-            default -> {
-                if (isDroppedItem) {
-                    if (entity instanceof ItemEntity item) {
-                        yield I18n.get("minecraft_access.point_of_interest.locking.dropped_item",
-                                NarrateHeldItem.getItemName(item.getItem(), true));
-                    } else if (entity instanceof AbstractArrow arrow) {
-                        yield I18n.get("minecraft_access.point_of_interest.locking.dropped_item",
-                                NarrateHeldItem.getItemName(arrow.getPickupItemStackOrigin(), true));
-                    }
-                }
-                yield text;
-            }
-        };
-
-        if (entity instanceof LivingEntity livingEntity) {
-            for (EquipmentSlot slot : EquipmentSlot.values()) {
-                ItemStack equipment = livingEntity.getItemBySlot(slot);
-                if (equipment.isEmpty()) continue;
-                String equipmentName = equipment.getHoverName().getString();
-                equipments.add(equipmentName);
-            }
-
-            if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
-                if (entity instanceof Cat cat) {
-                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + cat.getCollarColor().getName())));
-                } else if (entity instanceof Wolf wolf) {
-                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + wolf.getCollarColor().getName())));
-                }
-            }
-        }
-
-        if (!equipments.isEmpty()) {
-            String wordConnection = I18n.get("minecraft_access.other.words_connection");
-            var values = Map.of("entity", text, "equipments", String.join(wordConnection, equipments));
-            text = I18n.get("minecraft_access.other.entity_with_equipments", values);
-        }
-
-        return text;
-    }
-
     /**
-     * Get variant text of wolf, cat, axolotl.
+     * Get variant text of wolf, cat, or axolotl.
+     *
+     * @param animal the entity to inspect
+     * @return the translated variant name, or an empty string if unsupported
      */
     private static String getVariantInfo(Entity animal) {
         return switch (animal) {
@@ -274,11 +138,11 @@ public class MinecraftAccess implements WorldNarrator {
     }
 
     /**
+     * Narrates the block at the given position.
+     *
      * @param blockPos block position (in the client world)
      * @param side     if side is provided, then the invoker is ReadCrosshair
-     * @return (narration, currentQuery):
-     *         "narration" is the actual one to be narrated through Narrator,
-     *         "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
+     * @return formatted block narration text
      */
     private static String narrateBlock(BlockPos blockPos, String side) {
         Minecraft client = Minecraft.getInstance();
@@ -307,7 +171,7 @@ public class MinecraftAccess implements WorldNarrator {
                         if (entity != null) {
                             entityName = Objects.requireNonNull(entity.getDisplayName()).getString();
                         }
-                        narration = entityName + ' ' + narration;
+                        narration = "%s %s".formatted(entityName, narration);
                     }
                     case CampfireBlockEntity campfire -> narration = getVisibleItems(campfire.getItems(), narration);
                     case ListBackedContainer listBacked -> narration = getVisibleItems(listBacked.getItems(), narration);
@@ -523,10 +387,10 @@ public class MinecraftAccess implements WorldNarrator {
     }
 
     /**
+     * Narrates the fluid block at the given position.
+     *
      * @param pos fluid position (in the client world)
-     * @return (narration, currentQuery):
-     *         "narration" is the actual one to be narrated through Narrator,
-     *         "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
+     * @return formatted fluid narration text
      */
     private static String narrateFluidBlock(BlockPos pos) {
         assert Minecraft.getInstance().level != null;
@@ -538,5 +402,144 @@ public class MinecraftAccess implements WorldNarrator {
         int level = fluidState.getAmount();
         String levelString = level < 8 ? I18n.get("minecraft_access.read_crosshair.fluid_level", level) : "";
         return fluidName.map(name -> name + levelString).orElse(levelString);
+    }
+
+    @Override
+    public @NotNull HitResult rayCast() {
+        LocalPlayer player = Minecraft.getInstance().player;
+        assert player != null;
+        return PlayerUtils.crosshairTarget(Math.min(player.blockInteractionRange(), player.entityInteractionRange()));
+    }
+
+    @Override
+    public @Nullable String narrate(@NotNull HitResult rayCast) {
+        return switch (rayCast()) {
+            case BlockHitResult blockHitResult -> {
+                String side = ClientConfig.getInstance().narrateCrosshair.narrateBlockFace
+                        ? I18n.get(String.format("minecraft_access.direction.%s", blockHitResult.getDirection().getName()))
+                        : "";
+                yield narrateBlock(blockHitResult.getBlockPos(), side);
+            }
+            case EntityHitResult entityHitResult -> narrate(entityHitResult.getEntity());
+            default -> throw new IllegalStateException("Unexpected value: " + rayCast());
+        };
+    }
+
+    @Override
+    public @NotNull String narrate(@NotNull BlockPos block) {
+        return narrateBlock(block, "");
+    }
+
+    @Override
+    public @NotNull String narrate(@NotNull Entity entity) {
+        // When the entity is named, this value is its custom name,
+        // otherwise it is its type.
+        String nameOrType = entity.getName().getString();
+        String type = entity.hasCustomName() ? I18n.get(entity.getType().getDescriptionId()) : nameOrType;
+        boolean isDroppedItem = entity instanceof ItemEntity itemEntity && itemEntity.onGround()
+                || entity instanceof AbstractArrow abstractArrow && abstractArrow.pickup == AbstractArrow.Pickup.ALLOWED;
+
+        String variant = getVariantInfo(entity);
+        if (!Strings.isBlank(variant)) {
+            Map<String, String> map = Map.of("variant", variant, "animal", type);
+            type = I18n.get("minecraft_access.other.animal_variant_format", map);
+        }
+
+        // Add its type in front of its name if it has been renamed with name tag,
+        // so even if there are two different types of entities that named the same name,
+        // the mod can make the player tell the difference:
+        // "Cat Neko", "Dog Neko"... where "Neko" is the entity's name and "Cat" or "Dog" is its type
+        String text = entity.hasCustomName() ? type + ' ' + nameOrType : type;
+
+        List<String> equipments = new ArrayList<>();
+
+        if (ClientConfig.getInstance().narrateCrosshair.narrateAdditionalEntityPoses) {
+            String poseName = entity.getPose().getSerializedName().toLowerCase();
+            if (!Objects.equals(poseName, "standing") && !Objects.equals(poseName, "sitting")) {
+                String poseKey = "minecraft_access.read_crosshair." + poseName;
+                if (Language.getInstance().has(poseKey)) {
+                    text = I18n.get(poseKey, text);
+                } else {
+                    log.warn("Unhandled pose found: {} for additional pose narration in Narration Utils", poseName);
+                }
+            }
+        }
+
+        boolean entityIsSitting = switch (entity) {
+            case Fox fox -> fox.isSitting();
+            case Panda panda -> panda.isSitting();
+            case Camel camel -> camel.isCamelSitting();
+            case TamableAnimal tamableAnimal -> tamableAnimal.isInSittingPose();
+            default -> Objects.equals(entity.getPose().getSerializedName().toLowerCase(), "sitting");
+        };
+
+        if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
+            text = I18n.get("minecraft_access.read_crosshair.tamed", text);
+        }
+
+        if (entityIsSitting) text = I18n.get("minecraft_access.read_crosshair.sitting", text);
+
+        if (entity instanceof Mob mob && mob.isBaby()) text = I18n.get("minecraft_access.read_crosshair.baby", text);
+
+        if (entity instanceof Leashable leashable && leashable.isLeashed()) {
+            text = I18n.get("minecraft_access.read_crosshair.leashed", text);
+        }
+
+        text = switch (entity) {
+            case Sheep sheep -> getSheepInfo(sheep, text);
+            case ZombieVillager zombieVillager when zombieVillager.isConverting() ->
+                    I18n.get("minecraft_access.read_crosshair.zombie_villager_is_curing", text);
+            case Display.ItemDisplay itemDisplay when itemDisplay.itemRenderState() != null -> {
+                @SuppressWarnings("DataFlowIssue")
+                String itemName = NarrateHeldItem.getItemName(itemDisplay.itemRenderState().itemStack(), true);
+                yield I18n.get("minecraft_access.point_of_interest.locking.display_item", itemName);
+            }
+            case Display.TextDisplay textDisplay when textDisplay.textRenderState() != null -> //noinspection DataFlowIssue
+                    textDisplay.textRenderState().text().getString();
+            case Display.BlockDisplay blockDisplay when blockDisplay.blockRenderState() != null -> {
+                @SuppressWarnings("DataFlowIssue")
+                Block ghostBlock = blockDisplay.blockRenderState().blockState().getBlock();
+                yield I18n.get("minecraft_access.point_of_interest.locking.display_block", ghostBlock.getName().getString());
+            }
+            case ItemFrame frame -> I18n.get("minecraft_access.other.entity_with_equipments",
+                    Map.of("entity", text, "equipments", NarrateHeldItem.getItemName(frame.getItem(), true)));
+            default -> {
+                if (isDroppedItem) {
+                    if (entity instanceof ItemEntity item) {
+                        yield I18n.get("minecraft_access.point_of_interest.locking.dropped_item",
+                                NarrateHeldItem.getItemName(item.getItem(), true));
+                    } else if (entity instanceof AbstractArrow arrow) {
+                        yield I18n.get("minecraft_access.point_of_interest.locking.dropped_item",
+                                NarrateHeldItem.getItemName(arrow.getPickupItemStackOrigin(), true));
+                    }
+                }
+                yield text;
+            }
+        };
+
+        if (entity instanceof LivingEntity livingEntity) {
+            for (EquipmentSlot slot : EquipmentSlot.values()) {
+                ItemStack equipment = livingEntity.getItemBySlot(slot);
+                if (equipment.isEmpty()) continue;
+                String equipmentName = equipment.getHoverName().getString();
+                equipments.add(equipmentName);
+            }
+
+            if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
+                if (entity instanceof Cat cat) {
+                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + cat.getCollarColor().getName())));
+                } else if (entity instanceof Wolf wolf) {
+                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + wolf.getCollarColor().getName())));
+                }
+            }
+        }
+
+        if (!equipments.isEmpty()) {
+            String wordConnection = I18n.get("minecraft_access.other.words_connection");
+            var values = Map.of("entity", text, "equipments", String.join(wordConnection, equipments));
+            text = I18n.get("minecraft_access.other.entity_with_equipments", values);
+        }
+
+        return text;
     }
 }

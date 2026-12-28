@@ -24,8 +24,8 @@ public interface Status {
     /**
      * Weather this status should appear in the player status readout or the conditional status readout.
      *
-     * @implSpec Returns {@link Visibility#NORMAL} by default.
      * @return See {@link Visibility}.
+     * @implSpec Returns {@link Visibility#NORMAL} by default.
      * @see Visibility
      * @since 1.12.0
      */
@@ -40,8 +40,8 @@ public interface Status {
      * <p>A warning is triggered whenever the returned {@link WarningLevel} increases from the previous tick.
      * When a warning is triggered, a sound is played depending on the {@link WarningLevel} and the {@link #message()} is narrated.
      *
-     * @implSpec The default implementation always returns {@link WarningLevel#NONE}, effectively disabling warnings for this status.
      * @return The current warning severity.
+     * @implSpec The default implementation always returns {@link WarningLevel#NONE}, effectively disabling warnings for this status.
      * @see WarningLevel
      * @since 1.12.0
      */

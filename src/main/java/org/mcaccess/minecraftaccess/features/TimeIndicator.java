@@ -3,6 +3,7 @@ package org.mcaccess.minecraftaccess.features;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -17,6 +18,18 @@ import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
 
 public class TimeIndicator implements BalmClientModule {
+    public static double getCurrentTime() {
+        ClientLevel level = Minecraft.getInstance().level;
+        assert level != null;
+        Timeline timeline = level.registryAccess().get(Timelines.OVERWORLD_DAY).orElseThrow().value();
+        ClientClockManager clockManager = level.clockManager();
+
+        long current = timeline.getCurrentTicks(clockManager);
+        Integer total = timeline.periodTicks().orElseThrow();
+
+        return ((current + ((double) total / 4)) % total / (double) total) * 24.0;
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "time_indicator");
@@ -34,16 +47,6 @@ public class TimeIndicator implements BalmClientModule {
         if (!level.canSeeSky(BlockPos.containing(Minecraft.getInstance().player.getEyePosition()))) return;
 
         MainClass.narrate(I18n.get("minecraft_access.time." + time.toString()), false);
-    }
-
-    public static double getCurrentTime() {
-        Timeline timeline = Minecraft.getInstance().level.registryAccess().get(Timelines.OVERWORLD_DAY).get().value();
-        ClientClockManager clockManager = Minecraft.getInstance().level.clockManager();
-
-        long current = timeline.getCurrentTicks(clockManager);
-        Integer total = timeline.periodTicks().orElseThrow();
-
-        return ((current + ((double) total / 4)) % total / (double) total) * 24.0;
     }
 
     private enum Times {

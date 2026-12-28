@@ -34,7 +34,6 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
 class POIBlocks implements BalmClientModule {
     private final Interval interval = Interval.defaultDelay();
     private @Nullable Block markedBlock = null;
-
     private final POIGroup<BlockPos> markedGroup = new POIGroup<>(
             "minecraft_access.point_of_interest.group.markedBlock",
             new POIGroup.Sound(SoundEvents.ITEM_PICKUP, -5.0f),
@@ -44,7 +43,6 @@ class POIBlocks implements BalmClientModule {
                 return markedBlock != null && Objects.equals(block, markedBlock);
             }
     );
-
     /**
      * This group contains the closest of every type of block
      * that wasn't picked up by any other POI group around the player.
@@ -62,11 +60,9 @@ class POIBlocks implements BalmClientModule {
                 return !state.isAir() && !blockAlreadyInGroup;
             }
     );
-
     @SuppressWarnings("unchecked")
     public final POIGroup<BlockPos>[] groups = Stream.of(List.of(markedGroup), BuiltinBlockPOIGroups.ALL, List.of(otherBlocksGroup))
             .flatMap(Collection::stream).toArray(POIGroup[]::new);
-
     @Getter
     private List<BlockPos> lastScanResults = new ArrayList<>();
 

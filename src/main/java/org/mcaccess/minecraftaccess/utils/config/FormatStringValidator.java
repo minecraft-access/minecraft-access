@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
 import com.mojang.serialization.DataResult;
 import net.blay09.mods.balm.platform.config.schema.ConfigValidator;
 import net.minecraft.client.resources.language.I18n;
+import org.jetbrains.annotations.NotNull;
 
 public final class FormatStringValidator implements ConfigValidator<String> {
     private static final Pattern FORMAT_STRING_PLACEHOLDER = Pattern.compile("%(?<type>[^%])");
@@ -26,7 +27,7 @@ public final class FormatStringValidator implements ConfigValidator<String> {
     }
 
     @Override
-    public DataResult<String> validate(String value) {
+    public @NotNull DataResult<String> validate(@NotNull String value) {
         Matcher matcher = FORMAT_STRING_PLACEHOLDER.matcher(value);
         for (char type : placeholders) {
             if (!matcher.find() || !Objects.equals(matcher.group("type"), String.valueOf(type))) {

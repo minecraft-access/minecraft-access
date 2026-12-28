@@ -22,7 +22,8 @@ abstract class InputMixin {
             method = "updateWidgetNarration",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/client/gui/narration/NarrationElementOutput;add(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V"
+                    target = "Lnet/minecraft/client/gui/narration/NarrationElementOutput;"
+                            + "add(Lnet/minecraft/client/gui/narration/NarratedElementType;Lnet/minecraft/network/chat/Component;)V"
             )
     )
     private void setDeduplication(NarrationElementOutput output, NarratedElementType type, Component contents) {

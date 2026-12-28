@@ -46,12 +46,11 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
 @Slf4j
 public final class MainClass {
     public static final String MOD_ID = "minecraft_access";
+    private static final Map<Class<?>, Map<Identifier, Object>> REGISTRY = new HashMap<>();
+    public static POIManager poiManager = null;
     @Getter
     private static ScreenReaderInterface screenReader = null;
-    private static final Map<Class<?>, Map<Identifier, Object>> REGISTRY = new HashMap<>();
     private static boolean frozen = false;
-
-    public static POIManager poiManager = null;
 
     private MainClass() {
     }
@@ -66,7 +65,7 @@ public final class MainClass {
         if (frozen) {
             throw new UnsupportedOperationException("Registries are frozen");
         }
-        return (Map<Identifier, T>) REGISTRY.computeIfAbsent(registry, t -> new HashMap<>());
+        return (Map<Identifier, T>) REGISTRY.computeIfAbsent(registry, _ -> new HashMap<>());
     }
 
     public static <T> void register(Class<T> registry, Identifier identifier, T value) {
@@ -77,20 +76,21 @@ public final class MainClass {
 
     /**
      * Initializes the mod.
+     *
+     * @param registrars Balm client registrars for registering modules and config
+     * @param addons     discovered Minecraft Access addons to initialize
      */
     public static void init(BalmClientRegistrars registrars, List<Addon> addons) {
-        String startupMessage = "Initializing Minecraft Access: version " + Balm.platform().getModInfo(MOD_ID).get().versionString();
+        String startupMessage = "Initializing Minecraft Access: version " + Balm.platform().getModInfo(MOD_ID).orElseThrow().versionString();
         log.info(startupMessage);
 
         new AutoLibrarySetup().initialize();
 
-        ClientPlayingTick.AFTER.configureMapping((priority, callback) -> {
-            ClientTickCallback.AFTER.register(priority, client -> {
-                if (client.player != null && client.level != null) {
-                    callback.handle(client, client.player, client.level);
-                }
-            });
-        });
+        ClientPlayingTick.AFTER.configureMapping((priority, callback) -> ClientTickCallback.AFTER.register(priority, client -> {
+            if (client.player != null && client.level != null) {
+                callback.handle(client, client.player, client.level);
+            }
+        }));
 
         ClientTickCallback.AFTER.register(MainClass::clientTickEventsMethod);
 

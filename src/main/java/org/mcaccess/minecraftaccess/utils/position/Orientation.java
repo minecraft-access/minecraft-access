@@ -39,15 +39,13 @@ public enum Orientation {
     LOWER_SOUTH_EAST(25, 16, Layer.LOWER, new Vec3i(1, -1, 1)),
     LOWER_SOUTH_WEST(26, 15, Layer.LOWER, new Vec3i(-1, -1, 1));
 
-    private final int id;
-    private final int idOpposite;
-
     private static final Orientation[] ALL = Arrays.stream(values())
             .sorted(Comparator.comparingInt((direction) -> direction.id))
             .toArray(Orientation[]::new);
-
     public final Vec3i vector;
     public final Layer layer;
+    private final int id;
+    private final int idOpposite;
 
     Orientation(int id, int idOpposite, Layer layer, Vec3i vector) {
         this.id = id;
@@ -94,6 +92,10 @@ public enum Orientation {
         }
     }
 
+    public static Orientation byId(int id) {
+        return ALL[Math.abs(id % ALL.length)];
+    }
+
     @Override
     public String toString() {
         return name().toLowerCase();
@@ -105,10 +107,6 @@ public enum Orientation {
 
     public boolean in(Layer layer) {
         return this.layer == layer;
-    }
-
-    public static Orientation byId(int id) {
-        return ALL[Math.abs(id % ALL.length)];
     }
 
     public enum Layer {

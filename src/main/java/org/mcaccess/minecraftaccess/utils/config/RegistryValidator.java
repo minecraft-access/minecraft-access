@@ -9,6 +9,7 @@ import java.lang.reflect.Field;
 import com.mojang.serialization.DataResult;
 import net.blay09.mods.balm.platform.config.schema.ConfigValidator;
 import net.minecraft.resources.Identifier;
+import org.jetbrains.annotations.NotNull;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
@@ -24,7 +25,7 @@ public final class RegistryValidator implements ConfigValidator<Identifier> {
     }
 
     @Override
-    public DataResult<Identifier> validate(Identifier value) {
+    public @NotNull DataResult<Identifier> validate(@NotNull Identifier value) {
         if (!MainClass.registry(registry).containsKey(value)) {
             return DataResult.error(() -> "Invalid registry value: " + value);
         }

@@ -31,6 +31,24 @@ import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 public class AccessMenu implements BalmClientModule {
     private static ManagedKeyMapping keyAccessMenu;
 
+    private static Map<Integer, AccessMenuFunction> getShortcuts() {
+        ClientConfig.AccessMenuShortcutBar config = ClientConfig.getInstance().accessMenuShortcutBar;
+        Map<Identifier, AccessMenuFunction> registry = MainClass.registry(AccessMenuFunction.class);
+
+        return Map.of(
+                InputConstants.KEY_0, registry.get(config.key0),
+                InputConstants.KEY_1, registry.get(config.key1),
+                InputConstants.KEY_2, registry.get(config.key2),
+                InputConstants.KEY_3, registry.get(config.key3),
+                InputConstants.KEY_4, registry.get(config.key4),
+                InputConstants.KEY_5, registry.get(config.key5),
+                InputConstants.KEY_6, registry.get(config.key6),
+                InputConstants.KEY_7, registry.get(config.key7),
+                InputConstants.KEY_8, registry.get(config.key8),
+                InputConstants.KEY_9, registry.get(config.key9)
+        );
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "access_menu");
@@ -94,24 +112,6 @@ public class AccessMenu implements BalmClientModule {
                     });
             mapping.build();
         }
-    }
-
-    private static Map<Integer, AccessMenuFunction> getShortcuts() {
-        ClientConfig.AccessMenuShortcutBar config = ClientConfig.getInstance().accessMenuShortcutBar;
-        Map<Identifier, AccessMenuFunction> registry = MainClass.registry(AccessMenuFunction.class);
-
-        return Map.of(
-                InputConstants.KEY_0, registry.get(config.key0),
-                InputConstants.KEY_1, registry.get(config.key1),
-                InputConstants.KEY_2, registry.get(config.key2),
-                InputConstants.KEY_3, registry.get(config.key3),
-                InputConstants.KEY_4, registry.get(config.key4),
-                InputConstants.KEY_5, registry.get(config.key5),
-                InputConstants.KEY_6, registry.get(config.key6),
-                InputConstants.KEY_7, registry.get(config.key7),
-                InputConstants.KEY_8, registry.get(config.key8),
-                InputConstants.KEY_9, registry.get(config.key9)
-        );
     }
 
     private static final class GUI extends Screen {

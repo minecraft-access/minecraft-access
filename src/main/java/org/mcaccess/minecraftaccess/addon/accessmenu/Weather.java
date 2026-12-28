@@ -25,31 +25,26 @@ public class Weather implements AccessMenuFunction {
         Biome.Precipitation currentPrecipitation = currentBiome.value()
                 .getPrecipitationAt(Minecraft.getInstance().player.getOnPos(), level.getSeaLevel());
 
-        String weather;
+        StringBuilder weather = new StringBuilder();
         if (level.isRaining()) {
             String currentPrecipitationStatus = switch (currentPrecipitation) {
                 case NONE -> "clear";
-                case RAIN -> {
-                    if (level.isThundering()) {
-                        yield "thunder";
-                    } else {
-                        yield "rain";
-                    }
-                }
+                case RAIN -> level.isThundering() ? "thunder" : "rain";
                 case SNOW -> "snow";
             };
 
-            weather = I18n.get("minecraft_access.weather." + currentPrecipitationStatus);
+            weather.append(I18n.get("minecraft_access.weather." + currentPrecipitationStatus));
         } else {
-            weather = I18n.get("minecraft_access.weather.clear");
+            weather.append(I18n.get("minecraft_access.weather.clear"));
         }
 
         float moonAngle = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_ANGLE, Minecraft.getInstance().player.position()) % 360;
         if ((moonAngle >= 270 || moonAngle <= 90) && level.dimensionType().skybox() == DimensionType.Skybox.OVERWORLD) {
             MoonPhase moonPhase = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Minecraft.getInstance().player.getEyePosition());
-            weather += I18n.get("minecraft_access.other.words_connection") + I18n.get("minecraft_access.weather.moon_phase." + moonPhase.getSerializedName());
+            weather.append(I18n.get("minecraft_access.other.words_connection"))
+                    .append(I18n.get("minecraft_access.weather.moon_phase." + moonPhase.getSerializedName()));
         }
 
-        MainClass.narrate(weather, false);
+        MainClass.narrate(weather.toString(), false);
     }
 }

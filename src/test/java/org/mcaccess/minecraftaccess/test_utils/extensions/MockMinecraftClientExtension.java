@@ -5,6 +5,7 @@ import java.util.Objects;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.Bootstrap;
+import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.extension.AfterTestExecutionCallback;
 import org.junit.jupiter.api.extension.BeforeTestExecutionCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -15,7 +16,8 @@ import org.mcaccess.minecraftaccess.test_utils.MockMinecraftClientWrapper;
 import org.mcaccess.minecraftaccess.test_utils.annotations.MockMinecraftClient;
 
 /**
- * At {@link BeforeTestExecutionCallback} phase, assign new {@link MockMinecraftClientWrapper} instances to first field that tagged with {@link MockMinecraftClient}.
+ * At {@link BeforeTestExecutionCallback} phase, assign new {@link MockMinecraftClientWrapper} instances
+ * to first field that tagged with {@link MockMinecraftClient}.
  * Close the mocked static instance at {@link AfterTestExecutionCallback} phase.
  */
 public class MockMinecraftClientExtension implements BeforeTestExecutionCallback, AfterTestExecutionCallback {
@@ -56,7 +58,8 @@ public class MockMinecraftClientExtension implements BeforeTestExecutionCallback
         }
     }
 
-    @Override public void afterTestExecution(ExtensionContext extensionContext) {
+    @Override
+    public void afterTestExecution(@NotNull ExtensionContext extensionContext) {
         if (Objects.nonNull(ms)) ms.close();
     }
 }

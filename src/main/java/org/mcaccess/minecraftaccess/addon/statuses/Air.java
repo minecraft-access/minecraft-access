@@ -26,7 +26,7 @@ public class Air implements Status {
         assert client.player != null;
         return client.gameMode.canHurtPlayer()
                 && !client.player.canBreatheUnderwater()
-                && (client.player.isUnderWater() || client.player.getAirSupply() < Minecraft.getInstance().player.getMaxAirSupply())
+                && (client.player.isUnderWater() || client.player.getAirSupply() < client.player.getMaxAirSupply())
                 ? Visibility.IMPORTANT
                 : Visibility.NONE;
     }

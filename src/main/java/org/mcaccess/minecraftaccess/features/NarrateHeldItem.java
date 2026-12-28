@@ -36,6 +36,39 @@ public class NarrateHeldItem implements BalmClientModule {
     private final SessionLocal<Integer> previousItemCount = new SessionLocal<>(() -> null);
     private final SessionLocal<Integer> previousSelectedSlot = new SessionLocal<>(() -> null);
 
+    public static String getItemName(ItemStack itemStack, boolean addCount) {
+        if (itemStack.isEmpty()) {
+            return I18n.get("minecraft_access.inventory_controls.empty_slot", "");
+        }
+
+        StringBuilder itemName = new StringBuilder();
+        itemName.append(itemStack.getHoverName().getString());
+
+        Optional.ofNullable(itemStack.get(DataComponents.JUKEBOX_PLAYABLE))
+                .flatMap(jukeboxPlayable -> jukeboxPlayable.song().unwrapKey())
+                .ifPresent(discNumber -> itemName.append(' ').append(I18n.get("jukebox_song.minecraft." + discNumber.identifier().getPath())));
+
+        Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
+                .map(blockState -> blockState.get(LightBlock.LEVEL))
+                .ifPresent(level -> itemName.append(' ').append(level));
+
+        if (itemStack.is(Items.TEST_BLOCK)) {
+            TestBlockMode mode = Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
+                    .map(blockState -> blockState.get(TestBlock.MODE))
+                    .orElse(TestBlockMode.START);
+            itemName.append(' ').append(mode.getDisplayName().getString());
+        }
+
+        Optional.ofNullable(itemStack.get(DataComponents.BUNDLE_CONTENTS))
+                .flatMap(contents -> contents.weight().result())
+                .ifPresent(fraction -> itemName.append(' ')
+                        .append(fraction.multiplyBy(Fraction.getFraction(64, 1)).getNumerator())
+                        .append("/64"));
+
+        int heldItemCount = itemStack.getCount();
+        return (addCount && heldItemCount != 1) ? heldItemCount + " " + itemName : itemName.toString();
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "narrate_held_item");
@@ -50,8 +83,10 @@ public class NarrateHeldItem implements BalmClientModule {
                 .overrideCategory(KeyMappingCategories.OTHER)
                 .handleScreenInput(event -> {
                     if (!(event.screen() instanceof AbstractContainerScreen)) return false;
+                    LocalPlayer player = Minecraft.getInstance().player;
+                    if (player == null) return false;
                     MainClass.narrate(I18n.get("minecraft_access.inventory_controls.dragging",
-                            getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true)), false);
+                            getItemName(player.containerMenu.getCarried(), true)), false);
                     return true;
                 })
                 .handleWorldInput(_ -> {
@@ -91,40 +126,6 @@ public class NarrateHeldItem implements BalmClientModule {
         previousItemName.value = baseItemName;
         previousItemCount.value = itemCount;
         previousSelectedSlot.value = selectedSlot;
-    }
-
-    public static String getItemName(ItemStack itemStack, boolean addCount) {
-        if (itemStack.isEmpty()) {
-            return I18n.get("minecraft_access.inventory_controls.empty_slot", "");
-        }
-
-        StringBuilder itemName = new StringBuilder();
-        itemName.append(itemStack.getHoverName().getString());
-
-        Optional.ofNullable(itemStack.get(DataComponents.JUKEBOX_PLAYABLE))
-                .flatMap(jukeboxPlayable -> jukeboxPlayable.song().unwrapKey())
-                .ifPresent(discNumber -> itemName.append(' ').append(I18n.get("jukebox_song.minecraft." + discNumber.identifier().getPath())));
-
-        Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
-                .map(blockState -> blockState.get(LightBlock.LEVEL))
-                .ifPresent(level -> itemName.append(' ').append(level));
-
-        if (itemStack.is(Items.TEST_BLOCK)) {
-            TestBlockMode mode = Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
-                    .map(blockState -> blockState.get(TestBlock.MODE))
-                    .orElse(TestBlockMode.START);
-            itemName.append(' ').append(mode.getDisplayName().getString());
-        }
-
-        if (itemStack.has(DataComponents.BUNDLE_CONTENTS)) {
-            itemStack.get(DataComponents.BUNDLE_CONTENTS).weight().result().ifPresent(fraction ->
-                    itemName.append(' ')
-                            .append(fraction.multiplyBy(Fraction.getFraction(64, 1)).getNumerator())
-                            .append("/64"));
-        }
-
-        int heldItemCount = itemStack.getCount();
-        return (addCount && heldItemCount != 1) ? heldItemCount + " " + itemName : itemName.toString();
     }
 
     private void narrateHand(boolean hasAltDown) {

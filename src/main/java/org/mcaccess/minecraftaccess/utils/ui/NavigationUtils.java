@@ -15,6 +15,7 @@ public final class NavigationUtils {
     /**
      * Only for vertical navigation.
      *
+     * @param event the focus navigation event
      * @return true if Tab backward or Arrow up, otherwise false
      */
     public static boolean isDirectionBackward(FocusNavigationEvent event) {
