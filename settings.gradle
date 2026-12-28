@@ -131,7 +131,11 @@ dependencyResolutionManagement {
             }
         }
 
-        mavenCentral()
+        mavenCentral {
+            content {
+                excludeGroupAndSubgroups 'net.neoforged'
+            }
+        }
     }
 }
 
