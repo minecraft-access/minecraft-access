@@ -16,7 +16,7 @@ public interface ScreenReaderInterface {
     /**
      * Speaks the given text.
      *
-     * @param text The text to be spoken
+     * @param text      The text to be spoken
      * @param interrupt Specifies whether to skip speaking the previous text or not
      */
     void narrate(String text, boolean interrupt);

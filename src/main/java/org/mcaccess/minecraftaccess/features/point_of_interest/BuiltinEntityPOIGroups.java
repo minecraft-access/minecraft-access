@@ -112,8 +112,8 @@ enum BuiltinEntityPOIGroups {
     ));
 
     public static final List<POIGroup<Entity>> ALL = Arrays.stream(values()).map(bg -> bg.group).toList();
-    public final POIGroup<Entity> group;
     private static final TagKey<EntityType<?>> BOSSES_TAG = TagKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("c", "bosses"));
+    public final POIGroup<Entity> group;
 
     BuiltinEntityPOIGroups(POIGroup<Entity> group) {
         this.group = group;

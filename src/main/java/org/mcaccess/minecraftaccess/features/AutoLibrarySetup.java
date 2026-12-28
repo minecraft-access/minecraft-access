@@ -20,6 +20,16 @@ public class AutoLibrarySetup {
     public AutoLibrarySetup() {
     }
 
+    public static boolean isAmd64() {
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        return arch.equals("amd64") || arch.equals("x86_64");
+    }
+
+    public static boolean isX86() {
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        return arch.equals("x86") || arch.equals("i386") || arch.equals("i686");
+    }
+
     public void initialize() {
         switch (Util.getPlatform()) {
             case WINDOWS -> {
@@ -47,22 +57,15 @@ public class AutoLibrarySetup {
         }
     }
 
-    public static boolean isAmd64() {
-        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
-        return arch.equals("amd64") || arch.equals("x86_64");
-    }
-
-    public static boolean isX86() {
-        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
-        return arch.equals("x86") || arch.equals("i386") || arch.equals("i686");
-    }
-
     private void downloadAndInstall() throws IOException {
         switch (Util.getPlatform()) {
             case WINDOWS -> {
                 log.info("Downloading latest tolk build...");
                 File tolkLatestBuildZip = new File(Paths.get("tolk-latest-build.zip").toAbsolutePath().toString());
-                FileUtils.copyURLToFile(URI.create("https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip").toURL(), tolkLatestBuildZip);
+                FileUtils.copyURLToFile(
+                        URI.create("https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip").toURL(),
+                        tolkLatestBuildZip
+                );
 
                 UnzipUtility unzipUtility = new UnzipUtility();
                 File tempDirectoryPath = Paths.get("temp-tolk-latest").toAbsolutePath().toFile();

@@ -60,7 +60,7 @@ class ScreenReaderLinux implements ScreenReaderInterface {
 
         String narration = formatNarration(text);
 
-        LibSpeechdWrapperInterface.GoString.ByValue str = new LibSpeechdWrapperInterface.GoString.ByValue();
+        LibSpeechdWrapperInterface.GoString.GoStringByValue str = new LibSpeechdWrapperInterface.GoString.GoStringByValue();
         str.p = narration;
         str.n = narration.length();
 
@@ -100,11 +100,11 @@ class ScreenReaderLinux implements ScreenReaderInterface {
          * Speaks the given text. Important!! string variable is accessed in other languages in a special way,
          * refer to <a href="https://github.com/vladimirvivien/go-cshared-examples">go-cshared-examples</a> for examples
          *
-         * @param text the text to speak.
+         * @param text      the text to speak.
          * @param interrupt whether to cancel the previous speech or not.
          * @return 1 if successful and -1 if unsuccessful.
          */
-        int Speak(GoString.ByValue text, boolean interrupt);
+        int Speak(GoString.GoStringByValue text, boolean interrupt);
 
         /**
          * Disconnects with the speechd socket.
@@ -122,7 +122,7 @@ class ScreenReaderLinux implements ScreenReaderInterface {
                 return Arrays.asList("p", "n");
             }
 
-            public static class ByValue extends GoString implements Structure.ByValue {
+            public static class GoStringByValue extends GoString implements Structure.ByValue {
             }
         }
     }

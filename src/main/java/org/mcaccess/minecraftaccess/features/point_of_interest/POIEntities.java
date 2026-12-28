@@ -33,24 +33,19 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
 @Slf4j
 class POIEntities implements BalmClientModule {
     private final Interval interval = Interval.defaultDelay();
-
     private @Nullable Entity markedEntity = null;
-
     private final POIGroup<Entity> markedGroup = new POIGroup<>(
             "minecraft_access.point_of_interest.group.markedEntity",
             new POIGroup.Sound(SoundEvents.ITEM_PICKUP, -5.0f),
             e -> markedEntity != null && markedEntity.getClass().isInstance(e)
     );
-
     private final POIGroup<Entity> otherEntitiesGroup = new POIGroup<>(
             "minecraft_access.point_of_interest.group.otherEntities",
             _ -> true
     );
-
     @SuppressWarnings("unchecked")
     final POIGroup<Entity>[] groups = Stream.of(List.of(markedGroup), BuiltinEntityPOIGroups.ALL, List.of(otherEntitiesGroup))
             .flatMap(Collection::stream).toArray(POIGroup[]::new);
-
     @Getter
     private List<Entity> lastScanResults = new ArrayList<>();
 

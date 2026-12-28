@@ -29,8 +29,8 @@ public final class AddonRegistry {
      * Registers a {@link Status}.
      *
      * @param identifier A unique identifier for the {@link Status}. This is automatically namespaced by mod ID.
-     * @param status The {@link Status} to register.
-     * @throws IllegalArgumentException If a {@link Status} is already registered with the provided identifier and the same mod ID.
+     * @param status     The {@link Status} to register.
+     * @throws IllegalArgumentException      If a {@link Status} is already registered with the provided identifier and the same mod ID.
      * @throws UnsupportedOperationException Registries are already frozen.
      * @see Status
      * @since 1.12.0
@@ -43,9 +43,9 @@ public final class AddonRegistry {
      * Registers an {@link AccessMenuFunction}.
      *
      * @param identifier A unique identifier for the {@link AccessMenuFunction}. This is automatically namespaced by mod ID.
-     * @param function The {@link AccessMenuFunction} to register.
+     * @param function   The {@link AccessMenuFunction} to register.
      * @return An {@link AccessMenuFunctionRegistration} to set additional optional properties.
-     * @throws IllegalArgumentException If an {@link AccessMenuFunction} is already registered with the provided identifier and the same mod ID.
+     * @throws IllegalArgumentException      If an {@link AccessMenuFunction} is already registered with the provided identifier and the same mod ID.
      * @throws UnsupportedOperationException Registries are already frozen.
      * @see AccessMenuFunction
      * @since 1.12.0
@@ -58,9 +58,9 @@ public final class AddonRegistry {
     /**
      * Registers a {@link WorldNarrator}.
      *
-     * @param identifier A unique identifier for the {@link WorldNarrator}. This is automatically namespaced by mod ID.
+     * @param identifier    A unique identifier for the {@link WorldNarrator}. This is automatically namespaced by mod ID.
      * @param worldNarrator The {@link WorldNarrator} to register.
-     * @throws IllegalArgumentException If a {@link WorldNarrator} is already registered with the provided identifier and the same mod ID.
+     * @throws IllegalArgumentException      If a {@link WorldNarrator} is already registered with the provided identifier and the same mod ID.
      * @throws UnsupportedOperationException Registries are already frozen.
      * @see WorldNarrator
      * @since 1.12.0
@@ -84,7 +84,7 @@ public final class AddonRegistry {
         /**
          * Sets the default keybind for this function.
          *
-         * @param keycode The primary keycode for the binding from {@link InputConstants}.
+         * @param keycode   The primary keycode for the binding from {@link InputConstants}.
          * @param modifiers Additional modifiers which must also be held.
          *                  Supports {@link InputConstants#MOD_SHIFT}, {@link InputConstants#MOD_CONTROL}, {@link InputConstants#MOD_ALT}
          *                  in addition to keycodes from {@link InputConstants}.

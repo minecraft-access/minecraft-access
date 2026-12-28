@@ -97,7 +97,10 @@ public final class NarrationUtils {
     }
 
     /**
-     * @return {EffectName} {Amplifier} {Duration}
+     * Formats a status effect for narration.
+     *
+     * @param effect the mob effect instance to narrate
+     * @return formatted string: {@code {EffectName} {Amplifier} {Duration}}
      */
     public static String narrateEffect(MobEffectInstance effect) {
         StringBuilder result = new StringBuilder();

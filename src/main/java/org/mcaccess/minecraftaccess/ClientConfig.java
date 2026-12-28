@@ -14,6 +14,7 @@ import net.blay09.mods.balm.platform.config.reflection.NestedType;
 import net.blay09.mods.balm.platform.config.reflection.ValidateWith;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
+import org.jetbrains.annotations.NotNull;
 
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.api.Status;
@@ -86,7 +87,7 @@ public class ClientConfig {
             NEVER;
 
             @Override
-            public String getSerializedName() {
+            public @NotNull String getSerializedName() {
                 return name().toLowerCase(Locale.ROOT);
             }
         }
@@ -211,7 +212,7 @@ public class ClientConfig {
             BLOCK;
 
             @Override
-            public String getSerializedName() {
+            public @NotNull String getSerializedName() {
                 return name().toLowerCase(Locale.ROOT);
             }
 

@@ -3,7 +3,6 @@ package org.mcaccess.minecraftaccess.mixin;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.narration.NarrationThunk;
-import net.minecraft.client.gui.narration.ScreenNarrationCollector;
 import net.minecraft.client.resources.language.I18n;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.mcaccess.minecraftaccess.ClientConfig;
 
 /**
- * The {@link ScreenNarrationCollector.Output} class is the only one implementation of {@link NarrationElementOutput}.
+ * The {@code ScreenNarrationCollector.Output} class is the only one implementation of {@link NarrationElementOutput}.
  */
 @Mixin(targets = "net.minecraft.client.gui.narration.ScreenNarrationCollector$Output")
 abstract class NarrationElementOutputMixin {

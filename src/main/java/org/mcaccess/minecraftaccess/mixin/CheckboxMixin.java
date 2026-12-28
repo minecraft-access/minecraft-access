@@ -5,6 +5,7 @@ import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,11 +22,11 @@ abstract class CheckboxMixin extends AbstractWidget {
     /**
      * @author emassey0135
      * @reason the patched logic is completely different from the original,
-     *     and we want to suppress the execution of original logic
+     *         and we want to suppress the execution of original logic
      */
     @Override
     @Overwrite
-    public void updateWidgetNarration(NarrationElementOutput output) {
+    public void updateWidgetNarration(@NotNull NarrationElementOutput output) {
         if (selected) {
             output.add(NarratedElementType.TITLE, Component.translatable("minecraft_access.gui.checkbox_checked", getMessage()));
         } else {

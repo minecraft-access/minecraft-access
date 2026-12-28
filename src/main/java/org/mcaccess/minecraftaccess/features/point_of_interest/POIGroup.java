@@ -20,8 +20,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.UnmodifiableView;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import org.mcaccess.minecraftaccess.MainClass;
 
@@ -48,7 +46,10 @@ class POIGroup<T> {
     }
 
     /**
-     * @return true if item was added
+     * Adds the item to this group if it is valid and matches the group's predicate.
+     *
+     * @param item the candidate POI item
+     * @return {@code true} if the item was added
      */
     public boolean addIfQualified(T item) {
         if (!MainClass.poiManager.objectTracker.isObjectValid(item)) return false;
@@ -103,9 +104,8 @@ class POIGroup<T> {
         }
     }
 
+    @Slf4j
     record Sound(SoundEvent sound, float pitch) {
-        static Logger log = LoggerFactory.getLogger(POIGroup.Sound.class);
-
         public void play(Vec3 pos, float volume) {
             if (sound == null) return;
             log.debug("Play POI sound [{}] at [x:{} y:{} z{}]", sound, pos.x, pos.y, pos.z);

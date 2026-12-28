@@ -4,7 +4,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.client.platform.event.callback.ClientLifecycleCallback;
@@ -144,7 +143,7 @@ public class LockingHandler implements BalmClientModule {
             // Entries are different properties of blocks when they're in different states,
             // for example, opened chest and closed chest are different states of chest block,
             // they are different entries when invoking getEntries().
-            boolean entriesOfLockedBlockNotChanged = blockState.getValues().collect(Collectors.toSet()).equals(entriesOfLockedOnBlock);
+            boolean entriesOfLockedBlockNotChanged = Set.copyOf(blockState.getValues().toList()).equals(entriesOfLockedOnBlock);
 
             if (entriesOfLockedBlockNotChanged || isLockedOnWhereEyeOfEnderDisappears) {
                 assert client.player != null;
@@ -194,7 +193,7 @@ public class LockingHandler implements BalmClientModule {
             int bowState = -1;
             if (bowPullingProgress >= 0.0f && bowPullingProgress < 0.50f) bowState = 0;
             if (bowPullingProgress >= 0.50f && bowPullingProgress < 1.0f) bowState = 1;
-            if (bowPullingProgress == 1.0f) bowState = 2;
+            if (bowPullingProgress >= 1.0f) bowState = 2;
 
             Vec3 eyePosition = player.getEyePosition();
             Vec3 targetPosition = PlayerUtils.currentEntityLookingAtPosition;
@@ -299,7 +298,10 @@ public class LockingHandler implements BalmClientModule {
     }
 
     /**
-     * @return true if locked
+     * Locks the camera onto the given entity if it is valid.
+     *
+     * @param entity the entity to lock onto
+     * @return {@code true} if locked
      */
     public boolean lockOnEntity(Entity entity) {
         if (!MainClass.poiManager.objectTracker.isObjectValid(entity)) return false;
@@ -322,7 +324,7 @@ public class LockingHandler implements BalmClientModule {
     private void lockOnBlock(BlockPos position) {
         assert Minecraft.getInstance().level != null;
         BlockState blockState = Minecraft.getInstance().level.getBlockState(position);
-        entriesOfLockedOnBlock = blockState.getValues().collect(Collectors.toSet());
+        entriesOfLockedOnBlock = Set.copyOf(blockState.getValues().toList());
 
         Vec3 absolutePosition = switch (blockState.getBlock()) {
             case DoorBlock _ -> NonCubeBlockAbsolutePositions.getDoorPos(Vec3.atCenterOf(position));

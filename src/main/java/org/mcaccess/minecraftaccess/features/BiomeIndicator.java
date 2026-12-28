@@ -27,17 +27,6 @@ import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
 public class BiomeIndicator implements BalmClientModule {
     private final ServerChangeDetector<Optional<ResourceKey<@NotNull Level>>> dimension = new ServerChangeDetector<>(Optional::empty);
 
-    @Override
-    public @NotNull Identifier getId() {
-        return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "biome_indicator");
-    }
-
-    @Override
-    public void initialize() {
-        new ServerChangeDetector<Optional<Holder<@NotNull Biome>>>()
-                .levelEvent((_, _, _) -> Optional.ofNullable(getCurrentBiome()), this::onChange);
-    }
-
     @Nullable
     public static Holder<@NotNull Biome> getCurrentBiome() {
         Minecraft client = Minecraft.getInstance();
@@ -48,6 +37,17 @@ public class BiomeIndicator implements BalmClientModule {
         if (currentChunk == null) return null;
 
         return client.level.getBiome(client.player.blockPosition());
+    }
+
+    @Override
+    public @NotNull Identifier getId() {
+        return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "biome_indicator");
+    }
+
+    @Override
+    public void initialize() {
+        new ServerChangeDetector<Optional<Holder<@NotNull Biome>>>()
+                .levelEvent((_, _, _) -> Optional.ofNullable(getCurrentBiome()), this::onChange);
     }
 
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")

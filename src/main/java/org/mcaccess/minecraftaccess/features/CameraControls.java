@@ -30,6 +30,87 @@ import org.mcaccess.minecraftaccess.utils.position.PlayerPositionUtils;
 public class CameraControls implements BalmClientModule {
     private static final float DEGREES_PER_MOUSE_DELTA = 0.15f;
 
+    /**
+     * Rotates the player's camera.
+     *
+     * @param direction  on given direction
+     * @param isModified Whether to use normal rotating angle or modified angle
+     */
+    private static void rotateCameraBy(RotatingDirection direction, boolean isModified) {
+        ClientConfig.CameraControls config = ClientConfig.getInstance().cameraControls;
+        float angle = (isModified ? config.modifiedRotatingAngle : config.normalRotatingAngle) / DEGREES_PER_MOUSE_DELTA;
+
+        if (handleLocking()) return;
+        float horizontalAngleDelta = angle * direction.horizontalWight;
+        float verticalAngleDelta = angle * direction.verticalWight;
+        log.debug("Rotating camera by x:{} y:{}", horizontalAngleDelta, verticalAngleDelta);
+
+        assert Minecraft.getInstance().player != null;
+        LocalPlayer player = Minecraft.getInstance().player;
+        if (!isModified && Math.signum(player.getXRot()) * Math.signum(player.getXRot() + verticalAngleDelta * DEGREES_PER_MOUSE_DELTA) < 0) {
+            rotateCameraTo(PlayerPositionUtils.getHorizontalFacing(), false);
+        } else {
+            player.turn(horizontalAngleDelta, verticalAngleDelta);
+        }
+
+        String horizontalDirection = PlayerPositionUtils.getHorizontalFacingDirectionInWords();
+        String verticalDirection = PlayerPositionUtils.getVerticalFacingDirectionInWords();
+        if (ClientConfig.getInstance().features.facingDirectionEnabled) {
+            if (direction.isRotatingHorizontal) {
+                MainClass.narrate(horizontalDirection, true);
+            } else if (verticalDirection != null) {
+                MainClass.narrate(verticalDirection, true);
+            }
+        }
+    }
+
+    /**
+     * Move the camera (player's view).
+     *
+     * @param direction     to given direction
+     * @param narrateChange Whether to narrate the result of the method
+     */
+    private static void rotateCameraTo(Orientation direction, boolean narrateChange) {
+        if (handleLocking()) return;
+        LocalPlayer player = Minecraft.getInstance().player;
+        assert player != null;
+        Vec3 playerBlockPosition = player.position();
+        Vec3 targetBlockPosition = playerBlockPosition.add(Vec3.atLowerCornerOf(direction.vector));
+        player.lookAt(EntityAnchorArgument.Anchor.FEET, targetBlockPosition);
+
+        log.debug("Rotating camera to: {}", direction.name());
+
+        if (narrateChange && ClientConfig.getInstance().features.facingDirectionEnabled) {
+            if (direction.in(Orientation.Layer.MIDDLE)) {
+                MainClass.narrate(PlayerPositionUtils.getHorizontalFacingDirectionInWords(), true);
+            } else {
+                MainClass.narrate(PlayerPositionUtils.getVerticalFacingDirectionInWords(), true);
+            }
+        }
+    }
+
+    /**
+     * Snaps the camera to the closest cardinal direction and centers it vertically.
+     *
+     * @param lookOpposite Whether to snap the opposite cardinal direction or not and centers it.
+     */
+    private static void centerCamera(boolean lookOpposite) {
+        if (handleLocking()) return;
+        Orientation o = PlayerPositionUtils.getHorizontalFacing();
+        rotateCameraTo(lookOpposite ? o.getOpposite() : o, true);
+    }
+
+    private static boolean handleLocking() {
+        assert Minecraft.getInstance().getCameraEntity() != null;
+        assert Minecraft.getInstance().player != null;
+        if (!MainClass.poiManager.lockingHandler.isPlayerLocked()
+                && Objects.equals(Minecraft.getInstance().getCameraEntity(), Minecraft.getInstance().player)) {
+            return false;
+        }
+        MainClass.narrate(I18n.get("minecraft_access.other.camera_locked"), true);
+        return true;
+    }
+
     @Override
     public @NotNull Identifier getId() {
         return Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "camera_controls");
@@ -51,7 +132,10 @@ public class CameraControls implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_H, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.CAMERA_CONTROLS)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(I18n.get("minecraft_access.other.facing_direction", PlayerPositionUtils.getVerticalFacingDirectionInWords()), true);
+                    String direction = PlayerPositionUtils.getVerticalFacingDirectionInWords();
+                    if (direction != null) {
+                        MainClass.narrate(I18n.get("minecraft_access.other.facing_direction", direction), true);
+                    }
                     return true;
                 })
                 .build();
@@ -220,86 +304,5 @@ public class CameraControls implements BalmClientModule {
             this.verticalWight = verticalWight;
             isRotatingHorizontal = horizontalWight != 0;
         }
-    }
-
-    /**
-     * Rotates the player's camera.
-     *
-     * @param direction  on given direction
-     * @param isModified Whether to use normal rotating angle or modified angle
-     */
-    private static void rotateCameraBy(RotatingDirection direction, boolean isModified) {
-        ClientConfig.CameraControls config = ClientConfig.getInstance().cameraControls;
-        float angle = (isModified ? config.modifiedRotatingAngle : config.normalRotatingAngle) / DEGREES_PER_MOUSE_DELTA;
-
-        if (handleLocking()) return;
-        float horizontalAngleDelta = angle * direction.horizontalWight;
-        float verticalAngleDelta = angle * direction.verticalWight;
-        log.debug("Rotating camera by x:{} y:{}", horizontalAngleDelta, verticalAngleDelta);
-
-        assert Minecraft.getInstance().player != null;
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (!isModified && Math.signum(player.getXRot()) * Math.signum(player.getXRot() + verticalAngleDelta * DEGREES_PER_MOUSE_DELTA) < 0) {
-            rotateCameraTo(PlayerPositionUtils.getHorizontalFacing(), false);
-        } else {
-            player.turn(horizontalAngleDelta, verticalAngleDelta);
-        }
-
-        String horizontalDirection = PlayerPositionUtils.getHorizontalFacingDirectionInWords();
-        String verticalDirection = PlayerPositionUtils.getVerticalFacingDirectionInWords();
-        if (ClientConfig.getInstance().features.facingDirectionEnabled) {
-            if (direction.isRotatingHorizontal) {
-                MainClass.narrate(horizontalDirection, true);
-            } else if (verticalDirection != null) {
-                MainClass.narrate(verticalDirection, true);
-            }
-        }
-    }
-
-    /**
-     * Move the camera (player's view).
-     *
-     * @param direction     to given direction
-     * @param narrateChange Whether to narrate the result of the method
-     */
-    private static void rotateCameraTo(Orientation direction, boolean narrateChange) {
-        if (handleLocking()) return;
-        LocalPlayer player = Minecraft.getInstance().player;
-        assert player != null;
-        Vec3 playerBlockPosition = player.position();
-        Vec3 targetBlockPosition = playerBlockPosition.add(Vec3.atLowerCornerOf(direction.vector));
-        player.lookAt(EntityAnchorArgument.Anchor.FEET, targetBlockPosition);
-
-        log.debug("Rotating camera to: {}", direction.name());
-
-        if (narrateChange && ClientConfig.getInstance().features.facingDirectionEnabled) {
-            if (direction.in(Orientation.Layer.MIDDLE)) {
-                MainClass.narrate(PlayerPositionUtils.getHorizontalFacingDirectionInWords(), true);
-            } else {
-                MainClass.narrate(PlayerPositionUtils.getVerticalFacingDirectionInWords(), true);
-            }
-        }
-    }
-
-    /**
-     * Snaps the camera to the closest cardinal direction and centers it vertically.
-     *
-     * @param lookOpposite Whether to snap the opposite cardinal direction or not and centers it.
-     */
-    private static void centerCamera(boolean lookOpposite) {
-        if (handleLocking()) return;
-        Orientation o = PlayerPositionUtils.getHorizontalFacing();
-        rotateCameraTo(lookOpposite ? o.getOpposite() : o, true);
-    }
-
-    private static boolean handleLocking() {
-        assert Minecraft.getInstance().getCameraEntity() != null;
-        assert Minecraft.getInstance().player != null;
-        if (!MainClass.poiManager.lockingHandler.isPlayerLocked()
-                && Objects.equals(Minecraft.getInstance().getCameraEntity(), Minecraft.getInstance().player)) {
-            return false;
-        }
-        MainClass.narrate(I18n.get("minecraft_access.other.camera_locked"), true);
-        return true;
     }
 }

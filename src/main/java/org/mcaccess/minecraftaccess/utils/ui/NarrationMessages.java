@@ -9,6 +9,10 @@ import net.minecraft.network.chat.Component;
 public class NarrationMessages {
     /**
      * "{TYPE} %s out of %s" narration.
+     *
+     * @param position  zero-based index of the current element
+     * @param totalSize total number of elements
+     * @param type      element type whose translation key is used
      */
     public record Position(int position, int totalSize, Type type) {
         public Component toComponent() {

@@ -4,11 +4,6 @@ import com.mojang.text2speech.Narrator;
 
 public class NarratorDummy implements Narrator {
     @Override
-    public boolean active() {
-        return true;
-    }
-
-    @Override
     public void clear() {
     }
 

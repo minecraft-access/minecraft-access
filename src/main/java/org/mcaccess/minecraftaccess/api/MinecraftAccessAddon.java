@@ -33,8 +33,8 @@ public interface MinecraftAccessAddon {
     /**
      * Addon initialiser.
      *
-     * @implNote This is called at the end of Minecraft Access initialisation.
      * @param registry Registry for registering items with Minecraft Access.
+     * @implNote This is called at the end of Minecraft Access initialisation.
      * @since 1.12.0
      */
     void init(@NotNull AddonRegistry registry);

@@ -14,12 +14,11 @@ import org.mcaccess.minecraftaccess.mixin.NarrationThunkAccessor;
 
 @Mixin(targets = "net.minecraft.client.gui.narration.ScreenNarrationCollector$Output")
 abstract class ScreenNarrationCollectorOutputMixin {
+    @Unique
+    private static int whiteSpaceCount = 0;
     @Shadow
     @Final
     private int depth;
-
-    @Unique
-    private static int whiteSpaceCount = 0;
 
     @ModifyVariable(method = "add", at = @At("HEAD"), argsOnly = true, name = "contents")
     private NarrationThunk<?> makeSameOptionValuesBeingNarrated(NarrationThunk<?> contents) {

@@ -1,9 +1,7 @@
 package org.mcaccess.minecraftaccess.test_utils;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
@@ -28,23 +26,5 @@ public class MockMinecraftClientWrapper {
 
     public Minecraft mockito() {
         return mockitoClient;
-    }
-
-    public void setScreen(Class<? extends Screen> screenClass) {
-        Screen screen = mock(screenClass);
-        lenient().doAnswer((ignored) -> {
-            mockitoClient.gui.setScreen(null);
-            return null;
-        }).when(screen).onClose();
-
-        mockitoClient.gui.setScreen(screen);
-    }
-
-    public void verifyOpeningMenuOf(Class<? extends Screen> screenClass) {
-        assertThat(mockitoClient.gui.screen()).as("the menu should be opened").isOfAnyClassIn(screenClass);
-    }
-
-    public void verifyClosingMenu() {
-        assertThat(mockitoClient.gui.screen()).as("the menu should be closed").isNull();
     }
 }
