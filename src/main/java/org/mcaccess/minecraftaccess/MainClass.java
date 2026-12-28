@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
+import net.blay09.mods.balm.client.platform.event.callback.ClientLifecycleCallback;
 import net.blay09.mods.balm.client.platform.event.callback.ClientTickCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
@@ -94,20 +95,7 @@ public final class MainClass {
         ClientTickCallback.AFTER.register(MainClass::clientTickEventsMethod);
 
         if (Balm.platform().isDevelopmentEnvironment()) {
-            ServerList list = new ServerList(Minecraft.getInstance());
-            list.load();
-
-            ServerData testServer = new ServerData(
-                    "Test Server",
-                    "test.mcaccess.org",
-                    ServerData.Type.OTHER
-            );
-
-            if (list.get(testServer.ip) == null) {
-                testServer.setResourcePackStatus(ServerData.ServerPackStatus.ENABLED);
-                list.add(testServer, false);
-                list.save();
-            }
+            ClientLifecycleCallback.Started.EVENT.register(MainClass::addTestServer);
         }
 
         // This executes when minecraft closes
@@ -143,6 +131,23 @@ public final class MainClass {
         registrars.registerModule(new PositionNarrator());
         registrars.registerModule(new TimeIndicator());
         registrars.registerModule(new XPIndicator());
+    }
+
+    private static void addTestServer(Minecraft client) {
+        ServerList list = new ServerList(client);
+        list.load();
+
+        ServerData testServer = new ServerData(
+                "Test Server",
+                "test.mcaccess.org",
+                ServerData.Type.OTHER
+        );
+
+        if (list.get(testServer.ip) == null) {
+            testServer.setResourcePackStatus(ServerData.ServerPackStatus.ENABLED);
+            list.add(testServer, false);
+            list.save();
+        }
     }
 
     /**
