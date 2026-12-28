@@ -1,58 +1,23 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:best-practices",
-        ":disableDependencyDashboard"
-    ],
-    "nix": {
-        "enabled": true
-    },
     "packageRules": [
         {
-            "description": "Weekly grouped dependencies",
+            "description": "Add Gradle dependencies to weekly group",
             "matchManagers": [
-                "github-actions",
-                "gradle",
-                "nix"
+                "gradle"
             ],
+            "enabled": true,
             "schedule": [
                 "before 10am on sunday"
             ],
-            "groupName": "dependencies",
-            "reviewers": [
-                "BrailleBennett"
-            ]
+            "groupName": "weekly dependencies"
         },
         {
-            "description": "Git submodules configuration",
-            "matchManagers": [
-                "git-submodules"
-            ],
-            "reviewers": [
-                "BrailleBennett",
-                "sgmedev"
-            ]
-        },
-        {
-            "description": "Gradle wrapper configuration",
+            "description": "Enable Gradle wrapper updates",
             "matchManagers": [
                 "gradle-wrapper"
             ],
-            "reviewers": [
-                "BrailleBennett"
-            ]
-        },
-        {
-            "description": "Add BrailleBennett to be a reviewer on weekly lock file PRs",
-            "matchUpdateTypes": [
-                "lockFileMaintenance"
-            ],
-            "schedule": [
-                "before 10am on sunday"
-            ],
-            "reviewers": [
-                "BrailleBennett"
-            ]
+            "enabled": true
         },
         {
             "description": "Ignore Minecraft dependency updates",
