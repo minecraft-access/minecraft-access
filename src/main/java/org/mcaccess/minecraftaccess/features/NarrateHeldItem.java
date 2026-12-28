@@ -10,15 +10,22 @@ import net.blay09.mods.kuma.api.KeyModifier;
 import net.blay09.mods.kuma.api.KeyModifiers;
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LightBlock;
+import net.minecraft.world.level.block.TestBlock;
+import net.minecraft.world.level.block.state.properties.TestBlockMode;
+import org.apache.commons.lang3.math.Fraction;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
@@ -44,6 +51,12 @@ public class NarrateHeldItem implements BalmClientModule {
         Kuma.createKeyMapping(Identifier.fromNamespaceAndPath(MainClass.MOD_ID, "other.narrate_held_item/mainhand"))
                 .withDefault(InputBinding.key(InputConstants.KEY_GRAVE))
                 .overrideCategory(KeyMappingCategories.OTHER)
+                .handleScreenInput(event -> {
+                    if (!(event.screen() instanceof AbstractContainerScreen)) return false;
+                    MainClass.narrate(I18n.get("minecraft_access.inventory_controls.dragging",
+                            getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true).getString()), false);
+                    return true;
+                })
                 .handleWorldInput(_ -> {
                     narrateHand(false);
                     return true;
@@ -65,17 +78,8 @@ public class NarrateHeldItem implements BalmClientModule {
 
         ItemStack currentItemStack = player.getMainHandItem();
         int selectedSlot = player.getInventory().getSelectedSlot();
-        Narratable baseItemName = getItemName(currentItemStack);
+        Narratable baseItemName = getItemName(currentItemStack, false);
         int itemCount = currentItemStack.getCount();
-
-        Narratable itemNameWithCount;
-        if (currentItemStack.getCount() != 1 && !currentItemStack.isEmpty()) {
-            itemNameWithCount = new Translation.Delimited(' ')
-                    .put(currentItemStack.getCount())
-                    .put(baseItemName);
-        } else {
-            itemNameWithCount = baseItemName;
-        }
 
         boolean nameChanged = previousItemName.update(baseItemName.getString());
         boolean countChanged = previousItemCount.update(itemCount);
@@ -83,14 +87,14 @@ public class NarrateHeldItem implements BalmClientModule {
 
         if (nameChanged || slotChanged) {
             new Translation("minecraft_access.other.selected")
-                    .variable("item").put(itemNameWithCount)
+                    .variable("item").put(getItemName(currentItemStack, true))
                     .narrate(true);
-        } else if (countChanged && Config.getInstance().features.narrateHeldItemsCountWhenChanged) {
+        } else if (countChanged && ClientConfig.getInstance().features.narrateHeldItemsCountWhenChanged) {
             Untranslated.FORMATTER.put(itemCount).narrate(true);
         }
     }
 
-    private Narratable getItemName(ItemStack itemStack) {
+    public static Narratable getItemName(ItemStack itemStack, boolean addCount) {
         if (itemStack.isEmpty()) {
             return new Translation("minecraft_access.inventory_controls.empty_slot").variable("item").put("");
         }
@@ -102,34 +106,38 @@ public class NarrateHeldItem implements BalmClientModule {
                 .flatMap(jukeboxPlayable -> jukeboxPlayable.song().unwrapKey())
                 .ifPresent(discNumber -> itemName.put("jukebox_song", discNumber));
 
-        return itemName;
+        Translation.Delimited fullName = new Translation.Delimited(' ');
+        if (addCount && itemStack.getCount() != 1) {
+            fullName.put(itemStack.getCount());
+        }
+        fullName.put(itemName);
+
+        Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
+                .map(blockState -> blockState.get(LightBlock.LEVEL))
+                .ifPresent(fullName::put);
+
+        if (itemStack.is(Items.TEST_BLOCK)) {
+            TestBlockMode mode = Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
+                    .map(blockState -> blockState.get(TestBlock.MODE))
+                    .orElse(TestBlockMode.START);
+            fullName.put(mode.getDisplayName());
+        }
+
+        if (itemStack.has(DataComponents.BUNDLE_CONTENTS)) {
+            itemStack.get(DataComponents.BUNDLE_CONTENTS).weight().result().ifPresent(fraction ->
+                    fullName.put(fraction.multiplyBy(Fraction.getFraction(64, 1)).getNumerator() + "/64"));
+        }
+
+        return fullName;
     }
 
     private void narrateHand(boolean hasAltDown) {
-        assert Minecraft.getInstance().player != null;
-        if (Minecraft.getInstance().player.isSpectator()) return;
-
         LocalPlayer player = Minecraft.getInstance().player;
-        Translation.Vanilla hand;
-        ItemStack heldItem;
+        assert player != null;
+        if (player.isSpectator()) return;
 
-        if (!hasAltDown) {
-            hand = new Translation.Vanilla("options.mainHand");
-            assert player != null;
-            heldItem = player.getMainHandItem();
-        } else {
-            hand = new Translation.Vanilla("minecraft_access.other.offhand");
-            assert player != null;
-            heldItem = player.getOffhandItem();
-        }
-
-        Narratable heldItemName = getItemName(heldItem);
-        int heldItemCount = heldItem.getCount();
-        if (heldItemCount != 1 && !heldItem.isEmpty()) {
-            heldItemName = new Translation.Delimited(' ')
-                    .put(heldItemCount)
-                    .put(heldItemName);
-        }
+        Translation.Vanilla hand = new Translation.Vanilla(hasAltDown ? "minecraft_access.other.offhand" : "options.mainHand");
+        Narratable heldItemName = getItemName(hasAltDown ? player.getOffhandItem() : player.getMainHandItem(), true);
 
         new Translation.Delimited(Untranslated.FORMATTER.put(": "))
                 .put(hand)

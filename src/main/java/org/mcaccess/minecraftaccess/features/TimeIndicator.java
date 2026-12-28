@@ -1,6 +1,5 @@
 package org.mcaccess.minecraftaccess.features;
 
-import lombok.extern.slf4j.Slf4j;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
@@ -12,11 +11,11 @@ import net.minecraft.world.timeline.Timeline;
 import net.minecraft.world.timeline.Timelines;
 import org.jetbrains.annotations.NotNull;
 
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
-@Slf4j
 public class TimeIndicator implements BalmClientModule {
     @Override
     public @NotNull Identifier getId() {
@@ -29,6 +28,7 @@ public class TimeIndicator implements BalmClientModule {
     }
 
     private void onChange(Minecraft client, Player player, Level level, Times previous, Times time) {
+        if (!ClientConfig.getInstance().features.timeIndicatorEnabled) return;
         if (level.dimensionType().hasFixedTime() || level.dimensionType().hasCeiling()) return;
         assert Minecraft.getInstance().player != null;
         if (!level.canSeeSky(BlockPos.containing(Minecraft.getInstance().player.getEyePosition()))) return;

@@ -3,7 +3,7 @@ package org.mcaccess.minecraftaccess.addon.statuses;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
@@ -36,7 +36,7 @@ public class Frost implements Status {
         assert Minecraft.getInstance().player != null;
         double frostExposurePercent = Minecraft.getInstance().player.getPercentFrozen() * 100.0;
 
-        if (frostExposurePercent >= Config.getInstance().playerWarnings.frostThreshold) {
+        if (frostExposurePercent >= ClientConfig.getInstance().playerWarnings.frostThreshold) {
             return WarningLevel.WARNING;
         }
         return WarningLevel.NONE;

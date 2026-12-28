@@ -15,7 +15,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
@@ -54,12 +54,12 @@ public class BiomeIndicator implements BalmClientModule {
         if (biome.isEmpty()) {
             return;
         }
-        if (!Config.getInstance().features.biomeIndicatorEnabled || biome.isEmpty()) {
+        if (!ClientConfig.getInstance().features.biomeIndicatorEnabled || biome.isEmpty()) {
             dimension.update(Optional.of(level.dimension()));
             return;
         }
         new Translation("minecraft_access.biome_indicator.biome_entered")
-                .variant("with_dimension", dimension.update(Optional.of(level.dimension())) || Config.getInstance().features.alwaysNarrateDimensionInBiomeIndicator)
+                .variant("with_dimension", dimension.update(Optional.of(level.dimension())) || ClientConfig.getInstance().features.alwaysNarrateDimensionInBiomeIndicator)
                 .variable("biome").put("biome", biome.get())
                 .variable("dimension").put("dimension", level.dimension())
                 .narrate(false);

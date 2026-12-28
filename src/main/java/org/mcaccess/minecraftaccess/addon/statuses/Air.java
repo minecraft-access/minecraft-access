@@ -3,7 +3,7 @@ package org.mcaccess.minecraftaccess.addon.statuses;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
@@ -38,7 +38,7 @@ public class Air implements Status {
         assert Minecraft.getInstance().player != null;
         double air = Math.max(Minecraft.getInstance().player.getAirSupply() / 20.0, 0.0);
 
-        if (air <= Config.getInstance().playerWarnings.airThreshold && air > 0) {
+        if (air <= ClientConfig.getInstance().playerWarnings.airThreshold && air > 0) {
             return WarningLevel.WARNING;
         }
         return WarningLevel.NONE;

@@ -3,10 +3,10 @@ package org.mcaccess.minecraftaccess.addon;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.Balm;
 import net.minecraft.client.Minecraft;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.material.Fluids;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.addon.accessmenu.Biome;
 import org.mcaccess.minecraftaccess.addon.accessmenu.FluidDetector;
 import org.mcaccess.minecraftaccess.addon.accessmenu.LightLevel;
@@ -46,50 +46,50 @@ public class CoreAddon implements MinecraftAccessAddon {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getMainHandItem();
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableHeldItems
+                () -> ClientConfig.getInstance().durabilityWarnings.enableHeldItems
         ));
         registry.register("durability/offhand", new Durability(
                 () -> {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getOffhandItem();
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableHeldItems
+                () -> ClientConfig.getInstance().durabilityWarnings.enableHeldItems
         ));
         registry.register("durability/head", new Durability(
                 () -> {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getInventory().getItem(36);
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableWornArmor
+                () -> ClientConfig.getInstance().durabilityWarnings.enableWornArmor
         ));
         registry.register("durability/chest", new Durability(
                 () -> {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getInventory().getItem(37);
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableWornArmor
+                () -> ClientConfig.getInstance().durabilityWarnings.enableWornArmor
         ));
         registry.register("durability/legs", new Durability(
                 () -> {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getInventory().getItem(38);
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableWornArmor
+                () -> ClientConfig.getInstance().durabilityWarnings.enableWornArmor
         ));
         registry.register("durability/feet", new Durability(
                 () -> {
                     assert Minecraft.getInstance().player != null;
                     return Minecraft.getInstance().player.getInventory().getItem(39);
                 },
-                () -> Config.getInstance().playerWarnings.durabilityWarnings.enableWornArmor
+                () -> ClientConfig.getInstance().durabilityWarnings.enableWornArmor
         ));
 
         registry.register("narrate_target", new NarrateTarget())
                 .withDefaultKeybind(InputConstants.KEY_B);
         registry.register("target_position", new TargetPosition());
         registry.register("light_level", new LightLevel());
-        registry.register("find_water", new FluidDetector(FluidTags.WATER));
-        registry.register("find_lava", new FluidDetector(FluidTags.LAVA));
+        registry.register("find_water", new FluidDetector(Fluids.WATER));
+        registry.register("find_lava", new FluidDetector(Fluids.LAVA));
         registry.register("biome", new Biome());
         registry.register("time", new Time());
         registry.register("xp", new XP());

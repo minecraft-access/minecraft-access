@@ -26,7 +26,7 @@ import net.minecraft.world.level.block.AirBlock;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
@@ -34,7 +34,7 @@ import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
-public class ObjectTracker implements BalmClientModule {
+class ObjectTracker implements BalmClientModule {
     private static final Translation.Unmodifiable START_OF_LIST = new Translation("minecraft_access.other.start_of_list").unmodifiableView();
     public static final Translation.Unmodifiable END_OF_LIST = new Translation("minecraft_access.other.end_of_list").unmodifiableView();
 
@@ -164,7 +164,7 @@ public class ObjectTracker implements BalmClientModule {
 
         if (currentGroup != null && currentGroup.isEmpty()) currentGroupIndex = -1;
         if (!groups.isEmpty() && currentGroupIndex == -1) currentGroup = groups.getFirst();
-        if (groups.isEmpty() && currentGroupIndex != -1) currentGroup = null;
+        if (groups.isEmpty()) currentGroup = null;
     }
 
     private void narrateCurrentObject(boolean interrupt) {
@@ -176,11 +176,11 @@ public class ObjectTracker implements BalmClientModule {
             return;
         }
 
-        boolean narrateDistance = Config.getInstance().poi.narrateDistance;
+        boolean narrateDistance = ClientConfig.getInstance().poi.narrateDistance;
 
         if (currentObject instanceof Entity entity) {
             StringBuilder narration = new StringBuilder(
-                    MainClass.registry(WorldNarrator.class).get(Config.getInstance().narrateCrosshair.narrator).narrate(entity)
+                    MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity)
             );
             if (narrateDistance) {
                 narration.append(' ')
@@ -203,7 +203,7 @@ public class ObjectTracker implements BalmClientModule {
 
         if (currentObject instanceof BlockPos blockPos) {
             StringBuilder narration = new StringBuilder(
-                    MainClass.registry(WorldNarrator.class).get(Config.getInstance().narrateCrosshair.narrator).narrate(blockPos)
+                    MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(blockPos)
             );
             if (narrateDistance) {
                 narration.append(' ')
@@ -282,13 +282,16 @@ public class ObjectTracker implements BalmClientModule {
                     yield !(Minecraft.getInstance().level.getBlockState(pos).getBlock() instanceof AirBlock);
                 }
             }
-            default -> false;
+            case null, default -> false;
         };
     }
 
     private void moveObject(int step) {
         if (checkAndNarrateIfAllGroupsEmpty()) return;
-        if (currentGroup != null && currentGroup.isEmpty()) clearCurrentObject();
+        if (currentGroup == null || currentGroup.isEmpty()) {
+            clearCurrentObject();
+            if (checkAndNarrateIfAllGroupsEmpty() || currentGroup == null) return;
+        }
 
         List<?> objects = currentGroup.sortByDistance();
         int currentObjectIndex = objects.indexOf(currentObject);

@@ -5,13 +5,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -50,9 +55,9 @@ import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.ObserverBlock;
-import net.minecraft.world.level.block.RedStoneWireBlock;
 import net.minecraft.world.level.block.RedstoneLampBlock;
 import net.minecraft.world.level.block.RedstoneTorchBlock;
+import net.minecraft.world.level.block.RedstoneWireBlock;
 import net.minecraft.world.level.block.RepeaterBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.entity.BeehiveBlockEntity;
@@ -60,6 +65,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.entity.ListBackedContainer;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.piston.PistonBaseBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,10 +81,9 @@ import org.apache.logging.log4j.util.Strings;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
-import org.mcaccess.minecraftaccess.mixin.BaseSpawnerAccessor;
-import org.mcaccess.minecraftaccess.mixin.WolfAccessor;
+import org.mcaccess.minecraftaccess.features.NarrateHeldItem;
 import org.mcaccess.minecraftaccess.utils.PlayerUtils;
 import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
@@ -108,7 +113,7 @@ public class MinecraftAccess implements WorldNarrator {
     public @Nullable String narrate(@NotNull HitResult rayCast) {
         return switch (rayCast()) {
             case BlockHitResult blockHitResult -> {
-                String side = Config.getInstance().narrateCrosshair.narrateBlockFace
+                String side = ClientConfig.getInstance().narrateCrosshair.narrateBlockFace
                         ? new Translation("minecraft_access.direction")
                                 .variant(blockHitResult.getDirection().getName())
                                 .getString()
@@ -130,7 +135,6 @@ public class MinecraftAccess implements WorldNarrator {
         // When the entity is named, this value is its custom name,
         // otherwise it is its type.
         String nameOrType = entity.getName().getString();
-        boolean entityIsSitting = false;
         String type = entity.hasCustomName() ? new Translation.Vanilla(entity.getType().getDescriptionId()).getString() : nameOrType;
         boolean isDroppedItem = entity instanceof ItemEntity itemEntity && itemEntity.onGround()
                 || entity instanceof AbstractArrow abstractArrow && abstractArrow.pickup == AbstractArrow.Pickup.ALLOWED;
@@ -151,51 +155,25 @@ public class MinecraftAccess implements WorldNarrator {
 
         List<String> equipments = new ArrayList<>();
 
-        if (Config.getInstance().narrateCrosshair.narrateAdditionalEntityPoses) {
-            String poseVariant = switch (entity.getPose()) {
-                case SLEEPING -> "sleeping";
-                case DYING -> "dying";
-                case DIGGING -> "digging";
-                case FALL_FLYING -> "fall_flying";
-                case ROARING -> "roaring";
-                case SLIDING -> "sliding";
-                case SWIMMING -> "swimming";
-                case CROAKING -> "croaking";
-                case EMERGING -> "emerging";
-                case SHOOTING -> "shooting";
-                case INHALING -> "inhaling";
-                case SNIFFING -> "sniffing";
-                case CROUCHING -> "crouching";
-                case LONG_JUMPING -> "long_jumping";
-                case USING_TONGUE -> "using_tongue";
-                case SITTING -> {
-                    entityIsSitting = true;
-                    yield null;
+        if (ClientConfig.getInstance().narrateCrosshair.narrateAdditionalEntityPoses) {
+            String poseName = entity.getPose().getSerializedName().toLowerCase();
+            if (!Objects.equals(poseName, "standing") && !Objects.equals(poseName, "sitting")) {
+                Translation pose = new Translation("minecraft_access.read_crosshair.pose").variant(poseName);
+                if (pose.exists()) {
+                    text = pose.variable("entity").put(text).getString();
+                } else {
+                    log.warn("Unhandled pose found: {} for additional pose narration in Narration Utils", poseName);
                 }
-                case STANDING -> null;
-                default -> {
-                    log.warn("Unhandled pose found: {} for additional pose narration in Narration Utils", entity.getPose().name());
-                    yield null;
-                }
-            };
-            if (poseVariant != null) {
-                text = new Translation("minecraft_access.read_crosshair.pose")
-                        .variant(poseVariant)
-                        .variable("entity").put(text)
-                        .getString();
             }
         }
 
-        if (!entityIsSitting) {
-            switch (entity) {
-                case Fox fox -> entityIsSitting = fox.isSitting();
-                case Panda panda -> entityIsSitting = panda.isSitting();
-                case Camel camel -> entityIsSitting = camel.isCamelSitting();
-                case TamableAnimal tamableAnimal -> entityIsSitting = tamableAnimal.isInSittingPose();
-                default -> {
-                }
-            }
-        }
+        boolean entityIsSitting = switch (entity) {
+            case Fox fox -> fox.isSitting();
+            case Panda panda -> panda.isSitting();
+            case Camel camel -> camel.isCamelSitting();
+            case TamableAnimal tamableAnimal -> tamableAnimal.isInSittingPose();
+            default -> Objects.equals(entity.getPose().getSerializedName().toLowerCase(), "sitting");
+        };
 
         if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
             text = new Translation("minecraft_access.read_crosshair.status").variant("tamed").variable("entity").put(text).getString();
@@ -219,7 +197,7 @@ public class MinecraftAccess implements WorldNarrator {
                     new Translation("minecraft_access.read_crosshair.zombie_villager.converting").variable("entity").put(text).getString();
             case Display.ItemDisplay itemDisplay when itemDisplay.itemRenderState() != null -> {
                 @SuppressWarnings("DataFlowIssue")
-                String itemName = itemDisplay.itemRenderState().itemStack().getItemName().getString();
+                String itemName = NarrateHeldItem.getItemName(itemDisplay.itemRenderState().itemStack(), true).getString();
                 yield new Translation("minecraft_access.display_entity.item").variable("item").put(itemName).getString();
             }
             case Display.TextDisplay textDisplay when textDisplay.textRenderState() != null -> //noinspection DataFlowIssue
@@ -229,20 +207,21 @@ public class MinecraftAccess implements WorldNarrator {
                 Block ghostBlock = blockDisplay.blockRenderState().blockState().getBlock();
                 yield new Translation("minecraft_access.display_entity.block").variable("block").put(ghostBlock.getName()).getString();
             }
-            case ItemFrame frame -> {
-                ItemStack item = frame.getItem();
-                if (!item.isEmpty()) {
-                    String itemName = item.getItemName().getString();
-                    yield new Translation("minecraft_access.read_crosshair.equipped")
-                            .variable("entity").put(text)
-                            .variable("equipments").put(itemName)
-                            .getString();
-                }
-                yield text;
-            }
+            case ItemFrame frame -> new Translation("minecraft_access.read_crosshair.equipped")
+                    .variable("entity").put(text)
+                    .variable("equipments").put(NarrateHeldItem.getItemName(frame.getItem(), true))
+                    .getString();
             default -> {
                 if (isDroppedItem) {
-                    yield new Translation("minecraft_access.read_crosshair.dropped_item").variable("item").put(text).getString();
+                    if (entity instanceof ItemEntity item) {
+                        yield new Translation("minecraft_access.read_crosshair.dropped_item")
+                                .variable("item").put(NarrateHeldItem.getItemName(item.getItem(), true))
+                                .getString();
+                    } else if (entity instanceof AbstractArrow arrow) {
+                        yield new Translation("minecraft_access.read_crosshair.dropped_item")
+                                .variable("item").put(NarrateHeldItem.getItemName(arrow.getPickupItemStackOrigin(), true))
+                                .getString();
+                    }
                 }
                 yield text;
             }
@@ -254,6 +233,14 @@ public class MinecraftAccess implements WorldNarrator {
                 if (equipment.isEmpty()) continue;
                 String equipmentName = equipment.getHoverName().getString();
                 equipments.add(equipmentName);
+            }
+
+            if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
+                if (entity instanceof Cat cat) {
+                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + cat.getCollarColor().getName())));
+                } else if (entity instanceof Wolf wolf) {
+                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + wolf.getCollarColor().getName())));
+                }
             }
         }
 
@@ -282,7 +269,8 @@ public class MinecraftAccess implements WorldNarrator {
                             .orElse("other"))
                     .getString();
             case Wolf wolf -> new Translation("minecraft_access.wolf_variant")
-                    .variant(((WolfAccessor) wolf).callGetVariant().unwrapKey()
+                    .variant(Optional.ofNullable(wolf.get(DataComponents.WOLF_VARIANT))
+                            .flatMap(Holder::unwrapKey)
                             .map(ResourceKey::identifier)
                             .map(Identifier::toShortLanguageKey)
                             .orElse("other"))
@@ -307,8 +295,8 @@ public class MinecraftAccess implements WorldNarrator {
      * @param blockPos block position (in the client world)
      * @param side     if side is provided, then the invoker is ReadCrosshair
      * @return (narration, currentQuery):
-     *      "narration" is the actual one to be narrated through Narrator,
-     *      "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
+     *         "narration" is the actual one to be narrated through Narrator,
+     *         "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
      */
     private static Narratable narrateBlock(BlockPos blockPos, String side) {
         Minecraft client = Minecraft.getInstance();
@@ -333,7 +321,7 @@ public class MinecraftAccess implements WorldNarrator {
                 switch (blockEntity) {
                     case BeehiveBlockEntity beehiveBlockEntity -> narration = getBeehiveInfo(beehiveBlockEntity, blockState, narration);
                     case SpawnerBlockEntity spawner -> {
-                        Entity entity = ((BaseSpawnerAccessor) spawner.getSpawner()).getDisplayEntity();
+                        Entity entity = spawner.getSpawner().getOrCreateDisplayEntity(client.level, blockPos);
                         String entityName = new Translation("minecraft_access.read_crosshair.spawner.empty").getString();
                         if (entity != null) {
                             entityName = Objects.requireNonNull(entity.getDisplayName()).getString();
@@ -377,14 +365,15 @@ public class MinecraftAccess implements WorldNarrator {
     }
 
     private static Narratable getSignInfo(SignBlockEntity signEntity, LocalPlayer player, Narratable narration) {
-        String[] lines = new String[4];
+        SignTextSlot slot = signEntity.getSlotPlayerIsFacing(player);
 
-        for (int i = 0; i < 4; i++) {
-            lines[i] = signEntity.getText(signEntity.isFacingFrontText(player)).getMessage(i, false).getString();
-        }
-        String content = String.join(", ", lines);
+        String content = signEntity.getText(slot).getMessages(Minecraft.getInstance().isTextFilteringEnabled()).stream()
+                .map(Component::getString)
+                .map(String::trim)
+                .filter(text -> !text.isEmpty())
+                .collect(Collectors.joining(", "));
         return new Translation("minecraft_access.block.sign.content")
-                .variant(signEntity.isFacingFrontText(player) ? "front" : "back")
+                .variant(slot == SignTextSlot.FRONT ? "front" : "back")
                 .variable("sign").put(narration)
                 .variable("content").put(content);
     }
@@ -425,7 +414,7 @@ public class MinecraftAccess implements WorldNarrator {
                 }
                 yield narration;
             }
-            case RedStoneWireBlock _ -> getRedstoneWireInfo(blockState, blockPos, currentNarration);
+            case RedstoneWireBlock _ -> getRedstoneWireInfo(blockState, blockPos, currentNarration);
             case HopperBlock _ -> {
                 String facing = blockState.getValue(HopperBlock.FACING).getName();
                 Translation narration = new Translation("minecraft_access.block.property.facing")
@@ -504,7 +493,7 @@ public class MinecraftAccess implements WorldNarrator {
 
     private static @NotNull Narratable getRedstoneWireInfo(BlockState blockState, BlockPos pos, Narratable currentNarration) {
         Narratable narration = currentNarration;
-        int powerLevel = blockState.getValue(RedStoneWireBlock.POWER);
+        int powerLevel = blockState.getValue(RedstoneWireBlock.POWER);
         if (powerLevel > 0) {
             narration = new Translation("minecraft_access.block.redstone_wire.power")
                     .variable("block").put(narration)
@@ -514,7 +503,7 @@ public class MinecraftAccess implements WorldNarrator {
         List<String> connectedDirections = Direction.Plane.HORIZONTAL.stream().map(direction -> {
             String directionName = new Translation("minecraft_access.direction").variant(direction.getName()).getString();
 
-            switch (blockState.getValue(RedStoneWireBlock.PROPERTY_BY_DIRECTION.get(direction))) {
+            switch (blockState.getValue(RedstoneWireBlock.PROPERTY_BY_DIRECTION.get(direction))) {
                 case UP -> {
                     return directionName + ' ' + new Translation("minecraft_access.direction").variant("up").getString();
                 }
@@ -536,7 +525,7 @@ public class MinecraftAccess implements WorldNarrator {
             boolean result = BlockPos.betweenClosedStream(pos.offset(1, -1, 0), pos.offset(1, 1, 0))
                     .anyMatch(blockPos -> {
                         assert Minecraft.getInstance().level != null;
-                        return Minecraft.getInstance().level.getBlockState(blockPos).getBlock() instanceof RedStoneWireBlock;
+                        return Minecraft.getInstance().level.getBlockState(blockPos).getBlock() instanceof RedstoneWireBlock;
                     });
             // If there's no redstone wire on x+1 side,
             // then current wire is not connected to that side,
@@ -608,16 +597,21 @@ public class MinecraftAccess implements WorldNarrator {
     /**
      * @param pos fluid position (in the client world)
      * @return (narration, currentQuery):
-     *      "narration" is the actual one to be narrated through Narrator,
-     *      "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
+     *         "narration" is the actual one to be narrated through Narrator,
+     *         "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
      */
     private static Narratable narrateFluidBlock(BlockPos pos) {
         assert Minecraft.getInstance().level != null;
         FluidState fluidState = Minecraft.getInstance().level.getFluidState(pos);
+        Translation.Delimited translatedName = new Translation.Delimited().put("block", fluidState.typeHolder());
+        Narratable fluidName = translatedName;
+        if (!fluidState.isSource() && !translatedName.isEmpty()) {
+            fluidName = new Translation.Vanilla("minecraft_access.read_crosshair.flowing").put(translatedName);
+        }
         int level = fluidState.getAmount();
         String levelString = level < 8 ? new Translation("minecraft_access.block.fluid.level").variable("level").put(level).getString() : "";
         return new Translation.Delimited(' ')
-                .put("block", fluidState.typeHolder())
+                .put(fluidName)
                 .put(levelString);
     }
 }

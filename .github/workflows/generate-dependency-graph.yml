@@ -1,0 +1,27 @@
+name: Dependency Graph Generation
+
+on:
+  push:
+  pull_request:
+
+env:
+  JAVA_VERSION: 25
+  JAVA_DISTRIBUTION: temurin
+
+jobs:
+  dependency-submission:
+    name: Dependency Graph Generation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+      - name: Generate dependency graph
+        uses: gradle/actions/dependency-submission@v6.4.1
+        with:
+          dependency-graph: generate-and-upload
+          build-scan-publish: true
+          build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
+          build-scan-terms-of-use-agree: "yes"

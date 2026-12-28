@@ -4,6 +4,7 @@ import me.shedaniel.clothconfig2.gui.entries.SubCategoryListEntry;
 import me.shedaniel.math.Rectangle;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
@@ -35,7 +36,7 @@ abstract class CategoryLabelWidgetMixin implements GuiEventListener, NarratableE
     }
 
     @Inject(method = "narrationPriority", at = @At("TAIL"), remap = true, cancellable = true)
-    private void neverNarrateLabel(CallbackInfoReturnable<NarrationPriority> cir) {
+    private void neverNarrateLabel(NarrationTrigger trigger, CallbackInfoReturnable<NarrationPriority> cir) {
         cir.setReturnValue(NarrationPriority.NONE);
     }
 }

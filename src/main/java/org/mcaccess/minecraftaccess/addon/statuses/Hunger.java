@@ -3,7 +3,7 @@ package org.mcaccess.minecraftaccess.addon.statuses;
 import net.minecraft.client.Minecraft;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.api.Status;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
@@ -31,7 +31,7 @@ public class Hunger implements Status {
         assert Minecraft.getInstance().player != null;
         double hunger = Minecraft.getInstance().player.getFoodData().getFoodLevel() / 2.0;
 
-        if (hunger <= Config.getInstance().playerWarnings.hungerThreshold) {
+        if (hunger <= ClientConfig.getInstance().playerWarnings.hungerThreshold) {
             return WarningLevel.WARNING;
         }
         return WarningLevel.NONE;

@@ -8,7 +8,7 @@ You can change these keybindings in the settings (open `Options...` then `Contro
 all keybinding setting groups that are provided by this mod have a `Minecraft Access:` prefix to differentiate them from
 the original keybinding settings.
 
-You may find that some features have duplicate keys, such as I, J, K, L as the arrow keys in various features.
+You may find that some features have duplicate keys.
 It's ok since the same key takes effect in different interfaces for different functions.
 
 You may want to take a look at [all the original game controls][controls] as well.
@@ -55,36 +55,6 @@ See also: [Feature Description]({{% relref "/features#camera-controls" %}}),
 See also: [Feature Description]({{% relref "/features#mouse-simulation" %}}),
 [Configuration]({{% relref "/config#mouse-simulation" %}})
 
-## Inventory Controls
-
-| Single Key       | Default Keybinding | Description                                                                                                      |
-|------------------|--------------------|------------------------------------------------------------------------------------------------------------------|
-| Menu Move Up     | `I`                | Focus to the slot above                                                                                          |
-| Menu Move Right  | `L`                | Focus to the slot right                                                                                          |
-| Menu Move Down   | `K`                | Focus to the slot below                                                                                          |
-| Menu Move Left   | `J`                | Focus to the slot left                                                                                           |
-| Next Group       | `C`                | Select next slot group                                                                                           |
-| Next Tab         | `V`                | Select next tab                                                                                                  |
-| Toggle Craftable | `R`                | Switch between `show all` and `show only` craftable recipes in recipe book group                                 |
-| Fuel Status      | `U`                | Narrate the remaining percent on fuel and time until item is done being processed in furnaces and brewing stands |
-| Jump to Textbox  | `T`                | Select the search box or text box                                                                                |
-| Enter            | not re-mappable    | Deselect the search box or text box                                                                              |
-
-| Key Combination           | Default Keybinding | Description                             |
-|---------------------------|--------------------|-----------------------------------------|
-| Previous Group            | `Shift` + `C`      | Select previous slot group              |
-| Previous Tab              | `Shift` + `V`      | Select previous tab                     |
-| Previous Recipe Book Page | `Shift` + `I`      | Select previous page of the Recipe Book |
-| Next Recipe Book Page     | `Shift` + `K`      | Select next page of the Recipe Book     |
-
-`Switching Tabs`, `Toggling Craftable`, `Jumping to Textbox` and `Enter` keys only works when there is a corresponding
-component in the opened screen.
-Recipe Book page turning only works when `Recipe Book Group` is selected.
-Search on the [wiki] for the description of screens if you're not familiar with them.
-
-See also: [Feature Description]({{% relref "/features#inventory-controls" %}}),
-[Configuration]({{% relref "/config#inventory-controls" %}})
-
 ## Point of Interest
 
 | Single Key             | Default Keybinding | Description                                                                          |
@@ -102,7 +72,7 @@ See also: [Feature Description]({{% relref "/features#inventory-controls" %}}),
 | Target Nearest Entity | `Control` + `End`       | Target the nearest entity relative to your current position, regardless of its group |
 | Target Nearest Block  | `Shift` + `End`         | Target the nearest block relative to your current position, regardless of its group  |
 | Unlock                | `Alt` + `Y`             | Unlock from the currently locked entity or block                                     |
-| Mark Target           | `Control` + `Y`         | Mark the block or entity currently targeted with crosshair                           |
+| Mark Target           | `Control` + `Y`         | Mark the block or entity currently selected in the object tracker                    |
 | Unmark Target         | `Control` + `Alt` + `Y` | Unmark from the target                                                               |
 
 See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
@@ -120,8 +90,7 @@ See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
 | Narrate X Coordinate | `Alt` + `X`        | Speak the player's x-axis |
 | Narrate Y Coordinate | `Alt` + `C`        | Speak the player's y-axis |
 
-See also: [Feature Description]({{% relref "/features#position-narrator" %}}),
-[Configuration]({{% relref "/config#position-narrator" %}})
+See also: [Feature Description]({{% relref "/features#position-narrator" %}})
 
 ## Speak Player Status
 
@@ -139,7 +108,7 @@ See also: [Feature Description]({{% relref "/features#position-narrator" %}}),
 | Narrate Previous Bossbar        | `Shift` + `U`      | Narrates the previous visible bossbar on screen                               |
 
 See also: [Feature Description]({{% relref "/features#player-status" %}}),
-[Configuration]({{% relref "/config#player-status" %}})
+[Configuration]({{% relref "/config#player-warnings" %}})
 
 ## Access Menu
 
@@ -165,6 +134,12 @@ See also: [Feature Description]({{% relref "/features#access-menu" %}}),
 | Single Key           | Default Keybinding | Description                               |
 |----------------------|--------------------|-------------------------------------------|
 | Repeat Page Contents | `R`                | Repeats the text of the current book page |
+
+## Container Menus
+
+| Single Key        | Default Keybinding | Description                                                                                                                        |
+|-------------------|--------------------|------------------------------------------------------------------------------------------------------------------------------------|
+| Narrate Menu Info | `U`                | Narrate fuel and processing progress in furnaces and brewing stands, repair cost in anvils, and level costs in enchanting tables |
 
 ## Speak Chat Messages
 
@@ -200,11 +175,4 @@ These controls work on any config menu that is powered by Cloth Config.
 | `Control` + `Tab`                | Switch to next config category     |
 | `Control` + `Shift` + `Tab`      | Switch to previous config category |
 
-## General
-
-| Key Combination | Default Keybinding | Description                                                                   |
-|-----------------|--------------------|-------------------------------------------------------------------------------|
-| Menu Fix        | `Alt` + `R`        | Perform [`Menu Fix`]({{% relref "/features#menu-fix" %}}) feature if possible |
-
 [controls]: https://minecraft.wiki/w/Controls#Java_Edition
-[wiki]: https://minecraft.wiki/?search

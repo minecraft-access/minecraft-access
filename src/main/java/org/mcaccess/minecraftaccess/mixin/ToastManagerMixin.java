@@ -24,9 +24,9 @@ abstract class ToastManagerMixin {
             case AdvancementToast advancementToast -> ((AdvancementToastAccessor) advancementToast).getAdvancement()
                     .value().display()
                     .ifPresent(display -> toastTextBuilder.put(new Translation.Delimited(' ')
-                            .put(display.getType().getDisplayName())
-                            .put(display.getTitle())));
-            case RecipeToast ignored -> toastTextBuilder.put(new Translation.Delimited(Untranslated.FORMATTER.put(". "))
+                            .put(display.type().getDisplayName())
+                            .put(display.title())));
+            case RecipeToast _ -> toastTextBuilder.put(new Translation.Delimited(Untranslated.FORMATTER.put(". "))
                     .put(new Translation.Vanilla("recipe.toast.title"))
                     .put(new Translation.Vanilla("recipe.toast.description")));
             case SystemToast systemToast -> {

@@ -9,28 +9,27 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.ArrayListDeque;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 @Slf4j
 public class FluidDetector implements AccessMenuFunction {
-    private final TagKey<Fluid> fluid;
+    private final Fluid fluid;
 
-    public FluidDetector(TagKey<Fluid> fluid) {
+    public FluidDetector(Fluid fluid) {
         this.fluid = fluid;
     }
 
     @Override
     public void execute() {
-        Config.AccessMenu.FluidDetector config = Config.getInstance().accessMenu.fluidDetector;
+        ClientConfig.AccessMenuFluidDetector config = ClientConfig.getInstance().accessMenuFluidDetector;
         if (Minecraft.getInstance().level == null) return;
         if (Minecraft.getInstance().player == null) return;
 
@@ -50,7 +49,7 @@ public class FluidDetector implements AccessMenuFunction {
             }
             BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);
             FluidState fluidState = Minecraft.getInstance().level.getFluidState(pos);
-            if (fluidState.is(fluid) && fluidState.isSource()) {
+            if (fluidState.isSourceOfType(fluid)) {
                 log.debug("playing sound at {}", pos);
                 Minecraft.getInstance().level.playSound(Minecraft.getInstance().player, pos, SoundEvents.ITEM_PICKUP,
                         SoundSource.BLOCKS, config.volume, 1.0f);

@@ -28,28 +28,28 @@ import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 @Slf4j
-public class POIGroup<T> {
+class POIGroup<T> {
     public final Narratable name;
     private final Sound sound;
 
     private final Predicate<T> predicate;
     private final List<T> items = new ArrayList<>();
 
-    public POIGroup(Narratable name, Sound sound, Predicate<T> predicate) {
+    POIGroup(Narratable name, Sound sound, Predicate<T> predicate) {
         this.name = name;
         this.sound = sound;
         this.predicate = predicate;
     }
 
-    public POIGroup(@Translatable String name, Sound sound, Predicate<T> predicate) {
+    POIGroup(@Translatable String name, Sound sound, Predicate<T> predicate) {
         this(new Translation(name), sound, predicate);
     }
 
-    public POIGroup(Narratable name, Predicate<T> predicate) {
+    POIGroup(Narratable name, Predicate<T> predicate) {
         this(name, new Sound(null, 0), predicate);
     }
 
-    public POIGroup(@Translatable String name, Predicate<T> predicate) {
+    POIGroup(@Translatable String name, Predicate<T> predicate) {
         this(new Translation(name), predicate);
     }
 
@@ -109,7 +109,7 @@ public class POIGroup<T> {
         }
     }
 
-    public record Sound(SoundEvent sound, float pitch) {
+    record Sound(SoundEvent sound, float pitch) {
         static Logger log = LoggerFactory.getLogger(POIGroup.Sound.class);
 
         public void play(Vec3 pos, float volume) {

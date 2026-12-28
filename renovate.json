@@ -9,6 +9,21 @@
     },
     "packageRules": [
         {
+            "description": "Weekly grouped dependencies",
+            "matchManagers": [
+                "github-actions",
+                "gradle",
+                "nix"
+            ],
+            "schedule": [
+                "before 10am on sunday"
+            ],
+            "groupName": "dependencies",
+            "reviewers": [
+                "BrailleBennett"
+            ]
+        },
+        {
             "description": "Git submodules configuration",
             "matchManagers": [
                 "git-submodules"
@@ -23,21 +38,6 @@
             "matchManagers": [
                 "gradle-wrapper"
             ],
-            "reviewers": [
-                "BrailleBennett"
-            ]
-        },
-        {
-            "description": "Weekly grouped dependencies (GitHub Actions, Nix, Gradle)",
-            "matchManagers": [
-                "github-actions",
-                "nix",
-                "gradle"
-            ],
-            "schedule": [
-                "before 10am on sunday"
-            ],
-            "groupName": "dependencies",
             "reviewers": [
                 "BrailleBennett"
             ]
@@ -62,20 +62,43 @@
             "enabled": false
         },
         {
-            "description": "Enforce +fabric modifier for Jade Fabric",
+            "description": "Enforce version prefix for Jade Fabric",
             "matchPackageNames": [
                 "maven.modrinth:jade"
             ],
             "matchCurrentValue": "/\\+fabric$/",
-            "allowedVersions": "/\\+fabric$/"
+            "allowedVersions": "/^26\\.4.*\\+fabric$/"
         },
         {
-            "description": "Enforce +neoforge modifier for Jade NeoForge",
+            "description": "Enforce version prefix for Jade NeoForge",
             "matchPackageNames": [
                 "maven.modrinth:jade"
             ],
             "matchCurrentValue": "/\\+neoforge$/",
-            "allowedVersions": "/\\+neoforge$/"
+            "allowedVersions": "/^26\\.4.*\\+neoforge$/"
+        },
+        {
+            "description": "Enforce game-version suffix for Fabric API",
+            "matchPackageNames": [
+                "net.fabricmc.fabric-api:fabric-api"
+            ],
+            "allowedVersions": "/\\+26\\.4(\\.[0-9]+)?$/"
+        },
+        {
+            "description": "Enforce version prefix for Mod Menu",
+            "matchPackageNames": [
+                "com.terraformersmc:modmenu"
+            ],
+            "allowedVersions": "/^22\\./"
+        },
+        {
+            "description": "Enforce game-version prefix for NeoForge, Twelve Iterations, and Cloth Config",
+            "matchPackageNames": [
+                "net.neoforged:neoforge",
+                "/^net\\.blay09\\.mods/",
+                "/^me\\.shedaniel\\.cloth\\:cloth-config/"
+            ],
+            "allowedVersions": "/^26\\.4/"
         },
         {
             "description": "Ignore net.neoforged.fancymodloader:loader in version range >= 47.0 < 48.0",
@@ -83,27 +106,6 @@
                 "net.neoforged.fancymodloader:loader"
             ],
             "allowedVersions": "!/^47\\./"
-        },
-        {
-            "description": "Enforce version prefix for Twelve Iterations",
-            "allowedVersions": "/^26\\.2/",
-            "matchPackageNames": [
-                "/^net\\.blay09\\.mods/"
-            ]
-        },
-        {
-            "description": "Enforce correct version suffix for Fabric API",
-            "matchPackageNames": [
-                "net.fabricmc.fabric-api:fabric-api"
-            ],
-            "allowedVersions": "/\\+26\\.2(\\.[0-9]+)?$/"
-        },
-        {
-            "description": "Enforce version prefix for Mod Menu",
-            "matchPackageNames": [
-                "com.terraformersmc:modmenu"
-            ],
-            "allowedVersions": "/^20\\./"
         }
     ]
 }

@@ -3,7 +3,6 @@ package org.mcaccess.minecraftaccess.mixin;
 import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -35,27 +34,26 @@ abstract class ChatScreenMixin {
      * If it does, it calls the {@link #narratePreviousChatAtIndex(int)}
      * method with the corresponding index and returns true.
      *
-     * @param keyCode the key code of the input event.
+     * @param key the key of the input event.
      * @return true if the input was handled, false otherwise.
      */
     @Unique
-    private static boolean repeatPreviousChatMessage(int keyCode) {
-        Window window = Minecraft.getInstance().getWindow();
+    private static boolean repeatPreviousChatMessage(InputConstants.Key key) {
         int numMessages = ((ChatComponentAccessor) Minecraft.getInstance().gui.hud.getChat()).getAllMessages().size();
         int newChatMessagePage = currentChatMessagePage;
         if (Minecraft.getInstance().hasAltDown()) {
-            if (InputConstants.isKeyDown(window, InputConstants.KEY_GRAVE) || InputConstants.isKeyDown(window, InputConstants.KEY_MULTIPLY)) {
+            if (InputConstants.isKeyDown(InputConstants.KEY_GRAVE) || InputConstants.isKeyDown(InputConstants.KEY_MULTIPLY)) {
                 if (Minecraft.getInstance().hasControlDown()) {
                     newChatMessagePage = numMessages / 10;
                 } else {
                     newChatMessagePage = 0;
                 }
-            } else if (InputConstants.isKeyDown(window, InputConstants.KEY_EQUALS) || InputConstants.isKeyDown(window, InputConstants.KEY_ADD)) {
+            } else if (InputConstants.isKeyDown(InputConstants.KEY_EQUALS) || InputConstants.isKeyDown(InputConstants.KEY_ADD)) {
                 newChatMessagePage -= 1;
                 if (Minecraft.getInstance().hasControlDown()) {
                     newChatMessagePage -= 4;
                 }
-            } else if (InputConstants.isKeyDown(window, InputConstants.KEY_MINUS) || InputConstants.isKeyDown(window, InputConstants.KEY_MINUS)) {
+            } else if (InputConstants.isKeyDown(InputConstants.KEY_MINUS) || InputConstants.isKeyDown(InputConstants.KEY_MINUS)) {
                 newChatMessagePage += 1;
                 if (Minecraft.getInstance().hasControlDown()) {
                     newChatMessagePage += 4;
@@ -72,14 +70,11 @@ abstract class ChatScreenMixin {
                         .narrate(true);
             }
 
-            for (int i = 1; i <= 9; i++) {
-                if (keyCode == InputConstants.KEY_0 + i || keyCode == InputConstants.KEY_NUMPAD0 + i) {
-                    narratePreviousChatAtIndex(i + currentChatMessagePage * 10 - 1);
-                    return true;
-                }
-            }
-            if (InputConstants.isKeyDown(window, InputConstants.KEY_0) || InputConstants.isKeyDown(window, InputConstants.KEY_NUMPAD0)) {
-                narratePreviousChatAtIndex(10 + currentChatMessagePage * 10 - 1);
+            var numericKey = key.getNumericKeyValue();
+            if (numericKey.isPresent()) {
+                int num = (numericKey.getAsInt() == 0) ? 10 : numericKey.getAsInt();
+                narratePreviousChatAtIndex(num + (currentChatMessagePage * 10) - 1);
+                return true;
             }
         }
         return false;
@@ -113,7 +108,7 @@ abstract class ChatScreenMixin {
      */
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     private void keyPressed(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!repeatPreviousChatMessage(event.key())) return;
+        if (!repeatPreviousChatMessage(InputConstants.getKey(event))) return;
 
         // Method executes to here means one of custom keystroke handling above is triggered,
         // so we want to cancel the logic in injected original method,

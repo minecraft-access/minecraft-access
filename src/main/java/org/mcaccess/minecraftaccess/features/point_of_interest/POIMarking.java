@@ -9,19 +9,18 @@ import net.blay09.mods.kuma.api.KeyModifier;
 import net.blay09.mods.kuma.api.KeyModifiers;
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.NotNull;
 
-import org.mcaccess.minecraftaccess.Config;
+import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.WorldNarrator;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
-public class POIMarking implements BalmClientModule {
+class POIMarking implements BalmClientModule {
     @Getter
     private final SessionLocal<Object> markedObject = new SessionLocal<>(() -> null);
 
@@ -61,10 +60,10 @@ public class POIMarking implements BalmClientModule {
         if (currentObject instanceof BlockPos pos) {
             assert Minecraft.getInstance().level != null;
             markedObject.value = Minecraft.getInstance().level.getBlockState(pos).getBlock();
-            name = MainClass.registry(WorldNarrator.class).get(Config.getInstance().narrateCrosshair.narrator).narrate(pos);
+            name = MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(pos);
         } else if (currentObject instanceof Entity entity) {
             markedObject.value = entity;
-            name = MainClass.registry(WorldNarrator.class).get(Config.getInstance().narrateCrosshair.narrator).narrate(entity);
+            name = MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity);
         } else {
             return;
         }

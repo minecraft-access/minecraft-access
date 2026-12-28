@@ -9,6 +9,7 @@ import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.blay09.mods.balm.Balm;
 import net.blay09.mods.balm.client.BalmClientRegistrars;
+import net.blay09.mods.balm.client.platform.event.callback.ClientLifecycleCallback;
 import net.blay09.mods.balm.client.platform.event.callback.ClientTickCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.NarratorStatus;
@@ -28,7 +29,7 @@ import org.mcaccess.minecraftaccess.features.BiomeIndicator;
 import org.mcaccess.minecraftaccess.features.CameraControls;
 import org.mcaccess.minecraftaccess.features.FallDetector;
 import org.mcaccess.minecraftaccess.features.HUDStatus;
-import org.mcaccess.minecraftaccess.features.MenuFix;
+import org.mcaccess.minecraftaccess.features.InventoryControls;
 import org.mcaccess.minecraftaccess.features.MouseSimulation;
 import org.mcaccess.minecraftaccess.features.NarrateCrosshair;
 import org.mcaccess.minecraftaccess.features.NarrateHeldItem;
@@ -36,7 +37,6 @@ import org.mcaccess.minecraftaccess.features.PlayerStatus;
 import org.mcaccess.minecraftaccess.features.PositionNarrator;
 import org.mcaccess.minecraftaccess.features.TimeIndicator;
 import org.mcaccess.minecraftaccess.features.XPIndicator;
-import org.mcaccess.minecraftaccess.features.inventory_controls.InventoryControls;
 import org.mcaccess.minecraftaccess.features.point_of_interest.POIManager;
 import org.mcaccess.minecraftaccess.mixin.GameNarratorAccessor;
 import org.mcaccess.minecraftaccess.screen_reader.ScreenReaderController;
@@ -95,20 +95,7 @@ public final class MainClass {
         ClientTickCallback.AFTER.register(MainClass::clientTickEventsMethod);
 
         if (Balm.platform().isDevelopmentEnvironment()) {
-            ServerList list = new ServerList(Minecraft.getInstance());
-            list.load();
-
-            ServerData testServer = new ServerData(
-                    "Test Server",
-                    "test.mcaccess.org",
-                    ServerData.Type.OTHER
-            );
-
-            if (list.get(testServer.ip) == null) {
-                testServer.setResourcePackStatus(ServerData.ServerPackStatus.ENABLED);
-                list.add(testServer, false);
-                list.save();
-            }
+            ClientLifecycleCallback.Started.EVENT.register(MainClass::addTestServer);
         }
 
         // This executes when minecraft closes
@@ -122,7 +109,7 @@ public final class MainClass {
             addon.addon().init(new AddonRegistry(addon.modid()));
         }
         frozen = true;
-        Config.init();
+        ClientConfig.init(registrars);
 
         ScreenReaderController.refreshScreenReader();
         if (getScreenReader() != null && getScreenReader().isInitialized()) {
@@ -135,20 +122,32 @@ public final class MainClass {
         registrars.registerModule(new FallDetector());
         registrars.registerModule(new HUDStatus());
         registrars.registerModule(new InventoryControls());
-        registrars.registerModule(new MenuFix());
         registrars.registerModule(new MouseSimulation());
         registrars.registerModule(new NarrateCrosshair());
         registrars.registerModule(new NarrateHeldItem());
         registrars.registerModule(new PlayerStatus());
         poiManager = new POIManager();
-        registrars.registerModule(poiManager.lockingHandler);
-        registrars.registerModule(poiManager.objectTracker);
-        registrars.registerModule(poiManager.poiBlocks);
-        registrars.registerModule(poiManager.poiEntities);
-        registrars.registerModule(poiManager.poiMarking);
+        poiManager.registerModules(registrars);
         registrars.registerModule(new PositionNarrator());
         registrars.registerModule(new TimeIndicator());
         registrars.registerModule(new XPIndicator());
+    }
+
+    private static void addTestServer(Minecraft client) {
+        ServerList list = new ServerList(client);
+        list.load();
+
+        ServerData testServer = new ServerData(
+                "Test Server",
+                "test.mcaccess.org",
+                ServerData.Type.OTHER
+        );
+
+        if (list.get(testServer.ip) == null) {
+            testServer.setResourcePackStatus(ServerData.ServerPackStatus.ENABLED);
+            list.add(testServer, false);
+            list.save();
+        }
     }
 
     /**
@@ -164,7 +163,7 @@ public final class MainClass {
      * Dynamically changing log level based on debug mode config.
      */
     private static void changeLogLevelBaseOnDebugConfig() {
-        if (Config.getInstance().debugMode || Balm.platform().isDevelopmentEnvironment()) {
+        if (ClientConfig.getInstance().general.debugMode || Balm.platform().isDevelopmentEnvironment()) {
             if (!log.isDebugEnabled()) {
                 Configurator.setLevel("org.mcaccess.minecraftaccess", Level.DEBUG);
             }
