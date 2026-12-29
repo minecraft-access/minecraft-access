@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -132,22 +133,23 @@ public class NarrateCrosshair implements BalmClientModule {
                 : filterConfig.targets.stream().anyMatch(p);
     }
 
-    // To indicate relative location between player and target.
+    // To indicate relative location between camera entity and target.
     private static void playRelativePositionSoundCue(Vec3 targetPosition, double maxDistance, double minVolume, double maxVolume) {
-        assert Minecraft.getInstance().player != null;
-        Vec3 playerPos = Minecraft.getInstance().player.position();
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
+        Vec3 cameraPos = camera.position();
 
         // Use pitch to represent relative elevation, the higher the sound the higher the target.
         // The range of pitch is [0.5, 2.0], calculated as: 2 ^ (x / 12), where x is [-12, 12].
         // ref: https://minecraft.wiki/w/Note_Block#Notes
         //
         // Since we have a custom distance,
-        // the range of (targetY - playerY) is [-maxDistance, maxDistance],
+        // the range of (targetY - cameraY) is [-maxDistance, maxDistance],
         // so let the maxDistance be the denominator to map to the original range.
-        float pitch = (float) Math.pow(2, (targetPosition.y() - playerPos.y) / maxDistance);
+        float pitch = (float) Math.pow(2, (targetPosition.y() - cameraPos.y) / maxDistance);
 
         // Use volume to represent distance, the louder the sound the closer the distance.
-        double distance = Math.sqrt(targetPosition.distanceToSqr(playerPos.x, playerPos.y, playerPos.z));
+        double distance = Math.sqrt(targetPosition.distanceToSqr(cameraPos.x, cameraPos.y, cameraPos.z));
         // = base volume (minVolume) + the volume delta per block ((maxVolume - minVolume) / maxDistance)
         double volumeDeltaPerBlock = (maxVolume - minVolume) / maxDistance;
         float volume = (float) (minVolume + (maxDistance - distance) * volumeDeltaPerBlock);

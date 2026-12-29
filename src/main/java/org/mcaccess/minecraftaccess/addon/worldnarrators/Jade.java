@@ -36,13 +36,14 @@ public class Jade implements WorldNarrator {
     @Override
     public @NotNull String narrate(@NotNull BlockPos block) {
         assert Minecraft.getInstance().level != null;
-        assert Minecraft.getInstance().player != null;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        assert camera != null;
         BlockAccessor accessor = WailaClientRegistration.instance().blockAccessor()
                 .blockState(Minecraft.getInstance().level.getBlockState(block))
                 .blockEntity(Minecraft.getInstance().level.getBlockEntity(block))
                 .hit(BlockHitResult.miss(
                         Vec3.atCenterOf(block),
-                        Direction.getApproximateNearest(Minecraft.getInstance().player.position().subtract(Vec3.atCenterOf(block))),
+                        Direction.getApproximateNearest(camera.position().subtract(Vec3.atCenterOf(block))),
                         block
                 ))
                 .requireVerification()

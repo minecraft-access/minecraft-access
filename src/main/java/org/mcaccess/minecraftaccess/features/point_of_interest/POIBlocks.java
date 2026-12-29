@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -127,9 +128,10 @@ class POIBlocks implements BalmClientModule {
             }
         });
 
-        // where player's leg be
-        assert Minecraft.getInstance().player != null;
-        BlockPos pos = Minecraft.getInstance().player.blockPosition();
+        // where camera entity's feet are
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
+        BlockPos pos = camera.blockPosition();
         int range = ClientConfig.getInstance().poiBlocks.range;
         scanner.scanAndQualifyBlocksExposedInAirAround(pos.below(), 0);
         scanner.scanAndQualifyBlocksExposedInAirAround(pos.above(2), 0);

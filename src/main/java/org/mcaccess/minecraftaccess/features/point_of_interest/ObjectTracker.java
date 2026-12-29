@@ -336,17 +336,17 @@ class ObjectTracker implements BalmClientModule {
     }
 
     private void targetNearestAny() {
-        Minecraft client = Minecraft.getInstance();
-        assert client.player != null;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
 
         List<Entity> entities = MainClass.poiManager.poiEntities.getLastScanResults()
                 .stream()
-                .sorted(Comparator.comparingDouble(a -> a.distanceTo(client.player)))
+                .sorted(Comparator.comparingDouble(a -> a.distanceTo(camera)))
                 .toList();
 
         List<BlockPos> blocks = MainClass.poiManager.poiBlocks.getLastScanResults()
                 .stream()
-                .sorted(Comparator.comparingDouble(a -> client.player.getEyePosition().distanceTo(Vec3.atCenterOf(a))))
+                .sorted(Comparator.comparingDouble(a -> camera.getEyePosition().distanceTo(Vec3.atCenterOf(a))))
                 .toList();
 
         if (entities.isEmpty() && blocks.isEmpty()) {
@@ -358,8 +358,8 @@ class ObjectTracker implements BalmClientModule {
             currentObject = blocks.getFirst();
         } else if (blocks.isEmpty()) {
             currentObject = entities.getFirst();
-        } else if (client.player.getEyePosition().distanceTo(Vec3.atCenterOf(blocks.getFirst()))
-                < client.player.distanceTo(entities.getFirst())) {
+        } else if (camera.getEyePosition().distanceTo(Vec3.atCenterOf(blocks.getFirst()))
+                < camera.distanceTo(entities.getFirst())) {
             currentObject = blocks.getFirst();
         } else {
             currentObject = entities.getFirst();
@@ -370,12 +370,12 @@ class ObjectTracker implements BalmClientModule {
     }
 
     private void targetNearestBlock() {
-        Minecraft client = Minecraft.getInstance();
-        assert client.player != null;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
 
         List<BlockPos> blocks = MainClass.poiManager.poiBlocks.getLastScanResults()
                 .stream()
-                .sorted(Comparator.comparingDouble(a -> client.player.getEyePosition().distanceTo(Vec3.atCenterOf(a))))
+                .sorted(Comparator.comparingDouble(a -> camera.getEyePosition().distanceTo(Vec3.atCenterOf(a))))
                 .toList();
 
         if (blocks.isEmpty()) {
@@ -389,12 +389,12 @@ class ObjectTracker implements BalmClientModule {
     }
 
     private void targetNearestEntity() {
-        Minecraft client = Minecraft.getInstance();
-        assert client.player != null;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
 
         List<Entity> entities = MainClass.poiManager.poiEntities.getLastScanResults()
                 .stream()
-                .sorted(Comparator.comparingDouble(a -> a.distanceTo(client.player)))
+                .sorted(Comparator.comparingDouble(a -> a.distanceTo(camera)))
                 .toList();
 
         if (entities.isEmpty()) {
