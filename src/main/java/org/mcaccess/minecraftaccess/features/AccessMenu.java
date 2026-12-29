@@ -145,6 +145,7 @@ public class AccessMenu implements BalmClientModule {
             }
 
             ScrollableLayout scroll = layout.addToContents(new ScrollableLayout(minecraft, grid, layout.getContentHeight()));
+            scroll.arrangeElements();
             scroll.setMaxHeight(layout.getContentHeight());
             layout.visitWidgets(this::addRenderableWidget);
             layout.arrangeElements();
