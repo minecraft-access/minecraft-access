@@ -35,6 +35,7 @@ import org.mcaccess.minecraftaccess.features.NarrateCrosshair;
 import org.mcaccess.minecraftaccess.features.NarrateHeldItem;
 import org.mcaccess.minecraftaccess.features.PlayerStatus;
 import org.mcaccess.minecraftaccess.features.PositionNarrator;
+import org.mcaccess.minecraftaccess.features.SelectionListBoundaryFix;
 import org.mcaccess.minecraftaccess.features.TimeIndicator;
 import org.mcaccess.minecraftaccess.features.XPIndicator;
 import org.mcaccess.minecraftaccess.features.point_of_interest.POIManager;
@@ -129,6 +130,7 @@ public final class MainClass {
         poiManager = new POIManager();
         poiManager.registerModules(registrars);
         registrars.registerModule(new PositionNarrator());
+        registrars.registerModule(new SelectionListBoundaryFix());
         registrars.registerModule(new TimeIndicator());
         registrars.registerModule(new XPIndicator());
     }
