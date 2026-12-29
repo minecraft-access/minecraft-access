@@ -2,11 +2,13 @@ package org.mcaccess.minecraftaccess.utils.position;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.core.SectionPos;
+import net.minecraft.world.entity.Entity;
 
 import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 
 /**
- * Functions about getting player entity's position, facing direction etc.
+ * Functions about getting the camera entity's position, facing direction etc.
  */
 public final class PlayerPositionUtils {
     private static final Minecraft CLIENT = Minecraft.getInstance();
@@ -15,31 +17,52 @@ public final class PlayerPositionUtils {
     private PlayerPositionUtils() {
     }
 
+    private static Entity getCameraEntity() {
+        Entity camera = CLIENT.getCameraEntity();
+        if (camera != null) return camera;
+        assert CLIENT.player != null;
+        return CLIENT.player;
+    }
+
     public static String getNarratableXYZPosition() {
         return POSITION_FORMAT.replace("{x}", getNarratableXPos()).replace("{y}", getNarratableYPos()).replace("{z}", getNarratableZPos());
     }
 
+    public static String getNarratableChunkRelativeXYZPosition() {
+        return POSITION_FORMAT.replace("{x}", getNarratableChunkRelativeXPos())
+                .replace("{y}", getNarratableChunkRelativeYPos())
+                .replace("{z}", getNarratableChunkRelativeZPos());
+    }
+
     public static String getNarratableXPos() {
-        assert CLIENT.player != null;
-        return NarrationUtils.narrateNumber(CLIENT.player.position().x) + 'x';
+        return NarrationUtils.narrateNumber(getCameraEntity().position().x) + 'x';
     }
 
     public static String getNarratableYPos() {
-        assert CLIENT.player != null;
-        return NarrationUtils.narrateNumber(CLIENT.player.position().y) + 'y';
+        return NarrationUtils.narrateNumber(getCameraEntity().position().y) + 'y';
     }
 
     public static String getNarratableZPos() {
-        assert CLIENT.player != null;
-        return NarrationUtils.narrateNumber(CLIENT.player.position().z) + 'z';
+        return NarrationUtils.narrateNumber(getCameraEntity().position().z) + 'z';
+    }
+
+    public static String getNarratableChunkRelativeXPos() {
+        return NarrationUtils.narrateNumber(SectionPos.sectionRelative(getCameraEntity().blockPosition().getX())) + 'x';
+    }
+
+    public static String getNarratableChunkRelativeYPos() {
+        return NarrationUtils.narrateNumber(SectionPos.sectionRelative(getCameraEntity().blockPosition().getY())) + 'y';
+    }
+
+    public static String getNarratableChunkRelativeZPos() {
+        return NarrationUtils.narrateNumber(SectionPos.sectionRelative(getCameraEntity().blockPosition().getZ())) + 'z';
     }
 
     /**
      * @return -90 (head up) ~ 90 (head down)
      */
     public static int getVerticalFacingDirection() {
-        assert CLIENT.player != null;
-        return (int) CLIENT.player.getRotationVector().x;
+        return (int) getCameraEntity().getRotationVector().x;
     }
 
     /**
@@ -69,8 +92,7 @@ public final class PlayerPositionUtils {
     }
 
     public static int getHorizontalFacingDirectionInDegrees() {
-        assert CLIENT.player != null;
-        int angle = (int) CLIENT.player.getRotationVector().y;
+        int angle = (int) getCameraEntity().getRotationVector().y;
         return angle % 360;
     }
 

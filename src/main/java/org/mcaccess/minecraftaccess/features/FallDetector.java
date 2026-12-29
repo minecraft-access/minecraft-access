@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -47,23 +48,23 @@ public class FallDetector implements BalmClientModule {
         if (!config.enabled) return;
 
         if (client.gui.screen() != null) return;
-        if (!player.onGround()) return;
-        if (player.isUnderWater()) return;
-        if (player.isSwimming()) return;
-        if (player.isVisuallySwimming()) return;
+        Entity camera = client.getCameraEntity();
+        if (camera == null) return;
+        if (!camera.onGround()) return;
+        if (camera.isUnderWater()) return;
+        if (camera.isSwimming()) return;
+        if (camera.isVisuallySwimming()) return;
 
         long currentTimeInMillis = clock.millis();
         if (currentTimeInMillis - previousTimeInMillis < config.delay) return;
         previousTimeInMillis = currentTimeInMillis;
 
         log.trace("Searching for fall in nearby area...");
-        searchNearbyPositions();
+        searchNearbyPositions(camera.blockPosition());
         log.trace("Searching ended");
     }
 
-    private void searchNearbyPositions() {
-        assert Minecraft.getInstance().player != null;
-        BlockPos center = Minecraft.getInstance().player.blockPosition();
+    private void searchNearbyPositions(BlockPos center) {
 
         Queue<BlockPos> toSearch = new LinkedList<>();
         Set<BlockPos> searched = new HashSet<>();

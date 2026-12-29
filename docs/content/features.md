@@ -201,7 +201,8 @@ Some features that help you understand the status of the character you control.
 ### Position Narrator
 
 Minecraft has a built-in [absolute coordinate system][coordinates], x-axis for the longitude, z for the latitude,
-and y for the elevation. This feature provides keystrokes to read out coordinates.
+and y for the elevation. This feature provides keystrokes to read out both absolute and chunk-relative coordinates
+(your 0-15 position within the current chunk section).
 
 See also: [Keybindings]({{% relref "/keybindings#position-narrator" %}})
 

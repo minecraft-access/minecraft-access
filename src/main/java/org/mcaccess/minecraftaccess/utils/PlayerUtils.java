@@ -99,8 +99,8 @@ public final class PlayerUtils {
      */
     public static HitResult crosshairTarget(double rayCastDistance) {
         BlockHitResult fluidHitResult = crosshairFluidTarget(rayCastDistance);
-        assert Minecraft.getInstance().player != null;
-        if (fluidHitResult.getType() == HitResult.Type.BLOCK && !Minecraft.getInstance().player.isInLiquid()) {
+        Entity camera = Objects.requireNonNull(CLIENT.getCameraEntity());
+        if (fluidHitResult.getType() == HitResult.Type.BLOCK && !camera.isInLiquid()) {
             return fluidHitResult;
         } else {
             return CLIENT.hitResult;

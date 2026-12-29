@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.Holder;
 import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.MoonPhase;
 import net.minecraft.world.level.biome.Biome;
@@ -18,12 +19,13 @@ public class Weather implements AccessMenuFunction {
     public void execute() {
         Holder<Biome> currentBiome = BiomeIndicator.getCurrentBiome();
         Level level = Minecraft.getInstance().level;
-        if (Minecraft.getInstance().player == null) return;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
         if (level == null) return;
         if (currentBiome == null) return;
 
         Biome.Precipitation currentPrecipitation = currentBiome.value()
-                .getPrecipitationAt(Minecraft.getInstance().player.getOnPos(), level.getSeaLevel());
+                .getPrecipitationAt(camera.getOnPos(), level.getSeaLevel());
 
         String weather;
         if (level.isRaining()) {
@@ -44,9 +46,9 @@ public class Weather implements AccessMenuFunction {
             weather = I18n.get("minecraft_access.weather.clear");
         }
 
-        float moonAngle = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_ANGLE, Minecraft.getInstance().player.position()) % 360;
+        float moonAngle = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_ANGLE, camera.position()) % 360;
         if ((moonAngle >= 270 || moonAngle <= 90) && level.dimensionType().skybox() == DimensionType.Skybox.OVERWORLD) {
-            MoonPhase moonPhase = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, Minecraft.getInstance().player.getEyePosition());
+            MoonPhase moonPhase = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_PHASE, camera.getEyePosition());
             weather += I18n.get("minecraft_access.other.words_connection") + I18n.get("minecraft_access.weather.moon_phase." + moonPhase.getSerializedName());
         }
 
