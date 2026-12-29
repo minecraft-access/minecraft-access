@@ -37,7 +37,7 @@ jobs:
         # language=bash
         run: |
           result=0
-          for f in ./common/src/main/resources/assets/minecraft_access/lang/*.json
+          for f in ./src/main/resources/assets/minecraft_access/lang/*.json
           do
             if jq -e "keys != keys_unsorted" $f
             then
