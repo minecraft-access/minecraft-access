@@ -65,8 +65,9 @@ abstract class HudMixin {
     @Unique
     private void onlyNarrateChangedParts(String msg) {
         List<String> parts = new ArrayList<>(Arrays.asList(splitToParts(msg)));
-        List<String> previousParts = Arrays.asList(splitToParts(previousActionBarContent));
-        parts.removeAll(previousParts);
+        for (String previous : splitToParts(previousActionBarContent)) {
+            parts.remove(previous);
+        }
         String narration = String.join(", ", parts);
         MainClass.narrate(narration, true);
     }
@@ -84,10 +85,6 @@ abstract class HudMixin {
 
     @Unique
     private String[] splitToParts(String msg) {
-        if (msg.contains(",")) {
-            return msg.split(",");
-        } else {
-            return msg.split("\\s");
-        }
+        return msg.strip().split("\\s{2,}|,\\s+|\\s*\\|\\s*");
     }
 }
