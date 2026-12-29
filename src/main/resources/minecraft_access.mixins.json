@@ -34,6 +34,7 @@
         "NarrationThunkMixin",
         "NowPlayingToastMixin",
         "OptionsMixin",
+        "PackEntryMixin",
         "ScreenAccessor",
         "SuggestionsListMixin",
         "SystemToastAccessor",
