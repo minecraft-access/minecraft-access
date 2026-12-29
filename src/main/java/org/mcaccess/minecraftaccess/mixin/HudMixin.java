@@ -1,5 +1,6 @@
 package org.mcaccess.minecraftaccess.mixin;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -29,6 +30,9 @@ abstract class HudMixin {
     @Shadow
     private Component subtitle;
 
+    @Shadow
+    private int overlayMessageTime;
+
     @Unique
     private String previousActionBarContent = "";
 
@@ -37,7 +41,7 @@ abstract class HudMixin {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/GameNarrator;saySystemNow(Lnet/minecraft/network/chat/Component;)V")
     )
     private boolean avoidDoubleNowPlayingNarration(GameNarrator instance, Component message) {
-        return !ClientConfig.getInstance().features.actionBarEnabled;
+        return false;
     }
 
     @Inject(method = "setOverlayMessage(Lnet/minecraft/network/chat/Component;Z)V", at = @At("HEAD"))
@@ -45,6 +49,7 @@ abstract class HudMixin {
         ClientConfig config = ClientConfig.getInstance();
         if (config.features.actionBarEnabled) {
             String msg = string.getString();
+            if (overlayMessageTime <= 0) previousActionBarContent = "";
             boolean contentChanged = !previousActionBarContent.equals(msg);
             if (contentChanged) {
                 if (config.features.onlyNarrateActionBarUpdates) {
@@ -59,9 +64,10 @@ abstract class HudMixin {
 
     @Unique
     private void onlyNarrateChangedParts(String msg) {
-        List<String> parts = Arrays.asList(splitToParts(msg));
-        List<String> previousParts = Arrays.asList(splitToParts(previousActionBarContent));
-        parts.removeAll(previousParts);
+        List<String> parts = new ArrayList<>(Arrays.asList(splitToParts(msg)));
+        for (String previous : splitToParts(previousActionBarContent)) {
+            parts.remove(previous);
+        }
         String narration = String.join(", ", parts);
         MainClass.narrate(narration, true);
     }
@@ -79,10 +85,6 @@ abstract class HudMixin {
 
     @Unique
     private String[] splitToParts(String msg) {
-        if (msg.contains(",")) {
-            return msg.split(",");
-        } else {
-            return msg.split("\\s");
-        }
+        return msg.strip().split("\\s{2,}|,\\s+|\\s*\\|\\s*");
     }
 }
