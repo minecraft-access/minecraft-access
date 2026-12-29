@@ -84,11 +84,15 @@ See also: [Feature Description]({{% relref "/features#points-of-interest" %}}),
 |-----------------------|--------------------|-----------------------------------|
 | Speak Player Position | `V`                | Speak the player's x y z position |
 
-| Key Combination      | Default Keybinding | Description               |
-|----------------------|--------------------|---------------------------|
-| Narrate Z Coordinate | `Alt` + `Z`        | Speak the player's z-axis |
-| Narrate X Coordinate | `Alt` + `X`        | Speak the player's x-axis |
-| Narrate Y Coordinate | `Alt` + `C`        | Speak the player's y-axis |
+| Key Combination                     | Default Keybinding      | Description                                      |
+|-------------------------------------|-------------------------|--------------------------------------------------|
+| Narrate Chunk-Relative Position     | `Control` + `V`         | Speak the player's chunk-relative x y z position |
+| Narrate Z Coordinate                | `Alt` + `Z`             | Speak the player's z-axis                        |
+| Narrate Chunk-Relative Z Coordinate | `Control` + `Alt` + `Z` | Speak the player's chunk-relative z-axis         |
+| Narrate X Coordinate                | `Alt` + `X`             | Speak the player's x-axis                        |
+| Narrate Chunk-Relative X Coordinate | `Control` + `Alt` + `X` | Speak the player's chunk-relative x-axis         |
+| Narrate Y Coordinate                | `Alt` + `C`             | Speak the player's y-axis                        |
+| Narrate Chunk-Relative Y Coordinate | `Control` + `Alt` + `C` | Speak the player's chunk-relative y-axis         |
 
 See also: [Feature Description]({{% relref "/features#position-narrator" %}})
 
