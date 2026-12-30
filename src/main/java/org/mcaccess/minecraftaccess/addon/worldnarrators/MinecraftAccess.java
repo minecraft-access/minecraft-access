@@ -1,6 +1,5 @@
 package org.mcaccess.minecraftaccess.addon.worldnarrators;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -76,7 +75,6 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.apache.logging.log4j.util.Strings;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -86,6 +84,7 @@ import org.mcaccess.minecraftaccess.features.NarrateHeldItem;
 import org.mcaccess.minecraftaccess.utils.PlayerUtils;
 import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
+import org.mcaccess.minecraftaccess.utils.i18n.Untranslated;
 import org.mcaccess.minecraftaccess.utils.position.Orientation;
 
 @Slf4j
@@ -112,11 +111,9 @@ public class MinecraftAccess implements WorldNarrator {
     public @Nullable String narrate(@NotNull HitResult rayCast) {
         return switch (rayCast()) {
             case BlockHitResult blockHitResult -> {
-                String side = ClientConfig.getInstance().narrateCrosshair.narrateBlockFace
-                        ? new Translation("minecraft_access.direction")
-                                .variant(blockHitResult.getDirection().getName())
-                                .getString()
-                        : "";
+                Narratable side = ClientConfig.getInstance().narrateCrosshair.narrateBlockFace
+                        ? new Translation("minecraft_access.direction").variant(blockHitResult.getDirection().getName())
+                        : null;
                 yield narrateBlock(blockHitResult.getBlockPos(), side).getString();
             }
             case EntityHitResult entityHitResult -> narrate(entityHitResult.getEntity());
@@ -126,40 +123,43 @@ public class MinecraftAccess implements WorldNarrator {
 
     @Override
     public @NotNull String narrate(@NotNull BlockPos block) {
-        return narrateBlock(block, "").getString();
+        return narrateBlock(block, null).getString();
     }
 
     @Override
     public @NotNull String narrate(@NotNull Entity entity) {
+        return narrateEntity(entity).getString();
+    }
+
+    private static @NotNull Narratable narrateEntity(Entity entity) {
         // When the entity is named, this value is its custom name,
         // otherwise it is its type.
-        String nameOrType = entity.getName().getString();
-        String type = entity.hasCustomName() ? new Translation.Vanilla(entity.getType().getDescriptionId()).getString() : nameOrType;
+        Narratable nameOrType = Untranslated.FORMATTER.put(entity.getName());
+        Narratable type = entity.hasCustomName() ? new Translation.Vanilla(entity.getType().getDescriptionId()) : nameOrType;
         boolean isDroppedItem = entity instanceof ItemEntity itemEntity && itemEntity.onGround()
                 || entity instanceof AbstractArrow abstractArrow && abstractArrow.pickup == AbstractArrow.Pickup.ALLOWED;
 
-        String variant = getVariantInfo(entity);
-        if (!Strings.isBlank(variant)) {
+        Narratable variant = getVariantInfo(entity);
+        if (variant != null) {
             type = new Translation("minecraft_access.entity.variant")
                     .variable("variant").put(variant)
-                    .variable("animal").put(type)
-                    .getString();
+                    .variable("animal").put(type);
         }
 
         // Add its type in front of its name if it has been renamed with name tag,
         // so even if there are two different types of entities that named the same name,
         // the mod can make the player tell the difference:
         // "Cat Neko", "Dog Neko"... where "Neko" is the entity's name and "Cat" or "Dog" is its type
-        String text = entity.hasCustomName() ? type + ' ' + nameOrType : type;
+        Narratable text = entity.hasCustomName() ? new Translation.Delimited(' ').put(type).put(nameOrType) : type;
 
-        List<String> equipments = new ArrayList<>();
+        Translation.Delimited equipments = new Translation.Delimited();
 
         if (ClientConfig.getInstance().narrateCrosshair.narrateAdditionalEntityPoses) {
             String poseName = entity.getPose().getSerializedName().toLowerCase();
             if (!Objects.equals(poseName, "standing") && !Objects.equals(poseName, "sitting")) {
                 Translation pose = new Translation("minecraft_access.read_crosshair.pose").variant(poseName);
                 if (pose.exists()) {
-                    text = pose.variable("entity").put(text).getString();
+                    text = pose.variable("entity").put(text);
                 } else {
                     log.warn("Unhandled pose found: {} for additional pose narration in Narration Utils", poseName);
                 }
@@ -175,51 +175,48 @@ public class MinecraftAccess implements WorldNarrator {
         };
 
         if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
-            text = new Translation("minecraft_access.read_crosshair.status").variant("tamed").variable("entity").put(text).getString();
+            text = new Translation("minecraft_access.read_crosshair.status").variant("tamed").variable("entity").put(text);
         }
 
         if (entityIsSitting) {
-            text = new Translation("minecraft_access.read_crosshair.status").variant("sitting").variable("entity").put(text).getString();
+            text = new Translation("minecraft_access.read_crosshair.status").variant("sitting").variable("entity").put(text);
         }
 
         if (entity instanceof Mob mob && mob.isBaby()) {
-            text = new Translation("minecraft_access.read_crosshair.status").variant("baby").variable("entity").put(text).getString();
+            text = new Translation("minecraft_access.read_crosshair.status").variant("baby").variable("entity").put(text);
         }
 
         if (entity instanceof Leashable leashable && leashable.isLeashed()) {
-            text = new Translation("minecraft_access.read_crosshair.status").variant("leashed").variable("entity").put(text).getString();
+            text = new Translation("minecraft_access.read_crosshair.status").variant("leashed").variable("entity").put(text);
         }
 
         text = switch (entity) {
             case Sheep sheep -> getSheepInfo(sheep, text);
             case ZombieVillager zombieVillager when zombieVillager.isConverting() ->
-                    new Translation("minecraft_access.read_crosshair.zombie_villager.converting").variable("entity").put(text).getString();
+                    new Translation("minecraft_access.read_crosshair.zombie_villager.converting").variable("entity").put(text);
             case Display.ItemDisplay itemDisplay when itemDisplay.itemRenderState() != null -> {
                 @SuppressWarnings("DataFlowIssue")
-                String itemName = NarrateHeldItem.getItemName(itemDisplay.itemRenderState().itemStack(), true).getString();
-                yield new Translation("minecraft_access.display_entity.item").variable("item").put(itemName).getString();
+                Narratable itemName = NarrateHeldItem.getItemName(itemDisplay.itemRenderState().itemStack(), true);
+                yield new Translation("minecraft_access.display_entity.item").variable("item").put(itemName);
             }
             case Display.TextDisplay textDisplay when textDisplay.textRenderState() != null -> //noinspection DataFlowIssue
-                    textDisplay.textRenderState().text().getString();
+                    Untranslated.FORMATTER.put(textDisplay.textRenderState().text());
             case Display.BlockDisplay blockDisplay when blockDisplay.blockRenderState() != null -> {
                 @SuppressWarnings("DataFlowIssue")
                 Block ghostBlock = blockDisplay.blockRenderState().blockState().getBlock();
-                yield new Translation("minecraft_access.display_entity.block").variable("block").put(ghostBlock.getName()).getString();
+                yield new Translation("minecraft_access.display_entity.block").variable("block").put(ghostBlock.getName());
             }
             case ItemFrame frame -> new Translation("minecraft_access.read_crosshair.equipped")
                     .variable("entity").put(text)
-                    .variable("equipments").put(NarrateHeldItem.getItemName(frame.getItem(), true))
-                    .getString();
+                    .variable("equipments").put(NarrateHeldItem.getItemName(frame.getItem(), true));
             default -> {
                 if (isDroppedItem) {
                     if (entity instanceof ItemEntity item) {
                         yield new Translation("minecraft_access.read_crosshair.dropped_item")
-                                .variable("item").put(NarrateHeldItem.getItemName(item.getItem(), true))
-                                .getString();
+                                .variable("item").put(NarrateHeldItem.getItemName(item.getItem(), true));
                     } else if (entity instanceof AbstractArrow arrow) {
                         yield new Translation("minecraft_access.read_crosshair.dropped_item")
-                                .variable("item").put(NarrateHeldItem.getItemName(arrow.getPickupItemStackOrigin(), true))
-                                .getString();
+                                .variable("item").put(NarrateHeldItem.getItemName(arrow.getPickupItemStackOrigin(), true));
                     }
                 }
                 yield text;
@@ -230,31 +227,24 @@ public class MinecraftAccess implements WorldNarrator {
             for (EquipmentSlot slot : EquipmentSlot.values()) {
                 ItemStack equipment = livingEntity.getItemBySlot(slot);
                 if (equipment.isEmpty()) continue;
-                String equipmentName = equipment.getHoverName().getString();
-                equipments.add(equipmentName);
+                equipments.put(equipment.getHoverName());
             }
 
             if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
                 if (entity instanceof Cat cat) {
-                    equipments.add(new Translation("minecraft_access.read_crosshair.collar")
-                            .variable("color").put(new Translation.Vanilla("color.minecraft." + cat.getCollarColor().getName()))
-                            .getString());
+                    equipments.put(new Translation("minecraft_access.read_crosshair.collar")
+                            .variable("color").put(new Translation.Vanilla("color.minecraft." + cat.getCollarColor().getName())));
                 } else if (entity instanceof Wolf wolf) {
-                    equipments.add(new Translation("minecraft_access.read_crosshair.collar")
-                            .variable("color").put(new Translation.Vanilla("color.minecraft." + wolf.getCollarColor().getName()))
-                            .getString());
+                    equipments.put(new Translation("minecraft_access.read_crosshair.collar")
+                            .variable("color").put(new Translation.Vanilla("color.minecraft." + wolf.getCollarColor().getName())));
                 }
             }
         }
 
         if (!equipments.isEmpty()) {
-            Translation.Delimited wordConnection = new Translation.Delimited();
-            equipments.forEach(wordConnection::put);
-
             text = new Translation("minecraft_access.read_crosshair.equipped")
                     .variable("entity").put(text)
-                    .variable("equipments").put(wordConnection)
-                    .getString();
+                    .variable("equipments").put(equipments);
         }
 
         return text;
@@ -263,35 +253,31 @@ public class MinecraftAccess implements WorldNarrator {
     /**
      * Get variant text of wolf, cat, axolotl.
      */
-    private static String getVariantInfo(Entity animal) {
+    private static @Nullable Narratable getVariantInfo(Entity animal) {
         return switch (animal) {
             case Cat cat -> new Translation("minecraft_access.cat_variant")
                     .variant(cat.getVariant().unwrapKey()
                             .map(ResourceKey::identifier)
                             .map(Identifier::toShortLanguageKey)
-                            .orElse("other"))
-                    .getString();
+                            .orElse("other"));
             case Wolf wolf -> new Translation("minecraft_access.wolf_variant")
                     .variant(Optional.ofNullable(wolf.get(DataComponents.WOLF_VARIANT))
                             .flatMap(Holder::unwrapKey)
                             .map(ResourceKey::identifier)
                             .map(Identifier::toShortLanguageKey)
-                            .orElse("other"))
-                    .getString();
+                            .orElse("other"));
             case Axolotl axolotl -> new Translation("minecraft_access.axolotl_variant")
-                    .variant(axolotl.getVariant().getName())
-                    .getString();
-            default -> "";
+                    .variant(axolotl.getVariant().getName());
+            default -> null;
         };
     }
 
-    private static String getSheepInfo(Sheep sheep, String currentQuery) {
-        String color = new Translation.Vanilla("color.minecraft." + sheep.getColor().getName()).getString();
-        String shearable = new Translation("minecraft_access.read_crosshair.shearable")
+    private static Narratable getSheepInfo(Sheep sheep, Narratable currentQuery) {
+        Narratable color = new Translation.Vanilla("color.minecraft." + sheep.getColor().getName());
+        Narratable shearable = new Translation("minecraft_access.read_crosshair.shearable")
                 .variant("not", !sheep.readyForShearing())
-                .variable("entity").put(currentQuery)
-                .getString();
-        return color + ' ' + shearable;
+                .variable("entity").put(currentQuery);
+        return new Translation.Delimited(' ').put(color).put(shearable);
     }
 
     /**
@@ -301,7 +287,7 @@ public class MinecraftAccess implements WorldNarrator {
      *         "narration" is the actual one to be narrated through Narrator,
      *         "currentQuery" is kind of shortened "narration" that is used for checking if target is changed compared to previous.
      */
-    private static Narratable narrateBlock(BlockPos blockPos, String side) {
+    private static Narratable narrateBlock(BlockPos blockPos, @Nullable Narratable side) {
         Minecraft client = Minecraft.getInstance();
 
         assert client.level != null;
@@ -309,13 +295,15 @@ public class MinecraftAccess implements WorldNarrator {
         Block block = blockState.getBlock();
         BlockEntity blockEntity = client.level.getBlockEntity(blockPos);
 
-        Narratable narration = new Translation.Delimited(' ')
-                .put(block.getName())
-                .putIfNotBlank(side);
-
         if (blockState.is(Blocks.WATER) || blockState.is(Blocks.LAVA)) {
             return narrateFluidBlock(blockPos);
         }
+
+        Translation.Delimited nameAndSide = new Translation.Delimited(' ').put(block.getName());
+        if (side != null) {
+            nameAndSide.put(side);
+        }
+        Narratable narration = nameAndSide;
 
         if (blockEntity != null) {
             if (blockState.is(BlockTags.ALL_SIGNS)) {
@@ -325,10 +313,9 @@ public class MinecraftAccess implements WorldNarrator {
                     case BeehiveBlockEntity beehiveBlockEntity -> narration = getBeehiveInfo(beehiveBlockEntity, blockState, narration);
                     case SpawnerBlockEntity spawner -> {
                         Entity entity = spawner.getSpawner().getOrCreateDisplayEntity(client.level, blockPos);
-                        String entityName = new Translation("minecraft_access.read_crosshair.spawner.empty").getString();
-                        if (entity != null) {
-                            entityName = Objects.requireNonNull(entity.getDisplayName()).getString();
-                        }
+                        Narratable entityName = entity != null
+                                ? Untranslated.FORMATTER.put(Objects.requireNonNull(entity.getDisplayName()))
+                                : new Translation("minecraft_access.read_crosshair.spawner.empty");
                         narration = new Translation.Delimited(' ')
                                 .put(entityName)
                                 .put(narration);
@@ -503,12 +490,14 @@ public class MinecraftAccess implements WorldNarrator {
                     .variable("power").put(powerLevel);
         }
 
-        List<String> connectedDirections = Direction.Plane.HORIZONTAL.stream().map(direction -> {
-            String directionName = new Translation("minecraft_access.direction").variant(direction.getName()).getString();
+        List<Narratable> connectedDirections = Direction.Plane.HORIZONTAL.stream().<Narratable>map(direction -> {
+            Narratable directionName = new Translation("minecraft_access.direction").variant(direction.getName());
 
             switch (blockState.getValue(RedstoneWireBlock.PROPERTY_BY_DIRECTION.get(direction))) {
                 case UP -> {
-                    return directionName + ' ' + new Translation("minecraft_access.direction").variant("up").getString();
+                    return new Translation.Delimited(' ')
+                            .put(directionName)
+                            .put(new Translation("minecraft_access.direction").variant("up"));
                 }
                 case SIDE -> {
                     return directionName;
@@ -612,9 +601,10 @@ public class MinecraftAccess implements WorldNarrator {
             fluidName = new Translation("minecraft_access.read_crosshair.flowing").variable("fluid").put(translatedName);
         }
         int level = fluidState.getAmount();
-        String levelString = level < 8 ? new Translation("minecraft_access.block.fluid.level").variable("level").put(level).getString() : "";
-        return new Translation.Delimited(' ')
-                .put(fluidName)
-                .put(levelString);
+        Translation.Delimited narration = new Translation.Delimited(' ').put(fluidName);
+        if (level < 8) {
+            narration.put(new Translation("minecraft_access.block.fluid.level").variable("level").put(level));
+        }
+        return narration;
     }
 }

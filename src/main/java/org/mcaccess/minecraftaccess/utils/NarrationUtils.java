@@ -2,6 +2,8 @@ package org.mcaccess.minecraftaccess.utils;
 
 import java.text.DecimalFormat;
 import java.time.Duration;
+import java.util.Objects;
+import java.util.stream.Stream;
 
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
@@ -43,66 +45,67 @@ public final class NarrationUtils {
                 : new Translation("minecraft_access.other.negative").variable("number").put(String.valueOf(num));
     }
 
-    public static String narrateRelativePositionOfPlayerAnd(BlockPos blockPos) {
-        if (CLIENT.player == null) return "up";
+    public static Narratable narrateRelativePositionOfPlayerAnd(BlockPos blockPos) {
+        if (CLIENT.player == null) return Untranslated.FORMATTER.put("up");
 
         Direction dir = CLIENT.player.getDirection();
         Vec3 diff = new Vec3(CLIENT.player.getX(), CLIENT.player.getEyeY(), CLIENT.player.getZ()).subtract(Vec3.atCenterOf(blockPos)); // pre 1.18
         BlockPos diffBlockPos = new BlockPos((int) diff.x, (int) diff.y, (int) diff.z); // post 1.20
 
-        String diffXBlockPos = "";
-        String diffYBlockPos = "";
-        String diffZBlockPos = "";
+        Narratable diffX = null;
+        Narratable diffY = null;
+        Narratable diffZ = null;
 
         if (diffBlockPos.getX() != 0) {
             if (dir == Direction.NORTH) {
-                diffXBlockPos = getDifferenceString(diffBlockPos.getX(), "right", "left");
+                diffX = narrateDifference(diffBlockPos.getX(), "right", "left");
             } else if (dir == Direction.SOUTH) {
-                diffXBlockPos = getDifferenceString(diffBlockPos.getX(), "left", "right");
+                diffX = narrateDifference(diffBlockPos.getX(), "left", "right");
             } else if (dir == Direction.EAST) {
-                diffXBlockPos = getDifferenceString(diffBlockPos.getX(), "away", "behind");
+                diffX = narrateDifference(diffBlockPos.getX(), "away", "behind");
             } else if (dir == Direction.WEST) {
-                diffXBlockPos = getDifferenceString(diffBlockPos.getX(), "behind", "away");
+                diffX = narrateDifference(diffBlockPos.getX(), "behind", "away");
             }
         }
 
         if (diffBlockPos.getY() != 0) {
-            diffYBlockPos = getDifferenceString(diffBlockPos.getY(), "up", "down");
+            diffY = narrateDifference(diffBlockPos.getY(), "up", "down");
         }
 
         if (diffBlockPos.getZ() != 0) {
             if (dir == Direction.SOUTH) {
-                diffZBlockPos = getDifferenceString(diffBlockPos.getZ(), "away", "behind");
+                diffZ = narrateDifference(diffBlockPos.getZ(), "away", "behind");
             } else if (dir == Direction.NORTH) {
-                diffZBlockPos = getDifferenceString(diffBlockPos.getZ(), "behind", "away");
+                diffZ = narrateDifference(diffBlockPos.getZ(), "behind", "away");
             } else if (dir == Direction.EAST) {
-                diffZBlockPos = getDifferenceString(diffBlockPos.getZ(), "right", "left");
+                diffZ = narrateDifference(diffBlockPos.getZ(), "right", "left");
             } else if (dir == Direction.WEST) {
-                diffZBlockPos = getDifferenceString(diffBlockPos.getZ(), "left", "right");
+                diffZ = narrateDifference(diffBlockPos.getZ(), "left", "right");
             }
         }
 
-        String text;
-        if (dir == Direction.NORTH || dir == Direction.SOUTH) {
-            text = String.format("%s  %s  %s", diffZBlockPos, diffYBlockPos, diffXBlockPos);
-        } else {
-            text = String.format("%s  %s  %s", diffXBlockPos, diffYBlockPos, diffZBlockPos);
-        }
-        return text;
+        Stream<Narratable> differences = dir == Direction.NORTH || dir == Direction.SOUTH
+                ? Stream.of(diffZ, diffY, diffX)
+                : Stream.of(diffX, diffY, diffZ);
+        Translation.Delimited result = new Translation.Delimited(' ');
+        differences.filter(Objects::nonNull).forEach(result::put);
+        return result;
     }
 
-    public static String getDifferenceString(int blocks, String key1, String key2) {
+    private static Narratable narrateDifference(int blocks, String key1, String key2) {
         return new Translation("minecraft_access.util.position_difference")
                 .variant(blocks < 0 ? key1 : key2)
-                .variable("blocks").put(Math.abs(blocks))
-                .getString();
+                .variable("blocks").put(Math.abs(blocks));
     }
 
-    public static String narrateCoordinatesOf(BlockPos blockPos) {
-        String posX = narrateNumber(blockPos.getX()).getString();
-        String posY = narrateNumber(blockPos.getY()).getString();
-        String posZ = narrateNumber(blockPos.getZ()).getString();
-        return String.format("%s x %s y %s z", posX, posY, posZ);
+    public static Narratable narrateCoordinatesOf(BlockPos blockPos) {
+        return new Translation.Delimited(' ')
+                .put(blockPos.getX())
+                .put("x")
+                .put(blockPos.getY())
+                .put("y")
+                .put(blockPos.getZ())
+                .put("z");
     }
 
     /**

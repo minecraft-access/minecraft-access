@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 /**
  * Narrates the currently selected hotbar item's name and the action bar.
@@ -62,8 +63,9 @@ abstract class HudMixin {
         List<String> parts = Arrays.asList(splitToParts(msg));
         List<String> previousParts = Arrays.asList(splitToParts(previousActionBarContent));
         parts.removeAll(previousParts);
-        String narration = String.join(", ", parts);
-        MainClass.narrate(narration, true);
+        Translation.Delimited narration = new Translation.Delimited();
+        parts.forEach(narration::put);
+        narration.narrate(true);
     }
 
     @Inject(method = "setTitle", at = @At("TAIL"))

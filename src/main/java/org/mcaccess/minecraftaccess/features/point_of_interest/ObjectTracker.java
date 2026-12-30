@@ -179,14 +179,12 @@ class ObjectTracker implements BalmClientModule {
         boolean narrateDistance = ClientConfig.getInstance().poi.narrateDistance;
 
         if (currentObject instanceof Entity entity) {
-            StringBuilder narration = new StringBuilder(
-                    MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity)
-            );
+            Translation.Delimited narration = new Translation.Delimited(' ')
+                    .put(MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity));
             if (narrateDistance) {
-                narration.append(' ')
-                        .append(NarrationUtils.narrateRelativePositionOfPlayerAnd(entity.blockPosition()));
+                narration.put(NarrationUtils.narrateRelativePositionOfPlayerAnd(entity.blockPosition()));
             }
-            MainClass.narrate(narration.toString(), interrupt);
+            narration.narrate(interrupt);
             assert Minecraft.getInstance().level != null;
             Minecraft.getInstance().level.playLocalSound(
                     entity.getX(),
@@ -202,14 +200,12 @@ class ObjectTracker implements BalmClientModule {
         }
 
         if (currentObject instanceof BlockPos blockPos) {
-            StringBuilder narration = new StringBuilder(
-                    MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(blockPos)
-            );
+            Translation.Delimited narration = new Translation.Delimited(' ')
+                    .put(MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(blockPos));
             if (narrateDistance) {
-                narration.append(' ')
-                        .append(NarrationUtils.narrateRelativePositionOfPlayerAnd(blockPos));
+                narration.put(NarrationUtils.narrateRelativePositionOfPlayerAnd(blockPos));
             }
-            MainClass.narrate(narration.toString(), interrupt);
+            narration.narrate(interrupt);
             assert Minecraft.getInstance().level != null;
             Minecraft.getInstance().level.playLocalSound(
                     blockPos,

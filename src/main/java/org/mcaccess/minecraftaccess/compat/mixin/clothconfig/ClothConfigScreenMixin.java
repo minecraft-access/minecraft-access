@@ -80,7 +80,7 @@ abstract class ClothConfigScreenMixin extends AbstractTabbedConfigScreen {
     @Override
     public @NotNull Component getNarrationMessage() {
         return super.getNarrationMessage().copy()
-                .append(new Translation("minecraft_access.other.words_connection").getString())
+                .append(new Translation("minecraft_access.other.words_connection").toComponent())
                 .append(getSelectedCategory());
     }
 

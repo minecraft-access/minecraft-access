@@ -4,7 +4,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 import org.mcaccess.minecraftaccess.utils.PlayerUtils;
@@ -20,7 +19,7 @@ public class TargetPosition implements AccessMenuFunction {
             case BLOCK -> {
                 BlockHitResult blockHitResult = (BlockHitResult) hit;
                 BlockPos blockPos = blockHitResult.getBlockPos();
-                MainClass.narrate(NarrationUtils.narrateCoordinatesOf(blockPos), true);
+                NarrationUtils.narrateCoordinatesOf(blockPos).narrate(true);
             }
         }
     }
