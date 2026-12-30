@@ -33,7 +33,7 @@ public final class NarrationUtils {
     public static Narratable narrateNumber(double num) {
         DecimalFormat df = new DecimalFormat();
         double rounded = Math.round(num * 10.0) / 10.0;
-        return num >= 0
+        return rounded >= 0
                 ? Untranslated.FORMATTER.put(df.format(rounded))
                 : new Translation("minecraft_access.other.negative").variable("number").put(df.format(-rounded));
     }
@@ -42,7 +42,7 @@ public final class NarrationUtils {
     public static Narratable narrateNumber(int num) {
         return num >= 0
                 ? Untranslated.FORMATTER.put(String.valueOf(num))
-                : new Translation("minecraft_access.other.negative").variable("number").put(String.valueOf(num));
+                : new Translation("minecraft_access.other.negative").variable("number").put(String.valueOf(-num));
     }
 
     public static Narratable narrateRelativePositionOfPlayerAnd(BlockPos blockPos) {

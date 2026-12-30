@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
@@ -34,8 +35,9 @@ public class Translation implements Narratable {
     @Contract(pure = true)
     public Translation(@NotNull @Translatable(required = false) String key) {
         if (key.contains("/")) {
-            this.key = key.split("/")[0];
-            variant = key.split("/")[0];
+            String[] parts = key.split("/", 2);
+            this.key = parts[0];
+            variant = parts[1];
         } else {
             this.key = key;
         }
@@ -120,7 +122,7 @@ public class Translation implements Narratable {
                     if (!variables.containsKey(placeholder)) {
                         log.warn("Missing placeholder {} for string {}", placeholder, getKey());
                     }
-                    return variables.getOrDefault(placeholder, String::new).get();
+                    return Matcher.quoteReplacement(variables.getOrDefault(placeholder, String::new).get());
                 });
     }
 

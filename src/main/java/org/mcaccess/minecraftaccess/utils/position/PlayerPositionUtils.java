@@ -47,11 +47,11 @@ public final class PlayerPositionUtils {
         assert CLIENT.player != null;
         int angle = Math.round(CLIENT.player.getRotationVector().x);
         if (Math.abs(angle) >= 88) {
-            return new Translation("minecraft_access.direction").variant(angle > 0 ? "up" : "down");
+            return new Translation("minecraft_access.direction").variant(angle > 0 ? "down" : "up");
         } else if (Math.abs(angle) >= 3) {
             return new Translation("minecraft_access.direction.degrees")
                     .variable("degrees").put(Math.abs(angle))
-                    .variable("direction").put(new Translation("minecraft_access.direction").variant(angle > 0 ? "up" : "down"));
+                    .variable("direction").put(new Translation("minecraft_access.direction").variant(angle > 0 ? "down" : "up"));
         } else {
             return new Translation("minecraft_access.direction").variant("straight");
         }

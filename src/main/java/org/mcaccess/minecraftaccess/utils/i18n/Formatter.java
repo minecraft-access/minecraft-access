@@ -19,6 +19,10 @@ public abstract class Formatter<T> {
         return apply(() -> value);
     }
 
+    public final T put(char value) {
+        return put(String.valueOf(value));
+    }
+
     public final T put(byte value) {
         return put(NarrationUtils.narrateNumber(value));
     }
