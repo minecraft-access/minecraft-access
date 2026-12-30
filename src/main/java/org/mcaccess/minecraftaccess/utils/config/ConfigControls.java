@@ -10,6 +10,8 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
+
 public final class ConfigControls {
     public static final ConfigControl<Identifier> REGISTRY_CONTROL =
             ConfigControl.<Identifier>builder()
@@ -33,7 +35,9 @@ public final class ConfigControls {
                         RegistryOptions options = binding.options(RegistryOptions.class)
                                 .orElseThrow(() -> new IllegalStateException("Missing RegistryOptions for property " + binding.property().name()));
                         Component label = context.label(binding.property());
-                        Component message = Component.translatable("minecraft_access.other.selected", binding.get().size());
+                        Component message = new Translation("minecraft_access.other.selected")
+                                .variable("item").put(binding.get().size())
+                                .toComponent();
                         return Button.builder(message, _ -> Minecraft.getInstance().gui.setScreen(
                                         new RegistryReorderable(Minecraft.getInstance().gui.screen(), label, binding, options)
                                 ))

@@ -11,7 +11,8 @@ import java.util.regex.Pattern;
 
 import com.mojang.serialization.DataResult;
 import net.blay09.mods.balm.platform.config.schema.ConfigValidator;
-import net.minecraft.client.resources.language.I18n;
+
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public final class FormatStringValidator implements ConfigValidator<String> {
     private static final Pattern FORMAT_STRING_PLACEHOLDER = Pattern.compile("%(?<type>[^%])");
@@ -30,11 +31,11 @@ public final class FormatStringValidator implements ConfigValidator<String> {
         Matcher matcher = FORMAT_STRING_PLACEHOLDER.matcher(value);
         for (char type : placeholders) {
             if (!matcher.find() || !Objects.equals(matcher.group("type"), String.valueOf(type))) {
-                return DataResult.error(() -> I18n.get("minecraft_access.config.invalid_format_string"));
+                return DataResult.error(() -> new Translation("minecraft_access.config.invalid_format_string").getString());
             }
         }
         if (matcher.find()) {
-            return DataResult.error(() -> I18n.get("minecraft_access.config.invalid_format_string"));
+            return DataResult.error(() -> new Translation("minecraft_access.config.invalid_format_string").getString());
         }
         return DataResult.success(value);
     }

@@ -12,7 +12,6 @@ import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -53,8 +52,9 @@ public class NarrateHeldItem implements BalmClientModule {
                 .overrideCategory(KeyMappingCategories.OTHER)
                 .handleScreenInput(event -> {
                     if (!(event.screen() instanceof AbstractContainerScreen)) return false;
-                    MainClass.narrate(I18n.get("minecraft_access.inventory_controls.dragging",
-                            getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true).getString()), false);
+                    new Translation("minecraft_access.inventory_controls.dragging")
+                            .variable("item").put(getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true))
+                            .narrate(false);
                     return true;
                 })
                 .handleWorldInput(_ -> {

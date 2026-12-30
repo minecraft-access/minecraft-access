@@ -11,7 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -237,9 +236,13 @@ public class MinecraftAccess implements WorldNarrator {
 
             if (entity instanceof TamableAnimal tamableAnimal && tamableAnimal.isTame()) {
                 if (entity instanceof Cat cat) {
-                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + cat.getCollarColor().getName())));
+                    equipments.add(new Translation("minecraft_access.read_crosshair.collar")
+                            .variable("color").put(new Translation.Vanilla("color.minecraft." + cat.getCollarColor().getName()))
+                            .getString());
                 } else if (entity instanceof Wolf wolf) {
-                    equipments.add(I18n.get("minecraft_access.read_crosshair.collar", I18n.get("color.minecraft." + wolf.getCollarColor().getName())));
+                    equipments.add(new Translation("minecraft_access.read_crosshair.collar")
+                            .variable("color").put(new Translation.Vanilla("color.minecraft." + wolf.getCollarColor().getName()))
+                            .getString());
                 }
             }
         }
@@ -606,7 +609,7 @@ public class MinecraftAccess implements WorldNarrator {
         Translation.Delimited translatedName = new Translation.Delimited().put("block", fluidState.typeHolder());
         Narratable fluidName = translatedName;
         if (!fluidState.isSource() && !translatedName.isEmpty()) {
-            fluidName = new Translation.Vanilla("minecraft_access.read_crosshair.flowing").put(translatedName);
+            fluidName = new Translation("minecraft_access.read_crosshair.flowing").variable("fluid").put(translatedName);
         }
         int level = fluidState.getAmount();
         String levelString = level < 8 ? new Translation("minecraft_access.block.fluid.level").variable("level").put(level).getString() : "";

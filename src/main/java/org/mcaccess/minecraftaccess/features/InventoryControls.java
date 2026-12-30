@@ -9,7 +9,6 @@ import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.AbstractFurnaceMenu;
@@ -20,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public class InventoryControls implements BalmClientModule {
     @Override
@@ -39,9 +39,10 @@ public class InventoryControls implements BalmClientModule {
     private boolean narrateMenuInfo(AbstractContainerMenu menu) {
         return switch (menu) {
             case AbstractFurnaceMenu furnace -> {
-                MainClass.narrate(I18n.get("minecraft_access.inventory_controls.fuel_status",
-                        Math.round(furnace.getLitProgress() * 100),
-                        Math.round(furnace.getBurnProgress() * 100)), true);
+                new Translation("minecraft_access.inventory_controls.fuel_status")
+                        .variable("fuel").put(Math.round(furnace.getLitProgress() * 100))
+                        .variable("progress").put(Math.round(furnace.getBurnProgress() * 100))
+                        .narrate(true);
                 yield true;
             }
             case BrewingStandMenu brewingStand -> {
@@ -51,7 +52,10 @@ public class InventoryControls implements BalmClientModule {
                 int brewPercent = (brewingTicks > 0 && totalBrewingTicks > 0)
                         ? ((totalBrewingTicks - brewingTicks) * 100) / totalBrewingTicks
                         : 0;
-                MainClass.narrate(I18n.get("minecraft_access.inventory_controls.fuel_status", fuelPercent, brewPercent), true);
+                new Translation("minecraft_access.inventory_controls.fuel_status")
+                        .variable("fuel").put(fuelPercent)
+                        .variable("progress").put(brewPercent)
+                        .narrate(true);
                 yield true;
             }
             case AnvilMenu anvil -> {
@@ -59,10 +63,10 @@ public class InventoryControls implements BalmClientModule {
                 if (cost > 0) {
                     assert Minecraft.getInstance().player != null;
                     if (cost >= 40 && !Minecraft.getInstance().player.hasInfiniteMaterials()) {
-                        MainClass.narrate(I18n.get("container.repair.expensive"), true);
+                        new Translation.Vanilla("container.repair.expensive").narrate(true);
                         yield true;
                     } else if (anvil.getSlot(2).hasItem()) {
-                        MainClass.narrate(I18n.get("container.repair.cost", cost), true);
+                        new Translation.Vanilla("container.repair.cost").put(cost).narrate(true);
                         yield true;
                     }
                 }
@@ -74,7 +78,7 @@ public class InventoryControls implements BalmClientModule {
                         .mapToObj(String::valueOf)
                         .collect(Collectors.joining(", "));
                 if (!costs.isEmpty()) {
-                    MainClass.narrate(I18n.get("container.enchant.level.requirement", costs), true);
+                    new Translation.Vanilla("container.enchant.level.requirement").put(costs).narrate(true);
                     yield true;
                 }
                 yield false;
