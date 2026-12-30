@@ -1,6 +1,6 @@
 {
     inputs = {
-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+        nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
         flake-utils.url = "github:numtide/flake-utils";
     };
 
@@ -15,8 +15,10 @@
                         jetbrains.jdk
                         libpulseaudio
                         libGL
-                        openal
                         speechd
+                        flite
+                        udev
+                        vulkan-loader
                         libx11
                     ];
                     nativeBuildInputs = with pkgs.buildPackages; [
@@ -27,7 +29,7 @@
                     ];
 
                     LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath buildInputs;
-                    JAVA_HOME = pkgs.jdk25;
+                    JAVA_HOME = pkgs.jetbrains.jdk.home;
                 };
             }
         );

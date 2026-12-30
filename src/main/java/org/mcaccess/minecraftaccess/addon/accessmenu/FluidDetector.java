@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ArrayListDeque;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -31,11 +32,12 @@ public class FluidDetector implements AccessMenuFunction {
     public void execute() {
         ClientConfig.AccessMenuFluidDetector config = ClientConfig.getInstance().accessMenuFluidDetector;
         if (Minecraft.getInstance().level == null) return;
-        if (Minecraft.getInstance().player == null) return;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
 
         Set<BlockPos> visited = new HashSet<>();
         Queue<BlockPos> queue = new ArrayListDeque<>();
-        queue.add(BlockPos.containing(Minecraft.getInstance().player.position()));
+        queue.add(BlockPos.containing(camera.position()));
 
         while (!queue.isEmpty()) {
             BlockPos pos = queue.poll();
@@ -44,7 +46,7 @@ public class FluidDetector implements AccessMenuFunction {
                 continue;
             }
             visited.add(pos);
-            if (pos.distToCenterSqr(Minecraft.getInstance().player.position()) > config.range || !Minecraft.getInstance().level.isLoaded(pos)) {
+            if (pos.distToCenterSqr(camera.position()) > config.range || !Minecraft.getInstance().level.isLoaded(pos)) {
                 continue;
             }
             BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);

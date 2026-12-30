@@ -21,7 +21,7 @@ lombok = "org.projectlombok:lombok:1.18.48"
 mcdevAnnotations = "com.demonwav.mcdev:annotations:2.1.0"
 minecraft = "com.mojang:minecraft:26.4.1"
 modMenu = "com.terraformersmc:modmenu:22.0.0-rc.3"
-neoForge = "net.neoforged:neoforge:26.4.1.5-beta"
+neoForge = "net.neoforged:neoforge:26.4.1.7-beta"
 neoforgeFancymodloaderLoader = "net.neoforged.fancymodloader:loader:13.0.5"
 tolk = "com.davykager.tolk:Tolk:1.0.0"
 

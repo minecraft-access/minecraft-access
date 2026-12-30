@@ -1,11 +1,14 @@
 package org.mcaccess.minecraftaccess.mixin;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import lombok.extern.slf4j.Slf4j;
+import net.minecraft.client.GameNarrator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.TickablePacketListener;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketUtils;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket;
@@ -53,5 +56,13 @@ abstract class ClientPacketListenerMixin implements TickablePacketListener, Clie
                 }
             }
         }
+    }
+
+    @WrapWithCondition(
+            method = "handleSetEntityPassengersPacket",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/GameNarrator;saySystemNow(Lnet/minecraft/network/chat/Component;)V")
+    )
+    private boolean suppressVanillaMountHintNarration(GameNarrator instance, Component message) {
+        return false;
     }
 }

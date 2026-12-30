@@ -34,7 +34,7 @@ pluginManagement {
 plugins {
     id 'com.gradle.develocity' version '4.6.2'
     id 'net.fabricmc.fabric-loom-repositories' version '1.20.2'
-    id 'net.neoforged.moddev.repositories' version '2.0.151'
+    id 'net.neoforged.moddev.repositories' version '2.0.152'
 }
 
 develocity {
@@ -131,7 +131,11 @@ dependencyResolutionManagement {
             }
         }
 
-        mavenCentral()
+        mavenCentral {
+            content {
+                excludeGroupAndSubgroups 'net.neoforged'
+            }
+        }
     }
 }
 

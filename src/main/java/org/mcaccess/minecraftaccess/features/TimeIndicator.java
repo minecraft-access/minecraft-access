@@ -5,6 +5,7 @@ import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.timeline.Timeline;
@@ -30,8 +31,9 @@ public class TimeIndicator implements BalmClientModule {
     private void onChange(Minecraft client, Player player, Level level, Times previous, Times time) {
         if (!ClientConfig.getInstance().features.timeIndicatorEnabled) return;
         if (level.dimensionType().hasFixedTime() || level.dimensionType().hasCeiling()) return;
-        assert Minecraft.getInstance().player != null;
-        if (!level.canSeeSky(BlockPos.containing(Minecraft.getInstance().player.getEyePosition()))) return;
+        Entity camera = client.getCameraEntity();
+        if (camera == null) return;
+        if (!level.canSeeSky(BlockPos.containing(camera.getEyePosition()))) return;
 
         new Translation("minecraft_access.time")
                 .variant(time.toString())

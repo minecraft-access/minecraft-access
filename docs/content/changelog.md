@@ -4,6 +4,30 @@ title: "Changelog"
 
 <!-- INSERT CHANGELOG HERE -->
 
+## Release v1.13.0 (2026-12)
+### New Features
+- The mod now utilizes the built in BALM config Screen
+- No longer bundle Cloth Config in the mod jar
+- Added a Signs group to the object tracker which contains all signs with writing on them.
+- Updated the mod to support game version 26.4.1.
+- Now use vanilla inventory controls added in this game update.
+
+### Bug Fixes
+- Added translation keys for  the all black and British short hair cat variants.
+- Object Tracker fluid sounds will now no longer play when the player is swimming or in a boat.
+- Fixed a crash in the Object Tracker when narrating an entity that no longer exists.
+- Fixed the double narration of the first command suggestion in the commands list in chat.
+- Fixed a crash when launching the mod on an unsupported system architecture.
+
+### Feature Updates
+- The object tracker block groups now use much more flexible detection of blocks for the scanner. This will lead to better interoperability with mods and future updates.
+- All blocks that are climbable are now marked in the ladders category of the object tracker, they will only be marked if there is at least one "ladder" adjacent above or below them.
+- Fence gates are now marked in the doors category of the object tracker.
+- Bosses on modded servers will now be flagged as bosses if the mod the boss is from supports conventional tagging.
+- Updated the u key in screens to now act as the "narrate screen info" key which extends the previous fuel status information to include anvil and enchantment table cost.
+- Pressing R in book view screens now narrates the page number as well as the page contents.
+- Rewrote Mouse Simulation to call game handling directly instead of actually simulating a virtual mouse on the user's system.
+
 ## Release v1.12.2 (2026-10)
 ### Feature Updates
 - suppress the screen narration hint that tells you to use the mouse or tab key to navigate as it is redundant and not useful.

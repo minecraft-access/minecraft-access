@@ -28,9 +28,6 @@
         ],
         "minecraft_access": [
             "org.mcaccess.minecraftaccess.addon.CoreAddon"
-        ],
-        "modmenu": [
-            "org.mcaccess.minecraftaccess.fabric.ModMenu"
         ]
     },
     "mixins": [

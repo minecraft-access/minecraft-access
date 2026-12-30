@@ -11,7 +11,6 @@ import lombok.extern.slf4j.Slf4j;
 import net.blay09.mods.balm.client.platform.event.callback.ClientLifecycleCallback;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
@@ -101,14 +100,15 @@ class POIEntities implements BalmClientModule {
             group.clear();
         }
 
-        LocalPlayer player = Minecraft.getInstance().player;
-        assert player != null;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return;
         int range = ClientConfig.getInstance().poiEntities.range;
-        AABB scanBox = player.getBoundingBox().inflate(range, range, range);
+        AABB scanBox = camera.getBoundingBox().inflate(range, range, range);
         assert Minecraft.getInstance().level != null;
-        List<Entity> entities = Minecraft.getInstance().level.getEntities(player, scanBox);
+        List<Entity> entities = Minecraft.getInstance().level.getEntities(camera, scanBox);
 
         for (Entity entity : entities) {
+            if (entity == Minecraft.getInstance().player) continue;
             for (POIGroup<Entity> group : groups) {
                 if (group.addIfQualified(entity)) {
                     currentScanResults.add(entity);

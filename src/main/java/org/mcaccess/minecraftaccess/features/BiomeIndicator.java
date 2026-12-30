@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
@@ -41,12 +42,13 @@ public class BiomeIndicator implements BalmClientModule {
     public static Holder<@NotNull Biome> getCurrentBiome() {
         Minecraft client = Minecraft.getInstance();
         if (client.level == null) return null;
-        if (client.player == null) return null;
-        BlockPos pos = client.player.blockPosition();
+        Entity camera = client.getCameraEntity();
+        if (camera == null) return null;
+        BlockPos pos = camera.blockPosition();
         LevelChunk currentChunk = client.level.getChunkSource().getChunk(pos.getX() >> 4, pos.getZ() >> 4, false);
         if (currentChunk == null) return null;
 
-        return client.level.getBiome(client.player.blockPosition());
+        return client.level.getBiome(pos);
     }
 
     @SuppressWarnings("OptionalUsedAsFieldOrParameterType")

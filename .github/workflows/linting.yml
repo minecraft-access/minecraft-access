@@ -14,7 +14,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           allow-unsafe-pr-checkout: true
-      - uses: dbelyaev/action-checkstyle@v4.7.0
+      - uses: dbelyaev/action-checkstyle@v4.8.0
         with:
           checkstyle_config: ./config/checkstyle/checkstyle.xml
           properties_file: ./config/checkstyle/checkstyle.properties
@@ -37,7 +37,7 @@ jobs:
         # language=bash
         run: |
           result=0
-          for f in ./common/src/main/resources/assets/minecraft_access/lang/*.json
+          for f in ./src/main/resources/assets/minecraft_access/lang/*.json
           do
             if jq -e "keys != keys_unsorted" $f
             then

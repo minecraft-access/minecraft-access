@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.jetbrains.annotations.Contract;
@@ -46,10 +47,11 @@ public final class NarrationUtils {
     }
 
     public static Narratable narrateRelativePositionOfPlayerAnd(BlockPos blockPos) {
-        if (CLIENT.player == null) return Untranslated.FORMATTER.put("up");
+        Entity camera = CLIENT.getCameraEntity();
+        if (camera == null) return Untranslated.FORMATTER.put("up");
 
-        Direction dir = CLIENT.player.getDirection();
-        Vec3 diff = new Vec3(CLIENT.player.getX(), CLIENT.player.getEyeY(), CLIENT.player.getZ()).subtract(Vec3.atCenterOf(blockPos)); // pre 1.18
+        Direction dir = camera.getDirection();
+        Vec3 diff = new Vec3(camera.getX(), camera.getEyeY(), camera.getZ()).subtract(Vec3.atCenterOf(blockPos)); // pre 1.18
         BlockPos diffBlockPos = new BlockPos((int) diff.x, (int) diff.y, (int) diff.z); // post 1.20
 
         Narratable diffX = null;

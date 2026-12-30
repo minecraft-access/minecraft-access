@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Set;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -118,11 +118,11 @@ enum BuiltinBlockPOIGroups {
     }
 
     private static boolean isPlayerInOrOnFluid() {
-        assert Minecraft.getInstance().player != null;
-        LocalPlayer player = Minecraft.getInstance().player;
-        return player.isInLiquid()
-                || !player.level().getFluidState(player.blockPosition()).isEmpty()
-                || !player.level().getFluidState(player.blockPosition().below()).isEmpty();
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return false;
+        return camera.isInLiquid()
+                || !camera.level().getFluidState(camera.blockPosition()).isEmpty()
+                || !camera.level().getFluidState(camera.blockPosition().below()).isEmpty();
     }
 
     private static final class Functional {

@@ -12,7 +12,6 @@ import java.util.stream.Collectors;
 import com.demonwav.mcdev.annotations.Translatable;
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -88,16 +87,11 @@ class POIGroup<T> {
     }
 
     private double distanceBetweenPlayerAnd(T item) {
-        LocalPlayer player = Minecraft.getInstance().player;
+        Entity camera = Minecraft.getInstance().getCameraEntity();
+        if (camera == null) return Double.MAX_VALUE;
         return switch (item) {
-            case Entity entity -> {
-                assert player != null;
-                yield player.distanceTo(entity);
-            }
-            case BlockPos blockPos -> {
-                assert player != null;
-                yield player.getEyePosition().distanceTo(Vec3.atCenterOf(blockPos));
-            }
+            case Entity entity -> camera.distanceTo(entity);
+            case BlockPos blockPos -> camera.getEyePosition().distanceTo(Vec3.atCenterOf(blockPos));
             default -> Double.MAX_VALUE;
         };
     }
