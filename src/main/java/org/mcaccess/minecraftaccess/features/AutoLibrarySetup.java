@@ -1,22 +1,40 @@
 package org.mcaccess.minecraftaccess.features;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.util.Util;
-import org.apache.commons.io.FileUtils;
 
 import org.mcaccess.minecraftaccess.utils.UnzipUtility;
 
 @Slf4j
 public class AutoLibrarySetup {
+    private static final int HASH_BUFFER_SIZE = 8192;
+
+    private static final URI TOLK_ZIP_URI = URI.create(
+            "https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip"
+    );
+    private static final String TOLK_ZIP_SHA256 = "76879fe7fefdb553ae30891284903e4b569bba190e23dbf51e54b5876c254c19";
+
+    private static final URI LIBSPEECHDWRAPPER_URI = URI.create(
+            "https://github.com/khanshoaib3/libspeechdwrapper/releases/download/v1.0.0/libspeechdwrapper.so"
+    );
+    private static final String LIBSPEECHDWRAPPER_SHA256 = "b16c532c65347afaa2db71d903e65b81eb4ea3435110af4587c4204abc130591";
+
     public AutoLibrarySetup() {
     }
 
@@ -61,34 +79,105 @@ public class AutoLibrarySetup {
         switch (Util.getPlatform()) {
             case WINDOWS -> {
                 log.info("Downloading latest tolk build...");
-                File tolkLatestBuildZip = new File(Paths.get("tolk-latest-build.zip").toAbsolutePath().toString());
-                FileUtils.copyURLToFile(URI.create("https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip").toURL(), tolkLatestBuildZip);
+                Path tolkLatestBuildZip = Files.createTempFile("tolk", ".zip");
+                Path tempDirectoryPath = null;
+                try {
+                    downloadFile(TOLK_ZIP_URI, tolkLatestBuildZip);
+                    verifySha256(tolkLatestBuildZip, TOLK_ZIP_SHA256);
 
-                UnzipUtility unzipUtility = new UnzipUtility();
-                File tempDirectoryPath = Paths.get("temp-tolk-latest").toAbsolutePath().toFile();
-                unzipUtility.unzip(tolkLatestBuildZip.getAbsolutePath(), tempDirectoryPath.getAbsolutePath());
+                    tempDirectoryPath = Files.createTempDirectory("temp-tolk-latest");
+                    UnzipUtility unzipUtility = new UnzipUtility();
+                    unzipUtility.unzip(tolkLatestBuildZip, tempDirectoryPath);
 
-                log.info("Moving files...");
-                String sourceDir = isX86() ? "x86" : "x64";
-                FileUtils.copyDirectory(Paths.get(tempDirectoryPath.getAbsolutePath(), sourceDir).toFile(),
-                        tempDirectoryPath.getParentFile());
+                    log.info("Moving files...");
+                    String sourceDir = isX86() ? "x86" : "x64";
+                    copyDirectory(tempDirectoryPath.resolve(sourceDir), Paths.get("").toAbsolutePath());
 
-                log.info("Deleting temp files...");
-                FileUtils.delete(tolkLatestBuildZip);
-                FileUtils.deleteDirectory(tempDirectoryPath);
-                log.info("tolk library downloaded and installed.");
+                    log.info("tolk library downloaded and installed.");
+                } finally {
+                    log.info("Deleting temp files...");
+                    Files.deleteIfExists(tolkLatestBuildZip);
+                    if (tempDirectoryPath != null) {
+                        deleteDirectory(tempDirectoryPath);
+                    }
+                }
             }
             case LINUX -> {
                 log.info("Downloading libspeechdwrapper.so ...");
-                FileUtils.copyURLToFile(
-                        URI.create("https://github.com/khanshoaib3/libspeechdwrapper/releases/download/v1.0.0/libspeechdwrapper.so").toURL(),
-                        new File(Paths.get("libspeechdwrapper.so").toAbsolutePath().toString())
-                );
-                log.info("libspeechdwrapper.so downloaded and installed.");
+                Path tempLibraryPath = Files.createTempFile("libspeechdwrapper", ".so");
+                Path targetLibraryPath = Paths.get("libspeechdwrapper.so").toAbsolutePath();
+                try {
+                    downloadFile(LIBSPEECHDWRAPPER_URI, tempLibraryPath);
+                    verifySha256(tempLibraryPath, LIBSPEECHDWRAPPER_SHA256);
+                    Files.move(tempLibraryPath, targetLibraryPath, StandardCopyOption.REPLACE_EXISTING);
+                    log.info("libspeechdwrapper.so downloaded and installed.");
+                } finally {
+                    Files.deleteIfExists(tempLibraryPath);
+                }
             }
             default -> {
             }
         }
+    }
+
+    private static void downloadFile(URI uri, Path destination) throws IOException {
+        try (InputStream inputStream = uri.toURL().openStream()) {
+            Files.copy(inputStream, destination, StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    private static void copyDirectory(Path source, Path target) throws IOException {
+        try (Stream<Path> paths = Files.walk(source)) {
+            for (Path path : paths.toList()) {
+                Path destination = target.resolve(source.relativize(path));
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(destination);
+                } else {
+                    Files.copy(path, destination, StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
+        }
+    }
+
+    private static void deleteDirectory(Path directory) throws IOException {
+        if (!Files.exists(directory)) {
+            return;
+        }
+        List<Path> pathsToDelete;
+        try (Stream<Path> paths = Files.walk(directory)) {
+            pathsToDelete = paths.sorted(Comparator.reverseOrder()).toList();
+        }
+        for (Path path : pathsToDelete) {
+            Files.deleteIfExists(path);
+        }
+    }
+
+    private static void verifySha256(Path file, String expectedSha256) throws IOException {
+        String actualSha256 = computeSha256(file);
+        if (!expectedSha256.equalsIgnoreCase(actualSha256)) {
+            throw new IOException(String.format("SHA-256 checksum mismatch for %s: expected %s, got %s",
+                    file.getFileName(), expectedSha256, actualSha256));
+        }
+    }
+
+    private static String computeSha256(Path file) throws IOException {
+        MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance("SHA-256");
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 algorithm not available", e);
+        }
+
+        try (InputStream inputStream = Files.newInputStream(file)) {
+            byte[] buffer = new byte[HASH_BUFFER_SIZE];
+            int bytesRead = inputStream.read(buffer);
+            while (bytesRead != -1) {
+                digest.update(buffer, 0, bytesRead);
+                bytesRead = inputStream.read(buffer);
+            }
+        }
+
+        return HexFormat.of().formatHex(digest.digest());
     }
 
     private boolean checkInstalled() {
@@ -120,9 +209,7 @@ public class AutoLibrarySetup {
                     requiredFiles.add("SAAPI64.dll");
                 }
             }
-            case LINUX -> {
-                requiredFiles.add("libspeechdwrapper.so");
-            }
+            case LINUX -> requiredFiles.add("libspeechdwrapper.so");
             default -> {
             }
         }

@@ -51,7 +51,10 @@ public class CameraControls implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_H, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.CAMERA_CONTROLS)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(I18n.get("minecraft_access.other.facing_direction", PlayerPositionUtils.getVerticalFacingDirectionInWords()), true);
+                    String direction = PlayerPositionUtils.getVerticalFacingDirectionInWords();
+                    if (direction != null) {
+                        MainClass.narrate(I18n.get("minecraft_access.other.facing_direction", direction), true);
+                    }
                     return true;
                 })
                 .build();
