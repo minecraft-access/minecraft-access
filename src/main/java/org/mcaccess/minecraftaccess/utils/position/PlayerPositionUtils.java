@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.entity.Entity;
 
-import org.mcaccess.minecraftaccess.utils.NarrationUtils;
+import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 import org.mcaccess.minecraftaccess.utils.i18n.Untranslated;
 
@@ -74,7 +74,7 @@ public final class PlayerPositionUtils {
                 .put("z");
     }
 
-    public static Translation getVerticalFacingDirectionInWords() {
+    public static Narratable getVerticalFacingDirectionInWords() {
         int angle = Math.round(getCameraEntity().getRotationVector().x);
         if (Math.abs(angle) >= 88) {
             return new Translation("minecraft_access.direction").variant(angle > 0 ? "down" : "up");

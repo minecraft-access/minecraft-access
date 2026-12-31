@@ -375,12 +375,12 @@ class ObjectTracker implements BalmClientModule {
                 .toList();
 
         if (blocks.isEmpty()) {
-            new Translation("minecraft_access.point_of_interest.not_found.block").narrate(true);
+            new Translation("minecraft_access.point_of_interest.not_found").variant("block").narrate(true);
             return;
         }
 
         currentObject = blocks.getFirst();
-        new Translation("minecraft_access.point_of_interest.targeting_nearest.block").narrate(true);
+        new Translation("minecraft_access.point_of_interest.targeting_nearest").variant("block").narrate(true);
         narrateCurrentObject(false);
     }
 
@@ -394,12 +394,12 @@ class ObjectTracker implements BalmClientModule {
                 .toList();
 
         if (entities.isEmpty()) {
-            new Translation("minecraft_access.point_of_interest.not_found.entity").narrate(true);
+            new Translation("minecraft_access.point_of_interest.not_found").variant("entity").narrate(true);
             return;
         }
 
         currentObject = entities.getFirst();
-        new Translation("minecraft_access.point_of_interest.targeting_nearest.entity").narrate(true);
+        new Translation("minecraft_access.point_of_interest.targeting_nearest").variant("entity").narrate(true);
         narrateCurrentObject(false);
     }
 

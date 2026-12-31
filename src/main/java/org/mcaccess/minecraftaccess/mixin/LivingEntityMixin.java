@@ -46,7 +46,7 @@ abstract class LivingEntityMixin {
     private void narrateEffectRemoval(Holder<MobEffect> effect, CallbackInfoReturnable<MobEffectInstance> cir) {
         if (Objects.equals(Minecraft.getInstance().player, this)) {
             new Translation("minecraft_access.effect_narration")
-                    .variant("lsot")
+                    .variant("lost")
                     .variable("effect").put(new Translation.Vanilla(effect.value().getDescriptionId()))
                     .narrate(false);
         }

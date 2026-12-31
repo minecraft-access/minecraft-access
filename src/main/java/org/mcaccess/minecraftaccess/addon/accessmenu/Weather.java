@@ -31,7 +31,7 @@ public class Weather implements AccessMenuFunction {
         Translation.Delimited narration = new Translation.Delimited()
                 .put(new Translation("minecraft_access.weather")
                     .variant(switch (currentPrecipitation) {
-                        case Biome.Precipitation ignored when !level.isRaining() -> "clear";
+                        case Biome.Precipitation _ when !level.isRaining() -> "clear";
                         case NONE -> "clear";
                         case RAIN -> level.isThundering() ? "thunder" : "rain";
                         case SNOW -> "snow";

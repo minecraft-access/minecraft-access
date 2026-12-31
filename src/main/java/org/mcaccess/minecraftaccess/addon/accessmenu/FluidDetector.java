@@ -57,9 +57,9 @@ public class FluidDetector implements AccessMenuFunction {
                         SoundSource.BLOCKS, config.volume, 1.0f);
 
                 new Translation.Delimited()
-                    .put(blockState.getBlock().getName())
-                    .put(NarrationUtils.narrateRelativePositionOfPlayerAnd(pos))
-                    .narrate(true);
+                        .put(blockState.getBlock().getName())
+                        .put(NarrationUtils.narrateRelativePositionOfPlayerAnd(pos))
+                        .narrate(true);
                 return;
             }
             if (!blockState.isAir() && !fluidState.is(fluid)) {

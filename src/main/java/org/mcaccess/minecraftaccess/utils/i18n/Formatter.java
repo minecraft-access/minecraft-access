@@ -1,5 +1,6 @@
 package org.mcaccess.minecraftaccess.utils.i18n;
 
+import java.text.DecimalFormat;
 import java.util.function.Supplier;
 
 import net.minecraft.core.Holder;
@@ -9,8 +10,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 
 public abstract class Formatter<T> {
     abstract T apply(@Nullable Supplier<@NotNull String> value);
@@ -23,28 +22,18 @@ public abstract class Formatter<T> {
         return put(String.valueOf(value));
     }
 
-    public final T put(byte value) {
-        return put(NarrationUtils.narrateNumber(value));
-    }
-
-    public final T put(short value) {
-        return put(NarrationUtils.narrateNumber(value));
-    }
-
-    public final T put(int value) {
-        return put(NarrationUtils.narrateNumber(value));
-    }
-
     public final T put(long value) {
-        return put(NarrationUtils.narrateNumber(value));
-    }
-
-    public final T put(float value) {
-        return put(NarrationUtils.narrateNumber(value));
+        return value >= 0
+                ? put(String.valueOf(value))
+                : put(new Translation("minecraft_access.other.negative").variable("number").put(String.valueOf(-value)));
     }
 
     public final T put(double value) {
-        return put(NarrationUtils.narrateNumber(value));
+        DecimalFormat df = new DecimalFormat();
+        double rounded = Math.round(value * 10.0) / 10.0;
+        return rounded >= 0
+                ? put(df.format(rounded))
+                : put(new Translation("minecraft_access.other.negative").variable("number").put(df.format(-rounded)));
     }
 
     public final T put(@NotNull Component value) {
@@ -52,7 +41,12 @@ public abstract class Formatter<T> {
     }
 
     public final T put(@NotNull FormattedCharSequence value) {
-        return put(NarrationUtils.formattedCharSequenceToString(value));
+        StringBuilder builder = new StringBuilder();
+        value.accept((_, _, codePoint) -> {
+            builder.appendCodePoint(codePoint);
+            return true;
+        });
+        return put(builder.toString());
     }
 
     public final T put(@NotNull Narratable value) {

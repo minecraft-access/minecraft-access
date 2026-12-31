@@ -68,10 +68,6 @@ public enum Orientation {
         return of(direction.getSerializedName().toUpperCase());
     }
 
-    public static String getOppositeDirectionKey(String originalDirectionKey) {
-        return of(originalDirectionKey).getOpposite().toString();
-    }
-
     public static Orientation ofHorizontal(int angle) {
         int normalised = angle % 360;
         if (normalised < 0) {

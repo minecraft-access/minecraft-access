@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
+import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public class TimeIndicator implements BalmClientModule {
@@ -35,9 +36,7 @@ public class TimeIndicator implements BalmClientModule {
         if (camera == null) return;
         if (!level.canSeeSky(BlockPos.containing(camera.getEyePosition()))) return;
 
-        new Translation("minecraft_access.time")
-                .variant(time.toString())
-                .narrate(false);
+        time.name.narrate(false);
     }
 
     public static double getCurrentTime() {
@@ -55,10 +54,10 @@ public class TimeIndicator implements BalmClientModule {
         AFTERNOON("afternoon"),
         NIGHT("night");
 
-        private final String keySuffix;
+        private final Narratable name;
 
-        Times(String keySuffix) {
-            this.keySuffix = keySuffix;
+        Times(String variant) {
+            name = new Translation("minecraft_access.time").variant(variant).unmodifiableView();
         }
 
         private static Times of(double time) {
@@ -69,11 +68,6 @@ public class TimeIndicator implements BalmClientModule {
             } else {
                 return DAY;
             }
-        }
-
-        @Override
-        public String toString() {
-            return keySuffix;
         }
     }
 }

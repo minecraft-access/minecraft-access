@@ -1,7 +1,6 @@
 package org.mcaccess.minecraftaccess.features;
 
 import java.util.Arrays;
-import java.util.stream.Collectors;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
@@ -73,10 +72,10 @@ public class InventoryControls implements BalmClientModule {
                 yield false;
             }
             case EnchantmentMenu enchantment -> {
-                String costs = Arrays.stream(enchantment.costs)
+                Translation.Delimited costs = new Translation.Delimited();
+                Arrays.stream(enchantment.costs)
                         .filter(cost -> cost > 0)
-                        .mapToObj(String::valueOf)
-                        .collect(Collectors.joining(", "));
+                        .forEach(costs::put);
                 if (!costs.isEmpty()) {
                     new Translation.Vanilla("container.enchant.level.requirement").put(costs).narrate(true);
                     yield true;

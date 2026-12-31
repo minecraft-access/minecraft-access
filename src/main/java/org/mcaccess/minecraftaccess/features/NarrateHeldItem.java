@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
-import net.blay09.mods.balm.client.platform.util.SessionLocal;
 import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.KeyModifier;
 import net.blay09.mods.kuma.api.KeyModifiers;
@@ -96,7 +95,7 @@ public class NarrateHeldItem implements BalmClientModule {
 
     public static Narratable getItemName(ItemStack itemStack, boolean addCount) {
         if (itemStack.isEmpty()) {
-            return new Translation("minecraft_access.inventory_controls.empty_slot").variable("item").put("");
+            return new Translation("minecraft_access.inventory_controls.empty_slot");
         }
 
         Translation.Delimited itemName = new Translation.Delimited();
@@ -136,12 +135,9 @@ public class NarrateHeldItem implements BalmClientModule {
         assert player != null;
         if (player.isSpectator()) return;
 
-        Translation.Vanilla hand = new Translation.Vanilla(hasAltDown ? "minecraft_access.other.offhand" : "options.mainHand");
-        Narratable heldItemName = getItemName(hasAltDown ? player.getOffhandItem() : player.getMainHandItem(), true);
-
         new Translation.Delimited(Untranslated.FORMATTER.put(": "))
-                .put(hand)
-                .put(heldItemName)
+                .put(new Translation.Vanilla(hasAltDown ? "narration.slot.name.offhand" : "options.mainHand"))
+                .put(getItemName(hasAltDown ? player.getOffhandItem() : player.getMainHandItem(), true))
                 .narrate(false);
     }
 }

@@ -19,7 +19,7 @@ public final class ConfigControls {
                         RegistryOptions options = binding.options(RegistryOptions.class)
                                 .orElseThrow(() -> new IllegalStateException("Missing RegistryOptions for property " + binding.property().name()));
                         Component label = context.label(binding.property());
-                        Component message = Component.translatable(binding.get().toLanguageKey(options.i18n()));
+                        Component message = new Translation(options.i18n(), binding.get()).toComponent();
                         return Button.builder(message, _ -> Minecraft.getInstance().gui.setScreen(
                                         new RegistrySingleSelect(Minecraft.getInstance().gui.screen(), label, binding, options)
                                 ))

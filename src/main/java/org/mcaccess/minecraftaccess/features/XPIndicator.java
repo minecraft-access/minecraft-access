@@ -36,6 +36,7 @@ public class XPIndicator implements BalmClientModule {
         }
         new Translation("minecraft_access.xp_indicator")
                 .variant(value > previous ? "increased" : "decreased")
-                .variable("level").put(value);
+                .variable("level").put(value)
+                .narrate(true);
     }
 }

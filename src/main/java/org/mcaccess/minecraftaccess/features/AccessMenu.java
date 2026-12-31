@@ -27,6 +27,7 @@ import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
 import org.mcaccess.minecraftaccess.api.AddonRegistry;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public class AccessMenu implements BalmClientModule {
     private static ManagedKeyMapping keyAccessMenu;
@@ -116,7 +117,7 @@ public class AccessMenu implements BalmClientModule {
 
     private static final class GUI extends Screen {
         private GUI() {
-            super(Component.translatable("minecraft_access.gui.screen.access_menu"));
+            super(new Translation("minecraft_access.gui.screen.access_menu").toComponent());
         }
 
         @Override
@@ -129,7 +130,7 @@ public class AccessMenu implements BalmClientModule {
 
             for (Identifier identifier : ClientConfig.getInstance().accessMenu.functions) {
                 AccessMenuFunction function = MainClass.registry(AccessMenuFunction.class).get(identifier);
-                MutableComponent label = Component.translatable(identifier.toLanguageKey("access_menu_function"));
+                MutableComponent label = new Translation("access_menu_function", identifier).toComponent().copy();
                 getShortcuts().forEach((key, value) -> {
                     if (value == function) {
                         label.append(Component.literal(String.format(" [%d]",

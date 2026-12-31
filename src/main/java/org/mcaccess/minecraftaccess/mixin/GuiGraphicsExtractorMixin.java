@@ -23,7 +23,7 @@ import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 @Mixin(GuiGraphicsExtractor.class)
 abstract class GuiGraphicsExtractorMixin {
     @Unique
-    private static ChangeDetector<String> previous;
+    private static ChangeDetector<String> previous = new ChangeDetector<>("");
 
     @Inject(method = "setTooltipForNextFrameInternal", at = @At("HEAD"))
     private void narrateTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style,

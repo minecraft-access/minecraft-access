@@ -194,7 +194,7 @@ final class RegistryReorderable extends Screen {
 
             @Override
             public @NotNull Component getNarration() {
-                return Component.translatable(value.toLanguageKey(registryI18n));
+                return new Translation(registryI18n, value).toComponent();
             }
 
             @Override
