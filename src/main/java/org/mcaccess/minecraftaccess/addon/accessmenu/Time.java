@@ -25,8 +25,8 @@ public class Time implements AccessMenuFunction {
 
         new Translation("minecraft_access.access_menu.time_of_day")
                 .variant(hours >= 12 ? "pm" : "am", ClientConfig.getInstance().general.use12HourTimeFormat)
-                .variable("hours").put(ClientConfig.getInstance().general.use12HourTimeFormat ? (hours + 11) % 12 + 1 : hours)
-                .variable("minutes").put(minutes)
+                .variable("hours").put(String.format("%02d", ClientConfig.getInstance().general.use12HourTimeFormat ? (hours + 11) % 12 + 1 : hours))
+                .variable("minutes").put(String.format("%02d", minutes))
                 .narrate(true);
     }
 }
