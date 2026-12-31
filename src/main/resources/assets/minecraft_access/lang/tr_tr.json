@@ -95,7 +95,7 @@
     "minecraft_access.config.invalid_format_string": "Geçersiz karakter formatı",
     "minecraft_access.credits_screen.started_tip": "Kredi ekranı: Hızlandırmak için boşluk tuşuna basılı tutun. İlave kontrol tuşlarıyla hızı daha da artırabilirsiniz. Çıkmak için Esc tuşuna basın.",
     "minecraft_access.crop.mature": "%s hasat edilebilir",
-    "minecraft_access.crop.percent": "%s %d büyüdü",
+    "minecraft_access.crop.percent": "%2$s, %1$d%% büyüdü",
     "minecraft_access.crop.water_logged": "Su dolu %s",
     "minecraft_access.crop.wet_farmland": "%s ıslak",
     "minecraft_access.direction.degrees": "%d derece",
