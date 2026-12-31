@@ -63,7 +63,7 @@ public class PlayerStatus implements BalmClientModule {
                     assert Minecraft.getInstance().player != null;
                     Collection<MobEffectInstance> effects = Minecraft.getInstance().player.getActiveEffects();
                     if (effects.isEmpty()) {
-                        new Translation("minecraft_access.player_status.no_effects").narrate(true);
+                        new Translation("minecraft_access.effect.none").narrate(true);
                         return true;
                     }
                     Translation.Delimited narration = new Translation.Delimited();

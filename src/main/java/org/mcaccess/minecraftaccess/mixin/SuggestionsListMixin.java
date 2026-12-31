@@ -50,7 +50,7 @@ abstract class SuggestionsListMixin {
             item.put(message.getString());
         }
 
-        cir.setReturnValue(new Translation("minecraft_access.other.selected")
+        cir.setReturnValue(new Translation("minecraft_access.selection.item")
                 .variable("item").put(item)
                 .toComponent());
         cir.cancel();

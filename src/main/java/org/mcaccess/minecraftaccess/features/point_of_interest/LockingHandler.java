@@ -92,7 +92,7 @@ public class LockingHandler implements BalmClientModule {
                     if (Objects.equals(client.getCameraEntity(), client.player)) {
                         relock();
                     } else {
-                        new Translation("minecraft_access.other.camera_locked").narrate(true);
+                        new Translation("minecraft_access.camera.locked").narrate(true);
                     }
                     return true;
                 })

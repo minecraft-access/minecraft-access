@@ -532,7 +532,7 @@ public class MinecraftAccess implements WorldNarrator {
             fluidName = new Translation("minecraft_access.block.fluid.flowing").variable("fluid").put(translatedName);
         }
         int level = fluidState.getAmount();
-        Translation.Delimited narration = new Translation.Delimited(' ').put(fluidName);
+        Translation.Delimited narration = new Translation.Delimited().put(fluidName);
         if (level < 8) {
             narration.put(new Translation("minecraft_access.block.fluid.level").variable("level").put(level));
         }

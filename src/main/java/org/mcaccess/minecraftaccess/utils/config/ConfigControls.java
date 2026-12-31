@@ -35,8 +35,8 @@ public final class ConfigControls {
                         RegistryOptions options = binding.options(RegistryOptions.class)
                                 .orElseThrow(() -> new IllegalStateException("Missing RegistryOptions for property " + binding.property().name()));
                         Component label = context.label(binding.property());
-                        Component message = new Translation("minecraft_access.other.selected")
-                                .variable("item").put(binding.get().size())
+                        Component message = new Translation("minecraft_access.selection.count")
+                                .variable("count").put(binding.get().size())
                                 .toComponent();
                         return Button.builder(message, _ -> Minecraft.getInstance().gui.setScreen(
                                         new RegistryReorderable(Minecraft.getInstance().gui.screen(), label, binding, options)

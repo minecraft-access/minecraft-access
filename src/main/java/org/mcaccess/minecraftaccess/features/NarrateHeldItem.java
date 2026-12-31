@@ -85,7 +85,7 @@ public class NarrateHeldItem implements BalmClientModule {
         boolean slotChanged = previousSelectedSlot.update(selectedSlot);
 
         if (nameChanged || slotChanged) {
-            new Translation("minecraft_access.other.selected")
+            new Translation("minecraft_access.selection.item")
                     .variable("item").put(getItemName(currentItemStack, true))
                     .narrate(true);
         } else if (countChanged && ClientConfig.getInstance().features.narrateHeldItemsCountWhenChanged) {

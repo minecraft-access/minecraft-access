@@ -35,8 +35,8 @@ import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 class ObjectTracker implements BalmClientModule {
-    private static final Translation.Unmodifiable START_OF_LIST = new Translation("minecraft_access.other.start_of_list").unmodifiableView();
-    public static final Translation.Unmodifiable END_OF_LIST = new Translation("minecraft_access.other.end_of_list").unmodifiableView();
+    private static final Translation.Unmodifiable START_OF_LIST = new Translation("minecraft_access.list").variant("start").unmodifiableView();
+    public static final Translation.Unmodifiable END_OF_LIST = new Translation("minecraft_access.list").variant("end").unmodifiableView();
 
     @Getter
     private Object currentObject = null;

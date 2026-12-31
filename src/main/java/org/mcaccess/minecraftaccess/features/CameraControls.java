@@ -42,7 +42,7 @@ public class CameraControls implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_H))
                 .overrideCategory(KeyMappingCategories.CAMERA_CONTROLS)
                 .handleWorldInput(_ -> {
-                    new Translation("minecraft_access.other.facing_direction")
+                    new Translation("minecraft_access.direction.facing")
                             .variable("direction").put(PlayerPositionUtils.getHorizontalFacingDirectionInWords())
                             .narrate(true);
                     return true;
@@ -53,7 +53,7 @@ public class CameraControls implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_H, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.CAMERA_CONTROLS)
                 .handleWorldInput(_ -> {
-                    new Translation("minecraft_access.other.facing_direction")
+                    new Translation("minecraft_access.direction.facing")
                             .variable("direction").put(PlayerPositionUtils.getVerticalFacingDirectionInWords())
                             .narrate(true);
                     return true;
@@ -301,7 +301,7 @@ public class CameraControls implements BalmClientModule {
                 && Objects.equals(Minecraft.getInstance().getCameraEntity(), Minecraft.getInstance().player)) {
             return false;
         }
-        new Translation("minecraft_access.other.camera_locked").narrate(true);
+        new Translation("minecraft_access.camera.locked").narrate(true);
         return true;
     }
 }

@@ -50,7 +50,7 @@ abstract class ClientPacketListenerMixin implements TickablePacketListener, Clie
                 if (entity instanceof ItemEntity itemEntity) {
                     // Have observed this narrate will interrupt adventure achievement, level up notification or so,
                     // it should be at low priority.
-                    new Translation("minecraft_access.other.picked_up_item")
+                    new Translation("minecraft_access.item.picked_up")
                             .variable("item").put(new Translation.Vanilla(itemEntity.getItem().getItem().getDescriptionId()))
                             .narrate(false);
                 }

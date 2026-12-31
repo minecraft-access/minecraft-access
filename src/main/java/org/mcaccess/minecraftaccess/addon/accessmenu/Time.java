@@ -23,7 +23,7 @@ public class Time implements AccessMenuFunction {
         int hours = (int) daytime;
         int minutes = (int) ((daytime % 1.0) * 60);
 
-        new Translation("minecraft_access.access_menu.time_of_day")
+        new Translation("minecraft_access.time.clock")
                 .variant(hours >= 12 ? "pm" : "am", ClientConfig.getInstance().general.use12HourTimeFormat)
                 .variable("hours").put(String.format("%02d", ClientConfig.getInstance().general.use12HourTimeFormat ? (hours + 11) % 12 + 1 : hours))
                 .variable("minutes").put(String.format("%02d", minutes))

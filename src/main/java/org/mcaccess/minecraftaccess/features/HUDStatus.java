@@ -78,7 +78,7 @@ public class HUDStatus implements BalmClientModule {
         );
 
         if (bosses.isEmpty()) {
-            new Translation("minecraft_access.other.no_bossbars").narrate(true);
+            new Translation("minecraft_access.bossbar.none").narrate(true);
             return;
         }
 
@@ -89,7 +89,7 @@ public class HUDStatus implements BalmClientModule {
         }
 
         LerpingBossEvent currentBoss = bosses.get(bossIndex.value);
-        new Translation("minecraft_access.other.bossbar_status")
+        new Translation("minecraft_access.bossbar.status")
                 .variable("name").put(currentBoss.getName())
                 .variable("health").put(Math.round(currentBoss.getProgress() * 100))
                 .narrate(true);

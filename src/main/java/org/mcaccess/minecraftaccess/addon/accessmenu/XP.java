@@ -22,7 +22,7 @@ public class XP implements AccessMenuFunction {
             return;
         }
 
-        new Translation("minecraft_access.access_menu.xp")
+        new Translation("minecraft_access.xp.current")
             .variable("level").put(Minecraft.getInstance().player.experienceLevel)
             .variable("progress").put(Minecraft.getInstance().player.experienceProgress * 100)
             .narrate(true);

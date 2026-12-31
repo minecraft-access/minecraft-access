@@ -13,7 +13,7 @@ public class LightLevel implements AccessMenuFunction {
         if (camera == null) return;
         if (Minecraft.getInstance().level == null) return;
 
-        new Translation("minecraft_access.access_menu.light_level")
+        new Translation("minecraft_access.block.light_level")
                 .variable("level").put(Minecraft.getInstance().level.getMaxLocalRawBrightness(camera.blockPosition()))
                 .narrate(true);
     }

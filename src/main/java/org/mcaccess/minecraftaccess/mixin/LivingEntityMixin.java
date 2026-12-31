@@ -24,7 +24,7 @@ abstract class LivingEntityMixin {
     private void narrateEffectApplication(MobEffectInstance effect, boolean doRefreshAttributes, Entity source, CallbackInfo ci) {
         if (Objects.equals(Minecraft.getInstance().player, this)) {
             if (Minecraft.getInstance().player.hasEffect(effect.getEffect())) return;
-            new Translation("minecraft_access.effect_narration")
+            new Translation("minecraft_access.effect")
                     .variant("gained")
                     .variable("effect").put(NarrationUtils.narrateEffect(effect))
                     .narrate(false);
@@ -35,7 +35,7 @@ abstract class LivingEntityMixin {
     private void narrateEffectApplication2(MobEffectInstance effect, Entity source, CallbackInfo ci) {
         if (Objects.equals(Minecraft.getInstance().player, this)) {
             if (Minecraft.getInstance().player.hasEffect(effect.getEffect())) return;
-            new Translation("minecraft_access.effect_narration")
+            new Translation("minecraft_access.effect")
                     .variant("gained")
                     .variable("effect").put(NarrationUtils.narrateEffect(effect))
                     .narrate(false);
@@ -45,7 +45,7 @@ abstract class LivingEntityMixin {
     @Inject(method = "removeEffectNoUpdate", at = @At("HEAD"))
     private void narrateEffectRemoval(Holder<MobEffect> effect, CallbackInfoReturnable<MobEffectInstance> cir) {
         if (Objects.equals(Minecraft.getInstance().player, this)) {
-            new Translation("minecraft_access.effect_narration")
+            new Translation("minecraft_access.effect")
                     .variant("lost")
                     .variable("effect").put(new Translation.Vanilla(effect.value().getDescriptionId()))
                     .narrate(false);

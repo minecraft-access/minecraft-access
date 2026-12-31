@@ -34,7 +34,7 @@ public class XPIndicator implements BalmClientModule {
         if (!ClientConfig.getInstance().features.xpIndicatorEnabled || !Minecraft.getInstance().gameMode.hasExperience()) {
             return;
         }
-        new Translation("minecraft_access.xp_indicator")
+        new Translation("minecraft_access.xp.changed")
                 .variant(value > previous ? "increased" : "decreased")
                 .variable("level").put(value)
                 .narrate(true);

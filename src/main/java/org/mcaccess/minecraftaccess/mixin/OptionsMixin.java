@@ -34,7 +34,7 @@ abstract class OptionsMixin {
 
     @Inject(at = @At("HEAD"), method = "setCameraType")
     private void narratePerspectiveWhenSet(CameraType cameraType, CallbackInfo ci) {
-        new Translation("minecraft_access.set_perspective")
+        new Translation("minecraft_access.perspective.changed")
                 .variable("perspective").put(new Translation("minecraft_access.perspective").variant(cameraType.toString().toLowerCase()))
                 .narrate(true);
     }

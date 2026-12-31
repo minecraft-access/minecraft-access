@@ -73,7 +73,7 @@ public class FluidDetector implements AccessMenuFunction {
             queue.add(pos.west());
         }
         log.debug("Unable to find closest fluid source");
-        new Translation("minecraft_access.other.not_found")
+        new Translation("minecraft_access.search.not_found")
                 .narrate(true);
     }
 }

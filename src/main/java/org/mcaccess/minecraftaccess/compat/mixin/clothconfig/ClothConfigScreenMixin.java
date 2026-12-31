@@ -102,7 +102,7 @@ abstract class ClothConfigScreenMixin extends AbstractTabbedConfigScreen {
     private void switchCategory(boolean forward) {
         int nextIndex = selectedCategoryIndex + (forward ? 1 : -1);
         if (nextIndex < 0 || nextIndex >= tabButtons.size()) {
-            new Translation("minecraft_access.other.reached_the_border").narrate(true);
+            new Translation("minecraft_access.gui.no_more_tabs").narrate(true);
             return;
         }
 
