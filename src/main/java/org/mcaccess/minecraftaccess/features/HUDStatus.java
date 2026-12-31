@@ -84,7 +84,7 @@ public class HUDStatus implements BalmClientModule {
         }
 
         if (isShiftDown) {
-            bossIndex.value = (bossIndex.value - 1) % bosses.size();
+            bossIndex.value = Math.floorMod(bossIndex.value - 1, bosses.size());
         } else {
             bossIndex.value = (bossIndex.value + 1) % bosses.size();
         }
