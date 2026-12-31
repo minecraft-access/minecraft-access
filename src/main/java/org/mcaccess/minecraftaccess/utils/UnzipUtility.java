@@ -1,11 +1,9 @@
 package org.mcaccess.minecraftaccess.utils;
 
 import java.io.BufferedOutputStream;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -20,14 +18,13 @@ public class UnzipUtility {
      * Extracts a zip file specified by the zipFilePath to a directory specified by
      * destDirectory. (will be created if it does not exist)
      */
-    public void unzip(String zipFilePath, String destDirectory) throws IOException {
-        Path destDir = Paths.get(destDirectory);
-        Files.createDirectories(destDir);
-        try (ZipInputStream zipIn = new ZipInputStream(new FileInputStream(zipFilePath))) {
+    public void unzip(Path zipFilePath, Path destDirectory) throws IOException {
+        Files.createDirectories(destDirectory);
+        try (ZipInputStream zipIn = new ZipInputStream(Files.newInputStream(zipFilePath))) {
             ZipEntry entry = zipIn.getNextEntry();
             // iterates over entries in the zip file
             while (entry != null) {
-                Path filePath = destDir.resolve(entry.getName());
+                Path filePath = destDirectory.resolve(entry.getName());
                 if (!entry.isDirectory()) {
                     // if the entry is a file, extracts it
                     extractFile(zipIn, filePath);

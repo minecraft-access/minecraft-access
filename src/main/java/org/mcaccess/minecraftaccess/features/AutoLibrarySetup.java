@@ -23,11 +23,17 @@ import org.mcaccess.minecraftaccess.utils.UnzipUtility;
 
 @Slf4j
 public class AutoLibrarySetup {
-    private static final String TOLK_ZIP_URL = "https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip";
-    private static final String TOLK_ZIP_SHA256 = "76879fe7fefdb553ae30891284903e4b569bba190e23dbf51e54b5876c254c19";
-    private static final String LIBSPEECHDWRAPPER_URL = "https://github.com/khanshoaib3/libspeechdwrapper/releases/download/v1.0.0/libspeechdwrapper.so";
-    private static final String LIBSPEECHDWRAPPER_SHA256 = "b16c532c65347afaa2db71d903e65b81eb4ea3435110af4587c4204abc130591";
     private static final int HASH_BUFFER_SIZE = 8192;
+
+    private static final URI TOLK_ZIP_URI = URI.create(
+            "https://github.com/ndarilek/tolk/releases/download/refs%2Fheads%2Fmaster/tolk.zip"
+    );
+    private static final String TOLK_ZIP_SHA256 = "76879fe7fefdb553ae30891284903e4b569bba190e23dbf51e54b5876c254c19";
+
+    private static final URI LIBSPEECHDWRAPPER_URI = URI.create(
+            "https://github.com/khanshoaib3/libspeechdwrapper/releases/download/v1.0.0/libspeechdwrapper.so"
+    );
+    private static final String LIBSPEECHDWRAPPER_SHA256 = "b16c532c65347afaa2db71d903e65b81eb4ea3435110af4587c4204abc130591";
 
     public AutoLibrarySetup() {
     }
@@ -76,12 +82,12 @@ public class AutoLibrarySetup {
                 Path tolkLatestBuildZip = Files.createTempFile("tolk", ".zip");
                 Path tempDirectoryPath = null;
                 try {
-                    downloadFile(TOLK_ZIP_URL, tolkLatestBuildZip);
+                    downloadFile(TOLK_ZIP_URI, tolkLatestBuildZip);
                     verifySha256(tolkLatestBuildZip, TOLK_ZIP_SHA256);
 
                     tempDirectoryPath = Files.createTempDirectory("temp-tolk-latest");
                     UnzipUtility unzipUtility = new UnzipUtility();
-                    unzipUtility.unzip(tolkLatestBuildZip.toString(), tempDirectoryPath.toString());
+                    unzipUtility.unzip(tolkLatestBuildZip, tempDirectoryPath);
 
                     log.info("Moving files...");
                     String sourceDir = isX86() ? "x86" : "x64";
@@ -101,7 +107,7 @@ public class AutoLibrarySetup {
                 Path tempLibraryPath = Files.createTempFile("libspeechdwrapper", ".so");
                 Path targetLibraryPath = Paths.get("libspeechdwrapper.so").toAbsolutePath();
                 try {
-                    downloadFile(LIBSPEECHDWRAPPER_URL, tempLibraryPath);
+                    downloadFile(LIBSPEECHDWRAPPER_URI, tempLibraryPath);
                     verifySha256(tempLibraryPath, LIBSPEECHDWRAPPER_SHA256);
                     Files.move(tempLibraryPath, targetLibraryPath, StandardCopyOption.REPLACE_EXISTING);
                     log.info("libspeechdwrapper.so downloaded and installed.");
@@ -114,8 +120,8 @@ public class AutoLibrarySetup {
         }
     }
 
-    private static void downloadFile(String url, Path destination) throws IOException {
-        try (InputStream inputStream = URI.create(url).toURL().openStream()) {
+    private static void downloadFile(URI uri, Path destination) throws IOException {
+        try (InputStream inputStream = uri.toURL().openStream()) {
             Files.copy(inputStream, destination, StandardCopyOption.REPLACE_EXISTING);
         }
     }
