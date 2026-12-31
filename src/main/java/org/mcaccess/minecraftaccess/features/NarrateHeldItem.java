@@ -51,7 +51,7 @@ public class NarrateHeldItem implements BalmClientModule {
                 .overrideCategory(KeyMappingCategories.OTHER)
                 .handleScreenInput(event -> {
                     if (!(event.screen() instanceof AbstractContainerScreen)) return false;
-                    new Translation("minecraft_access.inventory_controls.dragging")
+                    new Translation("minecraft_access.held_item.dragging")
                             .variable("item").put(getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true))
                             .narrate(false);
                     return true;
@@ -95,7 +95,7 @@ public class NarrateHeldItem implements BalmClientModule {
 
     public static Narratable getItemName(ItemStack itemStack, boolean addCount) {
         if (itemStack.isEmpty()) {
-            return new Translation("minecraft_access.inventory_controls.empty_slot");
+            return new Translation("minecraft_access.held_item.empty_slot");
         }
 
         Translation.Delimited itemName = new Translation.Delimited();

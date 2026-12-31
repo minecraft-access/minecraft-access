@@ -37,7 +37,7 @@ class POIBlocks implements BalmClientModule {
     private @Nullable Block markedBlock = null;
 
     private final POIGroup<BlockPos> markedGroup = new POIGroup<>(
-            "minecraft_access.point_of_interest.group.markedBlock",
+            "minecraft_access.point_of_interest.group.marked_block",
             new POIGroup.Sound(SoundEvents.ITEM_PICKUP, -5.0f),
             pos -> {
                 assert Minecraft.getInstance().level != null;
@@ -53,7 +53,7 @@ class POIBlocks implements BalmClientModule {
      * for example until we make a proper trees category, this is a decent way to find trees.
      */
     private final POIGroup<BlockPos> otherBlocksGroup = new POIGroup<>(
-            "minecraft_access.point_of_interest.group.otherBlocks",
+            "minecraft_access.point_of_interest.group.other_blocks",
             pos -> {
                 assert Minecraft.getInstance().level != null;
                 BlockState state = Minecraft.getInstance().level.getBlockState(pos);

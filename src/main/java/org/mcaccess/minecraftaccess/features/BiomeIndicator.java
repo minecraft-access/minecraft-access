@@ -60,7 +60,7 @@ public class BiomeIndicator implements BalmClientModule {
             dimension.update(Optional.of(level.dimension()));
             return;
         }
-        new Translation("minecraft_access.biome_indicator.biome_entered")
+        new Translation("minecraft_access.biome.entered")
                 .variant("with_dimension", dimension.update(Optional.of(level.dimension())) || ClientConfig.getInstance().features.alwaysNarrateDimensionInBiomeIndicator)
                 .variable("biome").put("biome", biome.get())
                 .variable("dimension").put("dimension", level.dimension())

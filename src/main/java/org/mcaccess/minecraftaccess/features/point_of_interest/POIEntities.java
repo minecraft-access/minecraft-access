@@ -36,13 +36,13 @@ class POIEntities implements BalmClientModule {
     private @Nullable Entity markedEntity = null;
 
     private final POIGroup<Entity> markedGroup = new POIGroup<>(
-            "minecraft_access.point_of_interest.group.markedEntity",
+            "minecraft_access.point_of_interest.group.marked_entity",
             new POIGroup.Sound(SoundEvents.ITEM_PICKUP, -5.0f),
             e -> markedEntity != null && markedEntity.getClass().isInstance(e)
     );
 
     private final POIGroup<Entity> otherEntitiesGroup = new POIGroup<>(
-            "minecraft_access.point_of_interest.group.otherEntities",
+            "minecraft_access.point_of_interest.group.other_entities",
             _ -> true
     );
 

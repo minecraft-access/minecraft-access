@@ -25,7 +25,7 @@ public abstract class Formatter<T> {
     public final T put(long value) {
         return value >= 0
                 ? put(String.valueOf(value))
-                : put(new Translation("minecraft_access.other.negative").variable("number").put(String.valueOf(-value)));
+                : put(new Translation("minecraft_access.format.negative").variable("number").put(String.valueOf(-value)));
     }
 
     public final T put(double value) {
@@ -33,7 +33,7 @@ public abstract class Formatter<T> {
         double rounded = Math.round(value * 10.0) / 10.0;
         return rounded >= 0
                 ? put(df.format(rounded))
-                : put(new Translation("minecraft_access.other.negative").variable("number").put(df.format(-rounded)));
+                : put(new Translation("minecraft_access.format.negative").variable("number").put(df.format(-rounded)));
     }
 
     public final T put(@NotNull Component value) {

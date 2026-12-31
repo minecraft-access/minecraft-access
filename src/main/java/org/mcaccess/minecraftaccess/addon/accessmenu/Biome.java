@@ -14,8 +14,8 @@ public class Biome implements AccessMenuFunction {
             return;
         }
 
-        new Translation("minecraft_access.other.biome")
-                .variant("dimension", ClientConfig.getInstance().features.alwaysNarrateDimensionInBiomeIndicator)
+        new Translation("minecraft_access.biome.current")
+                .variant("with_dimension", ClientConfig.getInstance().features.alwaysNarrateDimensionInBiomeIndicator)
                 .variable("biome").put("biome", BiomeIndicator.getCurrentBiome())
                 .variable("dimension").put("dimension", Minecraft.getInstance().level.dimension())
                 .narrate(false);

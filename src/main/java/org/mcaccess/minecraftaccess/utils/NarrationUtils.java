@@ -38,7 +38,7 @@ public final class NarrationUtils {
     private static void putDistance(Translation.Delimited narration, Vec3 offset, Direction direction, String positive, String negative) {
         int blocks = (int) offset.dot(direction.getUnitVec3());
         if (blocks == 0) return;
-        narration.put(new Translation("minecraft_access.util.position_difference")
+        narration.put(new Translation("minecraft_access.position.relative")
                 .variant(blocks > 0 ? positive : negative)
                 .variable("blocks").put(Math.abs(blocks)));
     }

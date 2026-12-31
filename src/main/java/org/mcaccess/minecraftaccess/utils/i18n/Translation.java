@@ -158,7 +158,7 @@ public class Translation implements Narratable {
         }
 
         public Delimited() {
-            this("minecraft_access.other.words_connection");
+            this("minecraft_access.format.list_separator");
         }
 
         public boolean isEmpty() {

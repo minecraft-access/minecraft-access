@@ -19,7 +19,7 @@ abstract class TamableAnimalMixin extends Entity {
 
     @Inject(method = "spawnTamingParticles", at = @At("HEAD"))
     private void narrateEmotion(boolean success, CallbackInfo ci) {
-        new Translation("minecraft_access.read_crosshair.tamable_emotion")
+        new Translation("minecraft_access.entity.tamable_emotion")
                 .variant(success ? "positive" : "negative")
                 .variable("name").put(getName())
                 .narrate(true);

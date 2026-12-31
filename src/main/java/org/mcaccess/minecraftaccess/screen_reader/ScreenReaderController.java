@@ -57,6 +57,6 @@ public final class ScreenReaderController {
         if (!closeOpenedScreen) return;
         if (Minecraft.getInstance().player == null) return;
         Minecraft.getInstance().player.clientSideCloseContainer();
-        new Translation("minecraft_access.access_menu.screen_reader_refreshed").narrate(true);
+        new Translation("minecraft_access.screen_reader.refreshed").narrate(true);
     }
 }
