@@ -1,4 +1,8 @@
 {
     "access_menu_function.minecraft_access.biome": "البايوم الحالي",
-    "access_menu_function.minecraft_access.find_lava": "اوجد اقرب مصدر حمم بركانية"
+    "access_menu_function.minecraft_access.find_lava": "اوجد اقرب مصدر حمم بركانية",
+    "access_menu_function.minecraft_access.find_water": "جِد أقرب مصدر للماء",
+    "access_menu_function.minecraft_access.weather": "الطقس",
+    "access_menu_function.minecraft_access.xp": "مستوى نقاط الخبرة",
+    "dimension.minecraft.the_end": "النهاية"
 }
