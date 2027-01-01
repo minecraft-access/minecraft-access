@@ -51,8 +51,10 @@ public class NarrateHeldItem implements BalmClientModule {
                 .overrideCategory(KeyMappingCategories.OTHER)
                 .handleScreenInput(event -> {
                     if (!(event.screen() instanceof AbstractContainerScreen)) return false;
+                    LocalPlayer player = Minecraft.getInstance().player;
+                    if (player == null) return false;
                     new Translation("minecraft_access.held_item.dragging")
-                            .variable("item").put(getItemName(Minecraft.getInstance().player.containerMenu.getCarried(), true))
+                            .variable("item").put(getItemName(player.containerMenu.getCarried(), true))
                             .narrate(false);
                     return true;
                 })
