@@ -185,7 +185,7 @@ See also: [Feature Description]({{% relref "/features#access-menu" %}}),
 | Only Speak Action Bar Updates                    | false         | Only speak changed part of action bar message when the message is partially updated, useful for some mods like Hypixel |
 | Speak Picked Up Items                            | WHEN_FISHING  | Whether to speak any items you pick up (either ALWAYS, WHEN_FISHING, or NEVER)                                         |
 | Report Held Items Count When Changed             | true          | Whether to report the number of held items when it changed                                                             |
-| Play a sound for new chat messages               | true          | Whether to play a sound when sending or recieving a chat message                                                       |
+| Play a sound for new chat messages               | true          | Whether to play a sound when sending or receiving a chat message                                                       |
 
 ## General
 
