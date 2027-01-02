@@ -17,13 +17,11 @@ import net.minecraft.core.Holder;
 import net.minecraft.locale.Language;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 @Slf4j
-@ApiStatus.Internal
 public class Translation implements Narratable {
     private static final @NotNull Pattern PLACEHOLDER_REGEX = Pattern.compile("\\{(?<placeholder>\\w+)}");
 
@@ -77,9 +75,7 @@ public class Translation implements Narratable {
         return new Formatter<>() {
             @Override
             @NotNull Translation apply(@Nullable Supplier<@NotNull String> value) {
-                if (value != null) {
-                    variables.put(variable, value);
-                }
+                variables.put(variable, value != null ? value : String::new);
                 return Translation.this;
             }
         };

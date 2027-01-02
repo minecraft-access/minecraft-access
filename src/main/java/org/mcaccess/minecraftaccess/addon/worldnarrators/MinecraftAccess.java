@@ -528,13 +528,11 @@ public class MinecraftAccess implements WorldNarrator {
     private static Narratable narrateFluidBlock(BlockPos pos) {
         assert Minecraft.getInstance().level != null;
         FluidState fluidState = Minecraft.getInstance().level.getFluidState(pos);
-        Translation.Delimited translatedName = new Translation.Delimited().put("block", fluidState.typeHolder());
-        Narratable fluidName = translatedName;
-        if (!fluidState.isSource() && !translatedName.isEmpty()) {
-            fluidName = new Translation("minecraft_access.block.fluid.flowing").variable("fluid").put(translatedName);
-        }
+        Translation.Delimited narration = new Translation.Delimited();
+        Translation.Vanilla.fromHolder("block", fluidState.typeHolder())
+                .<Narratable>map(name -> fluidState.isSource() ? name : new Translation("minecraft_access.block.fluid.flowing").variable("fluid").put(name))
+                .ifPresent(narration::put);
         int level = fluidState.getAmount();
-        Translation.Delimited narration = new Translation.Delimited().put(fluidName);
         if (level < 8) {
             narration.put(new Translation("minecraft_access.block.fluid.level").variable("level").put(level));
         }
