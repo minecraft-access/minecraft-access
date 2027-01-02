@@ -18,7 +18,6 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -26,6 +25,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import org.mcaccess.minecraftaccess.MainClass;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 final class RegistryReorderable extends Screen {
     private final @Nullable Screen previous;
@@ -108,7 +108,7 @@ final class RegistryReorderable extends Screen {
             } else {
                 MainClass.registry(registry).keySet().stream()
                         .filter(key -> !selection.contains(key))
-                        .sorted(Comparator.comparing(key -> I18n.get(key.toLanguageKey(registryI18n))))
+                        .sorted(Comparator.comparing(key -> new Translation(registryI18n, key).getString()))
                         .map(RegistryEntry::new)
                         .forEachOrdered(this::addEntry);
             }
@@ -161,9 +161,11 @@ final class RegistryReorderable extends Screen {
 
         private final class RegistryEntry extends BaseEntry {
             private final Identifier value;
+            private final Component name;
 
             private RegistryEntry(Identifier value) {
                 this.value = value;
+                name = new Translation(registryI18n, value).toComponent();
             }
 
             private void enable() {
@@ -194,7 +196,7 @@ final class RegistryReorderable extends Screen {
 
             @Override
             public @NotNull Component getNarration() {
-                return Component.translatable(value.toLanguageKey(registryI18n));
+                return name;
             }
 
             @Override

@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
+
 @Mixin(Checkbox.class)
 abstract class CheckboxMixin extends AbstractWidget {
     @Shadow
@@ -26,10 +28,9 @@ abstract class CheckboxMixin extends AbstractWidget {
     @Override
     @Overwrite
     public void updateWidgetNarration(NarrationElementOutput output) {
-        if (selected) {
-            output.add(NarratedElementType.TITLE, Component.translatable("minecraft_access.gui.checkbox_checked", getMessage()));
-        } else {
-            output.add(NarratedElementType.TITLE, Component.translatable("minecraft_access.gui.checkbox_unchecked", getMessage()));
-        }
+        output.add(NarratedElementType.TITLE, new Translation("minecraft_access.gui.checkbox")
+                .variant(selected ? "checked" : "unchecked")
+                .variable("label").put(getMessage())
+                .toComponent());
     }
 }

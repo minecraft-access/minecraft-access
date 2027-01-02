@@ -15,7 +15,6 @@ import net.blay09.mods.kuma.api.KeyModifiers;
 import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
@@ -43,6 +42,7 @@ import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 import org.mcaccess.minecraftaccess.utils.PlayerUtils;
 import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 /**
  * Locks on to the nearest entity or block.<br><br>
@@ -92,7 +92,7 @@ public class LockingHandler implements BalmClientModule {
                     if (Objects.equals(client.getCameraEntity(), client.player)) {
                         relock();
                     } else {
-                        MainClass.narrate(I18n.get("minecraft_access.other.camera_locked"), true);
+                        new Translation("minecraft_access.camera.locked").narrate(true);
                     }
                     return true;
                 })
@@ -227,14 +227,14 @@ public class LockingHandler implements BalmClientModule {
         if (!isStillValid) MainClass.poiManager.objectTracker.clearCurrentObject();
 
         if (narrate) {
-            MainClass.narrate(I18n.get("narrator.button.difficulty_lock.unlocked"), true);
+            new Translation.Vanilla("narrator.button.difficulty_lock.unlocked").narrate(true);
         }
     }
 
     private void relock() {
         Object target = MainClass.poiManager.objectTracker.getCurrentObject();
         if (target == null) {
-            MainClass.narrate(I18n.get("minecraft_access.point_of_interest.not_selected"), true);
+            new Translation("minecraft_access.point_of_interest.not_selected").narrate(true);
             return;
         }
         switch (target) {
@@ -307,15 +307,15 @@ public class LockingHandler implements BalmClientModule {
         unlock(false, true);
         lockedOnEntity = entity;
 
-        StringBuilder narration = new StringBuilder(
-                MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity)
-        );
+        Translation.Delimited narration = new Translation.Delimited(' ')
+                .put(MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(entity));
 
         if (ClientConfig.getInstance().poi.narrateDistance) {
-            narration.append(' ')
-                    .append(NarrationUtils.narrateRelativePositionOfPlayerAnd(entity.blockPosition()));
+            narration.put(NarrationUtils.narrateRelativePositionOfPlayerAnd(entity.blockPosition()));
         }
-        MainClass.narrate(I18n.get("minecraft_access.point_of_interest.locking.locked", narration), true);
+        new Translation("minecraft_access.point_of_interest.locking.locked")
+                .variable("target").put(narration)
+                .narrate(true);
         return true;
     }
 
@@ -335,13 +335,13 @@ public class LockingHandler implements BalmClientModule {
 
         lockedOnBlockPos = new BlockPos3d(position, absolutePosition);
 
-        StringBuilder blockDescription = new StringBuilder(
-                MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(lockedOnBlockPos)
-        );
+        Translation.Delimited blockDescription = new Translation.Delimited(' ')
+                .put(MainClass.registry(WorldNarrator.class).get(ClientConfig.getInstance().narrateCrosshair.narrator).narrate(lockedOnBlockPos));
         if (ClientConfig.getInstance().poi.narrateDistance) {
-            blockDescription.append(' ')
-                    .append(NarrationUtils.narrateRelativePositionOfPlayerAnd(lockedOnBlockPos));
+            blockDescription.put(NarrationUtils.narrateRelativePositionOfPlayerAnd(lockedOnBlockPos));
         }
-        MainClass.narrate(I18n.get("minecraft_access.point_of_interest.locking.locked", blockDescription), true);
+        new Translation("minecraft_access.point_of_interest.locking.locked")
+                .variable("target").put(blockDescription)
+                .narrate(true);
     }
 }

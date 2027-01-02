@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import org.mcaccess.minecraftaccess.utils.ui.NarrationMessages;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 @Mixin(value = ClothConfigTabButton.class, remap = false)
 abstract class ClothConfigTabButtonMixin extends AbstractButton {
@@ -25,7 +25,7 @@ abstract class ClothConfigTabButtonMixin extends AbstractButton {
     @Shadow
     private ClothConfigScreen screen;
     @Unique
-    private NarrationMessages.Position position;
+    private Component position;
 
     ClothConfigTabButtonMixin(int x, int y, int width, int height, Component message) {
         super(x, y, width, height, message);
@@ -38,14 +38,19 @@ abstract class ClothConfigTabButtonMixin extends AbstractButton {
      */
     @Inject(at = @At("HEAD"), method = "updateWidgetNarration", remap = true)
     private void updateWidgetNarration(NarrationElementOutput narrationElementOutput, CallbackInfo ci) {
-        narrationElementOutput.add(NarratedElementType.TITLE, Component.translatable("minecraft_access.gui.tab", getMessage()));
+        narrationElementOutput.add(NarratedElementType.TITLE, new Translation("minecraft_access.gui.tab")
+                .variable("name").put(getMessage())
+                .toComponent());
         narrationElementOutput.add(NarratedElementType.USAGE, Component.translatable("narration.tab_navigation.usage"));
 
         if (position == null) {
             List<ClothConfigTabButton> buttons = ((ClothConfigScreenAccessor) screen).getTabButtons();
             //noinspection SuspiciousMethodCalls
-            position = new NarrationMessages.Position(buttons.indexOf(this), buttons.size(), NarrationMessages.Position.Type.TAB);
+            position = new Translation.Vanilla("narrator.position.tab")
+                    .put(buttons.indexOf(this) + 1)
+                    .put(buttons.size())
+                    .toComponent();
         }
-        narrationElementOutput.add(NarratedElementType.POSITION, position.toComponent());
+        narrationElementOutput.add(NarratedElementType.POSITION, position);
     }
 }

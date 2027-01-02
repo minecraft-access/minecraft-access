@@ -35,7 +35,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_V))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableXYZPosition(), true);
+                    PlayerPositionUtils.getNarratableXYZPosition().narrate(true);
                     return true;
                 })
                 .build();
@@ -44,7 +44,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_V, KeyModifiers.of(KeyModifier.CONTROL)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableChunkRelativeXYZPosition(), true);
+                    PlayerPositionUtils.getNarratableChunkRelativeXYZPosition().narrate(true);
                     return true;
                 })
                 .build();
@@ -54,7 +54,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_X, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableXPos(), true);
+                    PlayerPositionUtils.getNarratableXPos().narrate(true);
                     return true;
                 })
                 .build();
@@ -63,7 +63,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_X, KeyModifiers.of(KeyModifier.CONTROL, KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableChunkRelativeXPos(), true);
+                    PlayerPositionUtils.getNarratableChunkRelativeXPos().narrate(true);
                     return true;
                 })
                 .build();
@@ -73,7 +73,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_C, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableYPos(), true);
+                    PlayerPositionUtils.getNarratableYPos().narrate(true);
                     return true;
                 })
                 .build();
@@ -82,7 +82,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_C, KeyModifiers.of(KeyModifier.CONTROL, KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableChunkRelativeYPos(), true);
+                    PlayerPositionUtils.getNarratableChunkRelativeYPos().narrate(true);
                     return true;
                 })
                 .build();
@@ -92,7 +92,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_Z, KeyModifiers.of(KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableZPos(), true);
+                    PlayerPositionUtils.getNarratableZPos().narrate(true);
                     return true;
                 })
                 .build();
@@ -101,7 +101,7 @@ public class PositionNarrator implements BalmClientModule {
                 .withDefault(InputBinding.key(InputConstants.KEY_Z, KeyModifiers.of(KeyModifier.CONTROL, KeyModifier.ALT)))
                 .overrideCategory(KeyMappingCategories.PLAYER_POSITION)
                 .handleWorldInput(_ -> {
-                    MainClass.narrate(PlayerPositionUtils.getNarratableChunkRelativeZPos(), true);
+                    PlayerPositionUtils.getNarratableChunkRelativeZPos().narrate(true);
                     return true;
                 })
                 .build();

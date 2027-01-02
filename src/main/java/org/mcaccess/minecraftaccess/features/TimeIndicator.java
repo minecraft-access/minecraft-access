@@ -3,7 +3,6 @@ package org.mcaccess.minecraftaccess.features;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
 import net.minecraft.client.ClientClockManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
@@ -16,6 +15,8 @@ import org.jetbrains.annotations.NotNull;
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
+import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public class TimeIndicator implements BalmClientModule {
     @Override
@@ -35,7 +36,7 @@ public class TimeIndicator implements BalmClientModule {
         if (camera == null) return;
         if (!level.canSeeSky(BlockPos.containing(camera.getEyePosition()))) return;
 
-        MainClass.narrate(I18n.get("minecraft_access.time." + time.toString()), false);
+        time.name.narrate(false);
     }
 
     public static double getCurrentTime() {
@@ -53,10 +54,10 @@ public class TimeIndicator implements BalmClientModule {
         AFTERNOON("afternoon"),
         NIGHT("night");
 
-        private final String keySuffix;
+        private final Narratable name;
 
-        Times(String keySuffix) {
-            this.keySuffix = keySuffix;
+        Times(String variant) {
+            name = new Translation("minecraft_access.time").variant(variant);
         }
 
         private static Times of(double time) {
@@ -67,11 +68,6 @@ public class TimeIndicator implements BalmClientModule {
             } else {
                 return DAY;
             }
-        }
-
-        @Override
-        public String toString() {
-            return keySuffix;
         }
     }
 }

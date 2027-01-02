@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 import org.mcaccess.minecraftaccess.utils.ui.NavigationUtils;
 
 @SuppressWarnings("rawtypes")
@@ -68,8 +69,10 @@ abstract class SubCategoryListEntryMixin extends TooltipListEntry<List<AbstractC
 
     @Override
     public void updateNarration(NarrationElementOutput builder) {
-        String translationKey = isExpanded() ? "minecraft_access.gui.subcategory_expanded" : "minecraft_access.gui.subcategory_unexpanded";
-        builder.add(NarratedElementType.TITLE, Component.translatable(translationKey, getFieldName()));
+        builder.add(NarratedElementType.TITLE, new Translation("minecraft_access.gui.subcategory")
+                .variant(isExpanded() ? "expanded" : "collapsed")
+                .variable("name").put(getFieldName())
+                .toComponent());
         super.updateNarration(builder);
     }
 }

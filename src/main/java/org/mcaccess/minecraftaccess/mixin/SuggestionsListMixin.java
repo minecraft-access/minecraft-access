@@ -7,7 +7,6 @@ import com.mojang.brigadier.suggestion.Suggestion;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractCommandBlockEditScreen;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -19,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 /**
  * Since text modifying narrations are suppressed in {@link EditBoxMixin},
@@ -43,15 +43,16 @@ abstract class SuggestionsListMixin {
         Message message = suggestion.getTooltip();
 
         String format = ClientConfig.getInstance().general.commandSuggestionNarratorFormat;
-        String textNarration = format.formatted(current + 1, suggestionList.size(), suggestion.getText());
+        Translation.Delimited item = new Translation.Delimited(' ')
+                .put(format.formatted(current + 1, suggestionList.size(), suggestion.getText()));
 
         if (message != null) {
-            textNarration = I18n.get("minecraft_access.other.selected", textNarration + ' ' + message.getString());
-        } else {
-            textNarration = I18n.get("minecraft_access.other.selected", textNarration);
+            item.put(message.getString());
         }
 
-        cir.setReturnValue(Component.nullToEmpty(textNarration));
+        cir.setReturnValue(new Translation("minecraft_access.selection.item")
+                .variable("item").put(item)
+                .toComponent());
         cir.cancel();
     }
 

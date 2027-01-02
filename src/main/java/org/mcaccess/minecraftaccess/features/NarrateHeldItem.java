@@ -1,11 +1,9 @@
 package org.mcaccess.minecraftaccess.features;
 
-import java.util.Objects;
 import java.util.Optional;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.blay09.mods.balm.client.platform.module.BalmClientModule;
-import net.blay09.mods.balm.client.platform.util.SessionLocal;
 import net.blay09.mods.kuma.api.InputBinding;
 import net.blay09.mods.kuma.api.KeyModifier;
 import net.blay09.mods.kuma.api.KeyModifiers;
@@ -13,7 +11,6 @@ import net.blay09.mods.kuma.api.Kuma;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
@@ -30,11 +27,15 @@ import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
+import org.mcaccess.minecraftaccess.utils.events.ServerChangeDetector;
+import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
+import org.mcaccess.minecraftaccess.utils.i18n.Untranslated;
 
 public class NarrateHeldItem implements BalmClientModule {
-    private final SessionLocal<String> previousItemName = new SessionLocal<>(() -> null);
-    private final SessionLocal<Integer> previousItemCount = new SessionLocal<>(() -> null);
-    private final SessionLocal<Integer> previousSelectedSlot = new SessionLocal<>(() -> null);
+    private final ServerChangeDetector<String> previousItemName = new ServerChangeDetector<>();
+    private final ServerChangeDetector<Integer> previousItemCount = new ServerChangeDetector<>();
+    private final ServerChangeDetector<Integer> previousSelectedSlot = new ServerChangeDetector<>();
 
     @Override
     public @NotNull Identifier getId() {
@@ -52,8 +53,9 @@ public class NarrateHeldItem implements BalmClientModule {
                     if (!(event.screen() instanceof AbstractContainerScreen)) return false;
                     LocalPlayer player = Minecraft.getInstance().player;
                     if (player == null) return false;
-                    MainClass.narrate(I18n.get("minecraft_access.inventory_controls.dragging",
-                            getItemName(player.containerMenu.getCarried(), true)), false);
+                    new Translation("minecraft_access.held_item.dragging")
+                            .variable("item").put(getItemName(player.containerMenu.getCarried(), true))
+                            .narrate(false);
                     return true;
                 })
                 .handleWorldInput(_ -> {
@@ -77,56 +79,57 @@ public class NarrateHeldItem implements BalmClientModule {
 
         ItemStack currentItemStack = player.getMainHandItem();
         int selectedSlot = player.getInventory().getSelectedSlot();
-        String baseItemName = getItemName(currentItemStack, false);
+        Narratable baseItemName = getItemName(currentItemStack, false);
         int itemCount = currentItemStack.getCount();
 
-        boolean nameChanged = !Objects.equals(baseItemName, previousItemName.value);
-        boolean countChanged = !Objects.equals(itemCount, previousItemCount.value);
-        boolean slotChanged = !Objects.equals(selectedSlot, previousSelectedSlot.value);
+        boolean nameChanged = previousItemName.update(baseItemName.getString());
+        boolean countChanged = previousItemCount.update(itemCount);
+        boolean slotChanged = previousSelectedSlot.update(selectedSlot);
 
         if (nameChanged || slotChanged) {
-            MainClass.narrate(I18n.get("minecraft_access.other.selected", getItemName(currentItemStack, true)), true);
-        } else if (ClientConfig.getInstance().features.narrateHeldItemsCountWhenChanged && countChanged) {
-            MainClass.narrate(String.valueOf(itemCount), true);
+            new Translation("minecraft_access.selection.item")
+                    .variable("item").put(getItemName(currentItemStack, true))
+                    .narrate(true);
+        } else if (countChanged && ClientConfig.getInstance().features.narrateHeldItemsCountWhenChanged) {
+            Untranslated.FORMATTER.put(itemCount).narrate(true);
         }
-
-        previousItemName.value = baseItemName;
-        previousItemCount.value = itemCount;
-        previousSelectedSlot.value = selectedSlot;
     }
 
-    public static String getItemName(ItemStack itemStack, boolean addCount) {
+    public static Narratable getItemName(ItemStack itemStack, boolean addCount) {
         if (itemStack.isEmpty()) {
-            return I18n.get("minecraft_access.inventory_controls.empty_slot", "");
+            return new Translation("minecraft_access.held_item.empty_slot");
         }
 
-        StringBuilder itemName = new StringBuilder();
-        itemName.append(itemStack.getHoverName().getString());
+        Translation.Delimited itemName = new Translation.Delimited();
+        itemName.put(itemStack.getHoverName());
 
         Optional.ofNullable(itemStack.get(DataComponents.JUKEBOX_PLAYABLE))
                 .flatMap(jukeboxPlayable -> jukeboxPlayable.song().unwrapKey())
-                .ifPresent(discNumber -> itemName.append(' ').append(I18n.get("jukebox_song.minecraft." + discNumber.identifier().getPath())));
+                .ifPresent(discNumber -> itemName.put("jukebox_song", discNumber));
+
+        Translation.Delimited fullName = new Translation.Delimited(' ');
+        if (addCount && itemStack.getCount() != 1) {
+            fullName.put(itemStack.getCount());
+        }
+        fullName.put(itemName);
 
         Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
                 .map(blockState -> blockState.get(LightBlock.LEVEL))
-                .ifPresent(level -> itemName.append(' ').append(level));
+                .ifPresent(fullName::put);
 
         if (itemStack.is(Items.TEST_BLOCK)) {
             TestBlockMode mode = Optional.ofNullable(itemStack.get(DataComponents.BLOCK_STATE))
                     .map(blockState -> blockState.get(TestBlock.MODE))
                     .orElse(TestBlockMode.START);
-            itemName.append(' ').append(mode.getDisplayName().getString());
+            fullName.put(mode.getDisplayName());
         }
 
         if (itemStack.has(DataComponents.BUNDLE_CONTENTS)) {
             itemStack.get(DataComponents.BUNDLE_CONTENTS).weight().result().ifPresent(fraction ->
-                    itemName.append(' ')
-                            .append(fraction.multiplyBy(Fraction.getFraction(64, 1)).getNumerator())
-                            .append("/64"));
+                    fullName.put(fraction.multiplyBy(Fraction.getFraction(64, 1)).getNumerator() + "/64"));
         }
 
-        int heldItemCount = itemStack.getCount();
-        return (addCount && heldItemCount != 1) ? heldItemCount + " " + itemName : itemName.toString();
+        return fullName;
     }
 
     private void narrateHand(boolean hasAltDown) {
@@ -134,9 +137,9 @@ public class NarrateHeldItem implements BalmClientModule {
         assert player != null;
         if (player.isSpectator()) return;
 
-        String hand = I18n.get(hasAltDown ? "minecraft_access.other.offhand" : "options.mainHand");
-        String heldItemName = getItemName(hasAltDown ? player.getOffhandItem() : player.getMainHandItem(), true);
-
-        MainClass.narrate("%s: %s".formatted(hand, heldItemName), false);
+        new Translation.Delimited(Untranslated.FORMATTER.put(": "))
+                .put(new Translation.Vanilla(hasAltDown ? "narration.slot.name.offhand" : "options.mainHand"))
+                .put(getItemName(hasAltDown ? player.getOffhandItem() : player.getMainHandItem(), true))
+                .narrate(false);
     }
 }

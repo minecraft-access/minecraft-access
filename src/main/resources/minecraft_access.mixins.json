@@ -27,7 +27,6 @@
         "GuiMixin",
         "GuiGraphicsExtractorMixin",
         "HudMixin",
-        "I18nMixin",
         "InputMixin",
         "ItemStackMixin",
         "LivingEntityMixin",

@@ -1,12 +1,10 @@
 package org.mcaccess.minecraftaccess.addon.accessmenu;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.entity.Entity;
 
-import org.mcaccess.minecraftaccess.MainClass;
 import org.mcaccess.minecraftaccess.api.AccessMenuFunction;
-import org.mcaccess.minecraftaccess.utils.NarrationUtils;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 public class LightLevel implements AccessMenuFunction {
     @Override
@@ -15,7 +13,8 @@ public class LightLevel implements AccessMenuFunction {
         if (camera == null) return;
         if (Minecraft.getInstance().level == null) return;
 
-        int light = Minecraft.getInstance().level.getMaxLocalRawBrightness(camera.blockPosition());
-        MainClass.narrate(I18n.get("minecraft_access.access_menu.light_level", NarrationUtils.narrateNumber(light)), true);
+        new Translation("minecraft_access.block.light_level")
+                .variable("level").put(Minecraft.getInstance().level.getMaxLocalRawBrightness(camera.blockPosition()))
+                .narrate(true);
     }
 }

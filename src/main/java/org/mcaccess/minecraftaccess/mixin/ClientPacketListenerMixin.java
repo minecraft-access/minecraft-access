@@ -1,13 +1,11 @@
 package org.mcaccess.minecraftaccess.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.TickablePacketListener;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketUtils;
@@ -23,9 +21,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
-import org.mcaccess.minecraftaccess.MainClass;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
-@Slf4j
 @Mixin(ClientPacketListener.class)
 abstract class ClientPacketListenerMixin implements TickablePacketListener, ClientGamePacketListener {
     @Shadow
@@ -49,11 +46,11 @@ abstract class ClientPacketListenerMixin implements TickablePacketListener, Clie
                 Entity entity = level.getEntity(packet.itemId());
                 // This item might be an ExperienceOrbEntity and we don't want to narrate this sort of thing.
                 if (entity instanceof ItemEntity itemEntity) {
-                    String name = I18n.get(itemEntity.getItem().getItem().getDescriptionId());
-                    log.debug("Fishing harvest: {}", name);
                     // Have observed this narrate will interrupt adventure achievement, level up notification or so,
                     // it should be at low priority.
-                    MainClass.narrate(I18n.get("minecraft_access.other.picked_up_item", name), false);
+                    new Translation("minecraft_access.item.picked_up")
+                            .variable("item").put(new Translation.Vanilla(itemEntity.getItem().getItem().getDescriptionId()))
+                            .narrate(false);
                 }
             }
         }

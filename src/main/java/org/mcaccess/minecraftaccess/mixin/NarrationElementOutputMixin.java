@@ -4,13 +4,13 @@ import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.narration.NarrationThunk;
 import net.minecraft.client.gui.narration.ScreenNarrationCollector;
-import net.minecraft.client.resources.language.I18n;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import org.mcaccess.minecraftaccess.ClientConfig;
+import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 /**
  * The {@link ScreenNarrationCollector.Output} class is the only one implementation of {@link NarrationElementOutput}.
@@ -22,7 +22,7 @@ abstract class NarrationElementOutputMixin {
         if (type == NarratedElementType.USAGE) {
             StringBuilder textBuilder = new StringBuilder();
             contents.getText(textBuilder::append);
-            if (textBuilder.toString().contains(I18n.get("narrator.screen.usage"))) {
+            if (textBuilder.toString().contains(new Translation.Vanilla("narrator.screen.usage").getString())) {
                 ci.cancel();
                 return;
             }
