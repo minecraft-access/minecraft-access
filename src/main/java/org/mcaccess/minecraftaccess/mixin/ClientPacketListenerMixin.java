@@ -1,7 +1,6 @@
 package org.mcaccess.minecraftaccess.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,7 +23,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.mcaccess.minecraftaccess.ClientConfig;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
-@Slf4j
 @Mixin(ClientPacketListener.class)
 abstract class ClientPacketListenerMixin implements TickablePacketListener, ClientGamePacketListener {
     @Shadow

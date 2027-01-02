@@ -56,7 +56,7 @@ public class BiomeIndicator implements BalmClientModule {
         if (biome.isEmpty()) {
             return;
         }
-        if (!ClientConfig.getInstance().features.biomeIndicatorEnabled || biome.isEmpty()) {
+        if (!ClientConfig.getInstance().features.biomeIndicatorEnabled) {
             dimension.update(Optional.of(level.dimension()));
             return;
         }

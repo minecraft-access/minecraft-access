@@ -30,16 +30,16 @@ public class Weather implements AccessMenuFunction {
 
         Translation.Delimited narration = new Translation.Delimited()
                 .put(new Translation("minecraft_access.weather")
-                    .variant(switch (currentPrecipitation) {
-                        case Biome.Precipitation _ when !level.isRaining() -> "clear";
-                        case NONE -> "clear";
-                        case RAIN -> level.isThundering() ? "thunder" : "rain";
-                        case SNOW -> "snow";
-                        default -> {
-                            log.warn("Unexpected Precipitation type in weather status.");
-                            yield null;
-                        }
-                    })
+                        .variant(switch (currentPrecipitation) {
+                            case Biome.Precipitation _ when !level.isRaining() -> "clear";
+                            case NONE -> "clear";
+                            case RAIN -> level.isThundering() ? "thunder" : "rain";
+                            case SNOW -> "snow";
+                            default -> {
+                                log.warn("Unexpected Precipitation type in weather status.");
+                                yield null;
+                            }
+                        })
                 );
 
         float moonAngle = level.environmentAttributes().getValue(EnvironmentAttributes.MOON_ANGLE, camera.position()) % 360;

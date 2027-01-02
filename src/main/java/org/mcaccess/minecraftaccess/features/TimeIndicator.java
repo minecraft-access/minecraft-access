@@ -57,7 +57,7 @@ public class TimeIndicator implements BalmClientModule {
         private final Narratable name;
 
         Times(String variant) {
-            name = new Translation("minecraft_access.time").variant(variant).unmodifiableView();
+            name = new Translation("minecraft_access.time").variant(variant);
         }
 
         private static Times of(double time) {

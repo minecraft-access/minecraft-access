@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
@@ -347,7 +348,8 @@ public class MinecraftAccess implements WorldNarrator {
         signEntity.getText(slot).getMessages(Minecraft.getInstance().isTextFilteringEnabled()).stream()
                 .map(Component::getString)
                 .map(String::trim)
-                .forEach(content::putIfNotBlank);
+                .filter(Predicate.not(String::isBlank))
+                .forEach(content::put);
         return new Translation("minecraft_access.block.sign.content")
                 .variant(slot == SignTextSlot.FRONT ? "front" : "back")
                 .variable("sign").put(narration)
@@ -427,7 +429,7 @@ public class MinecraftAccess implements WorldNarrator {
                     .variable("power").put(powerLevel);
         }
 
-        List<Narratable> connectedDirections = Direction.Plane.HORIZONTAL.stream().<Narratable>map(direction -> {
+        List<Narratable> connectedDirections = Direction.Plane.HORIZONTAL.stream().map(direction -> {
             Narratable directionName = new Translation("minecraft_access.direction").variant(direction.getName());
 
             switch (blockState.getValue(RedstoneWireBlock.PROPERTY_BY_DIRECTION.get(direction))) {

@@ -32,11 +32,12 @@ import org.mcaccess.minecraftaccess.api.WorldNarrator;
 import org.mcaccess.minecraftaccess.utils.KeyMappingCategories;
 import org.mcaccess.minecraftaccess.utils.NarrationUtils;
 import org.mcaccess.minecraftaccess.utils.events.ClientPlayingTick;
+import org.mcaccess.minecraftaccess.utils.i18n.Narratable;
 import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 
 class ObjectTracker implements BalmClientModule {
-    private static final Translation.Unmodifiable START_OF_LIST = new Translation("minecraft_access.list").variant("start").unmodifiableView();
-    public static final Translation.Unmodifiable END_OF_LIST = new Translation("minecraft_access.list").variant("end").unmodifiableView();
+    private static final Narratable START_OF_LIST = new Translation("minecraft_access.list").variant("start");
+    private static final Narratable END_OF_LIST = new Translation("minecraft_access.list").variant("end");
 
     @Getter
     private Object currentObject = null;

@@ -33,9 +33,9 @@ import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 import org.mcaccess.minecraftaccess.utils.i18n.Untranslated;
 
 public class NarrateHeldItem implements BalmClientModule {
-    private ServerChangeDetector<String> previousItemName = new ServerChangeDetector<>();
-    private ServerChangeDetector<Integer> previousItemCount = new ServerChangeDetector<>();
-    private ServerChangeDetector<Integer> previousSelectedSlot = new ServerChangeDetector<>();
+    private final ServerChangeDetector<String> previousItemName = new ServerChangeDetector<>();
+    private final ServerChangeDetector<Integer> previousItemCount = new ServerChangeDetector<>();
+    private final ServerChangeDetector<Integer> previousSelectedSlot = new ServerChangeDetector<>();
 
     @Override
     public @NotNull Identifier getId() {

@@ -29,7 +29,6 @@ public class Translation implements Narratable {
 
     private final @NotNull String key;
     private @Nullable String variant;
-    private @Nullable String fallback;
     private final @NotNull Map<@NotNull String, Supplier<@NotNull String>> variables = new HashMap<>();
 
     @Contract(pure = true)
@@ -53,25 +52,6 @@ public class Translation implements Narratable {
         this(type, key.identifier());
     }
 
-    @Contract(value = "_, _ -> new", pure = true)
-    public static @NotNull Optional<@NotNull Translation> fromHolder(@NotNull String type, @NotNull Holder<?> holder) {
-        return holder.unwrapKey().map(key -> new Translation(type, key));
-    }
-
-    @Contract(value = "-> new", pure = true)
-    public @NotNull Translation copy() {
-        Translation translation = new Translation(key);
-        translation.variant = variant;
-        translation.fallback = fallback;
-        translation.variables.putAll(variables);
-        return translation;
-    }
-
-    @Contract(value = "-> new", pure = true)
-    public @NotNull Unmodifiable unmodifiableView() {
-        return new Unmodifiable();
-    }
-
     @Contract(pure = true)
     private @NotNull String getKey() {
         return variant != null ? String.format("%s/%s", key, variant) : key;
@@ -93,12 +73,6 @@ public class Translation implements Narratable {
         return variant(apply ? variant : null);
     }
 
-    @Contract(value = "_ -> this", mutates = "this")
-    public @NotNull Translation fallback(@Nullable String fallback) {
-        this.fallback = fallback;
-        return this;
-    }
-
     public @NotNull Formatter<@NotNull Translation> variable(@NotNull String variable) {
         return new Formatter<>() {
             @Override
@@ -113,10 +87,10 @@ public class Translation implements Narratable {
 
     @Override
     public @NotNull String getString() {
-        if (!exists() && fallback == null) {
+        if (!exists()) {
             log.warn("Untranslated key: {}", getKey());
         }
-        return PLACEHOLDER_REGEX.matcher(Language.getInstance().getOrDefault(getKey(), fallback != null ? fallback : getKey()))
+        return PLACEHOLDER_REGEX.matcher(Language.getInstance().getOrDefault(getKey()))
                 .replaceAll(match -> {
                     String placeholder = match.group("placeholder");
                     if (!variables.containsKey(placeholder)) {
@@ -124,21 +98,6 @@ public class Translation implements Narratable {
                     }
                     return Matcher.quoteReplacement(variables.getOrDefault(placeholder, String::new).get());
                 });
-    }
-
-    public final class Unmodifiable implements Narratable {
-        private Unmodifiable() {
-        }
-
-        @Contract(value = "-> new", pure = true)
-        public @NotNull Translation copy() {
-            return Translation.this.copy();
-        }
-
-        @Override
-        public @NotNull String getString() {
-            return Translation.this.getString();
-        }
     }
 
     public static class Delimited extends Formatter<@NotNull Delimited> implements Narratable {
@@ -206,9 +165,7 @@ public class Translation implements Narratable {
 
         @Override
         @NotNull Vanilla apply(@Nullable Supplier<@NotNull String> value) {
-            if (value != null) {
-                variables.add(value);
-            }
+            variables.add(value != null ? value : String::new);
             return this;
         }
 

@@ -108,14 +108,16 @@ final class RegistrySingleSelect extends Screen {
 
         private final class RegistryEntry extends ObjectSelectionList.Entry<RegistryEntry> {
             private final Identifier value;
+            private final Component name;
 
             private RegistryEntry(Identifier value) {
                 this.value = value;
+                name = new Translation(registryI18n, value).toComponent();
             }
 
             @Override
             public @NotNull Component getNarration() {
-                return new Translation(registryI18n, value).toComponent();
+                return name;
             }
 
             @Override

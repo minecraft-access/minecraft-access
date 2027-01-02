@@ -24,51 +24,51 @@ public final class PlayerPositionUtils {
         return CLIENT.player;
     }
 
-    public static Translation.Delimited getNarratableXYZPosition() {
+    public static Narratable getNarratableXYZPosition() {
         return new Translation.Delimited()
                 .put(getNarratableXPos())
                 .put(getNarratableYPos())
                 .put(getNarratableZPos());
     }
 
-    public static Translation.Delimited getNarratableXPos() {
+    public static Narratable getNarratableXPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(getCameraEntity().position().x)
                 .put("x");
     }
 
-    public static Translation.Delimited getNarratableYPos() {
+    public static Narratable getNarratableYPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(getCameraEntity().position().y)
                 .put("y");
     }
 
-    public static Translation.Delimited getNarratableZPos() {
+    public static Narratable getNarratableZPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(getCameraEntity().position().z)
                 .put("z");
     }
 
-    public static Translation.Delimited getNarratableChunkRelativeXYZPosition() {
+    public static Narratable getNarratableChunkRelativeXYZPosition() {
         return new Translation.Delimited()
                 .put(getNarratableChunkRelativeXPos())
                 .put(getNarratableChunkRelativeYPos())
                 .put(getNarratableChunkRelativeZPos());
     }
 
-    public static Translation.Delimited getNarratableChunkRelativeXPos() {
+    public static Narratable getNarratableChunkRelativeXPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(SectionPos.sectionRelative(getCameraEntity().blockPosition().getX()))
                 .put("x");
     }
 
-    public static Translation.Delimited getNarratableChunkRelativeYPos() {
+    public static Narratable getNarratableChunkRelativeYPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(SectionPos.sectionRelative(getCameraEntity().blockPosition().getY()))
                 .put("y");
     }
 
-    public static Translation.Delimited getNarratableChunkRelativeZPos() {
+    public static Narratable getNarratableChunkRelativeZPos() {
         return new Translation.Delimited(Untranslated.FORMATTER.put(""))
                 .put(SectionPos.sectionRelative(getCameraEntity().blockPosition().getZ()))
                 .put("z");
@@ -91,9 +91,8 @@ public final class PlayerPositionUtils {
         return Orientation.ofHorizontal((int) getCameraEntity().getRotationVector().y % 360);
     }
 
-    public static Translation.Unmodifiable getHorizontalFacingDirectionInWords() {
+    public static Narratable getHorizontalFacingDirectionInWords() {
         return new Translation("minecraft_access.direction")
-                .variant(getHorizontalFacing().toString())
-                .unmodifiableView();
+                .variant(getHorizontalFacing().toString());
     }
 }

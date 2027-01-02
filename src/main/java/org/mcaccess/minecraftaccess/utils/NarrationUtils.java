@@ -2,7 +2,6 @@ package org.mcaccess.minecraftaccess.utils;
 
 import java.time.Duration;
 
-import lombok.extern.slf4j.Slf4j;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +16,6 @@ import org.mcaccess.minecraftaccess.utils.i18n.Translation;
 /**
  * Translate input objects to narration text.
  */
-@Slf4j
 public final class NarrationUtils {
     private NarrationUtils() {
     }
