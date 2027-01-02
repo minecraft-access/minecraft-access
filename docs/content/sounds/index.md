@@ -57,7 +57,7 @@ Sounds can be played by pressing the play button.
 
 | Description                                    | Sound                                         |
 |------------------------------------------------|-----------------------------------------------|
-| Plays when sending or recieving a chat message | {{< wikiSound "Successful_hit" >}} Ding sound |
+| Plays when sending or receiving a chat message | {{< wikiSound "Successful_hit" >}} Ding sound |
 
 ### Movement Sounds
 

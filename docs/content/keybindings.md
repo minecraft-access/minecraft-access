@@ -63,7 +63,7 @@ See also: [Feature Description]({{% relref "/features#mouse-simulation" %}}),
 | Previous Item          | `Page Up`          | Select previous object in current group                                              |
 | Narrate current object | `Home`             | Narrate current object tracker object                                                |
 | Target nearest object  | `End`              | Target the nearest object relative to your current position, regardless of its group |
-| Locking Key            | `Y`                | Lock onto the block or entity that's currently being targetted by the object tracker |
+| Locking Key            | `Y`                | Lock onto the block or entity that's currently being targeted by the object tracker |
 
 | Key Combination       | Default Keybinding      | Description                                                                          |
 |-----------------------|-------------------------|--------------------------------------------------------------------------------------|
