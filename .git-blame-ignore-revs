@@ -1,0 +1,35 @@
+# Updated package name in files
+78292a7e61c5bdaaf812337d610fb26cceeef14b
+
+# Fix narration utils formatting
+bdb28c15dace37419136142f5fc3ee1bee2b43a8
+
+# formatting
+b77c5b0172ab2efcf55be6c49161d2e01f1dcfaf
+
+# Fix indentation
+56e52e1f30b6ee36bc19b6dfdd40cb6990eebbb2
+
+# Formatted ObjectTracker.java
+937fb5a50fbe3ccef2d325ef5dfca4e393ce96cd
+
+# Reformat to resolve most Checkstyle warnings
+2fdb9229d3997e6ae4af707642a411801337401d
+
+# Format Mixin files
+a7bcc3d2117c65c1309ef1f0c7d128b0e9e81717
+
+# Fix switch indentation
+3fcd109ce28f15f1514c4e1cc6964582e55c9e48
+
+# Formatted Inventory Controls
+d3f30b9166d061b62c55662623f4a77fe4fa9c19
+
+# Optimize imports
+5cf9e2b44da224918b500650664717d940726029
+
+# Reformat docs
+d0ac9b92ba855a9b60a125d72923edc3ae8ecc28
+
+# Format Mixin package with IntelliJ
+b3c717da077f344b6c814c498d7c3904cefd5c69
